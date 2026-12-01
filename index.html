@@ -123,6 +123,7 @@ legend, .lbl { font-weight: 600; font-size: 14px; padding: 0; margin-bottom: 8px
 .hint.warn { color: var(--warn); }
 .dtab { margin-top: 12px; border: 1px solid var(--line, #e4dccd); border-radius: 12px; overflow: hidden; font-size: 14px; }
 .dtab .dt-h { padding: 10px 14px; font-weight: 600; background: rgba(176,141,87,.10); }
+.dtab .dt-r span:last-child { white-space: nowrap; text-align: right; }
 .dtab .dt-r { display: flex; justify-content: space-between; gap: 12px; padding: 8px 14px; border-top: 1px solid var(--line, #e4dccd); }
 .dtab .dt-r.on { background: rgba(176,141,87,.22); font-weight: 600; }
 .dtab .dt-n { padding: 8px 14px; border-top: 1px solid var(--line, #e4dccd); color: var(--muted); font-size: 12.5px; }
@@ -624,20 +625,39 @@ body[data-view="result"] { padding-bottom: 120px; }
   .wz-nav { gap: 8px; }
   .wz-nav .btn-p, .wz-nav .btn-s { padding: 13px 12px; font-size: 15px; }
 }
+/* ===== Ikonkalar va sarlavha (2026-12-01) ===== */
+.ic { width: 1.15em; height: 1.15em; flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; vertical-align: -0.2em; }
+.rb .ic { width: 22px; height: 22px; display: block; }
+.rb { padding: 0; line-height: 0; }
+.appbar .brand { font-size: clamp(24px, 6.6vw, 30px); line-height: 1; }
+.appbar { z-index: 50; }
+.abbox { min-width: 240px; gap: 2px; background: #FFFDF9; border: 1px solid #ECE4D6; }
+.abbox a, .abbox button { display: flex; align-items: center; gap: 12px; width: 100%; padding: 10px 12px; line-height: 1.2; }
+.mi { width: 32px; height: 32px; border-radius: 10px; display: grid; place-items: center; flex: none; background: #F3EDE2; color: #1F2A44; }
+.mi svg { width: 18px; height: 18px; display: block; }
+.mi .ic { width: 18px; height: 18px; }
+.mi.ig { background: radial-gradient(circle at 30% 107%, #fdf497 0%, #fd5949 45%, #d6249f 60%, #285AEB 90%); }
+.mi.tg { background: #2AABEE; border-radius: 50%; }
+.mi.tg svg { width: 22px; height: 22px; }
+.dotic .ic { width: 20px; height: 20px; color: #1F2A44; }
+.sum-l { display: inline-flex; align-items: center; gap: 8px; }
+.sum-l .ic { color: var(--gold); }
+#editBtn, #rulesBtn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; }
+.mdock button .ic { width: 22px; height: 22px; }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; scroll-behavior: auto !important; } }
 </style>
 </head>
 <body>
 <div class="wrap">
   <div class="appbar">
-    <button type="button" class="rb" id="abBack" aria-label="Orqaga">←</button>
+    <button type="button" class="rb" id="abBack" aria-label="Orqaga"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6"/></svg></button>
     <a class="brand" href="https://instagram.com/fintahlil.uz" target="_blank" rel="noopener" aria-label="FinTahlil.uz Instagram sahifasi">FinTahlil<span>.uz</span></a>
-    <button type="button" class="rb" id="abMenu" aria-label="Menyu" aria-expanded="false" aria-controls="abBox">≡</button>
+    <button type="button" class="rb" id="abMenu" aria-label="Menyu" aria-expanded="false" aria-controls="abBox"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
     <div class="abbox" id="abBox" hidden>
-      <a href="https://instagram.com/fintahlil.uz" target="_blank" rel="noopener">📷 Instagram</a>
-      <a href="https://t.me/fintahlil_uz" target="_blank" rel="noopener">✈️ Telegram</a>
-      <button type="button" id="abRules">📚 Qoidalar va manbalar</button>
-      <button type="button" id="abShare">⤴ Ulashish</button>
+      <a href="https://instagram.com/fintahlil.uz" target="_blank" rel="noopener"><span class="mi ig" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="1.1" fill="#fff" stroke="none"/></svg></span><span>Instagram</span></a>
+      <a href="https://t.me/fintahlil_uz" target="_blank" rel="noopener"><span class="mi tg" aria-hidden="true"><svg viewBox="0 0 24 24"><path fill="#fff" d="M5.2 11.6 17.6 6.8c.6-.2 1.1.1.9 1l-2.1 9.9c-.2.7-.6.9-1.2.6l-3.2-2.4-1.6 1.5c-.2.2-.3.3-.7.3l.2-3.3 6-5.4c.3-.2-.1-.4-.4-.2l-7.4 4.7-3.2-1c-.7-.2-.7-.7.2-1z"/></svg></span><span>Telegram</span></a>
+      <button type="button" id="abRules"><span class="mi" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 4h6a4 4 0 0 1 4 4v13a3 3 0 0 0-3-3H2z"/><path d="M22 4h-6a4 4 0 0 0-4 4v13a3 3 0 0 1 3-3h7z"/></svg></span><span>Qoidalar va manbalar</span></button>
+      <button type="button" id="abShare"><span class="mi" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12v7a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7"/><path d="M16 6l-4-4-4 4"/><path d="M12 2v13"/></svg></span><span>Ulashish</span></button>
     </div>
   </div>
   <header class="hero">
@@ -653,11 +673,11 @@ body[data-view="result"] { padding-bottom: 120px; }
 
   <section class="startv" id="startView" aria-label="Hisoblash turini tanlang">
     <div class="modes" role="radiogroup" aria-label="Hisoblash turi">
-      <label class="mcard"><input type="radio" name="mode" value="quick" checked><span class="mc"><b>⚡ Qisqa hisob</b><em>≈1 daqiqa</em><small>Pensiya turi, siz haqingizda, staj va o‘rtacha oylik. Tez, taxminiy natija.</small></span></label>
-      <label class="mcard"><input type="radio" name="mode" value="full"><span class="mc"><b>📋 Batafsil hisob</b><em>≈3 daqiqa</em><small>Qo‘shimcha: yillar bo‘yicha oylik, tug‘ilgan sana (pensiya sanasi), faxriy unvon. Natija shaxsiy holatingizga yaqinroq bo‘ladi.</small></span></label>
+      <label class="mcard"><input type="radio" name="mode" value="quick" checked><span class="mc"><b>Qisqa hisob</b><em>≈1 daqiqa</em><small>Pensiya turi, siz haqingizda, staj va o‘rtacha oylik. Tez, taxminiy natija.</small></span></label>
+      <label class="mcard"><input type="radio" name="mode" value="full"><span class="mc"><b>Batafsil hisob</b><em>≈3 daqiqa</em><small>Qo‘shimcha: yillar bo‘yicha oylik, tug‘ilgan sana (pensiya sanasi), faxriy unvon. Natija shaxsiy holatingizga yaqinroq bo‘ladi.</small></span></label>
     </div>
     <div class="card sdash">
-      <div class="hl"><span class="dotic">⏳</span><div><b>Pensiya hisoblagich</b><small>Qonun va 2026-yil miqdorlari asosida</small></div></div>
+      <div class="hl"><span class="dotic"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><div><b>Pensiya hisoblagich</b><small>Qonun va 2026-yil miqdorlari asosida</small></div></div>
       <h1 class="stitle">Pensiyangiz <span class="gold">qancha</span> bo‘ladi?</h1>
       <p class="sdesc" id="modeDesc"></p>
       <div class="ribbon"><div class="ra"><small>Turlari</small><b>4 ta pensiya</b></div><div class="rbn"><small>Natija</small><b id="rbnRes">bugun + kelajak</b></div></div>
@@ -737,6 +757,11 @@ body[data-view="result"] { padding-bottom: 120px; }
               <label><input type="radio" name="cause" value="injury"><span>Ishdagi jarohat yoki kasb kasalligi</span></label>
             </div>
           </fieldset>
+          <div class="field" id="curAgeBox">
+            <label class="lbl" for="curAge">Hozirgi yoshingiz</label>
+            <div class="input-row"><input type="number" id="curAge" inputmode="numeric" min="16" max="100" value="30"><span class="unit">yosh</span></div>
+            <p class="hint" id="curAgeHint"></p>
+          </div>
           <div class="field" id="onsetBox">
             <label class="lbl" for="onset" id="onsetLbl">Nogironlik birinchi marta belgilangan yosh</label>
             <div class="input-row" id="onsetRow"><input type="number" id="onset" inputmode="numeric" min="16" max="90" value="22"><span class="unit">yosh</span></div>
@@ -819,7 +844,7 @@ body[data-view="result"] { padding-bottom: 120px; }
       <section class="step" id="s3" aria-labelledby="s3h">
         <h2 class="step-h" id="s3h"><span class="sn">3</span><span id="s3t">Ish haqi</span></h2>
         <details class="howto" id="howto">
-          <summary>🧮 O‘rtacha oylikni hisoblab beramiz</summary>
+          <summary><span class="sum-l"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M8 6h8M8 11h.01M12 11h.01M16 11h.01M8 15h.01M12 15h.01M16 15h.01M8 18h8"/></svg>O‘rtacha oylikni hisoblab beramiz</span></summary>
           <div class="hb">
             <ol class="hsteps">
               <li><span class="hn">1</span><div><b>Oyliklaringizni toping</b><small>«Soliq» ilovasi → «Ish haqi ma’lumotlari». Yoki my3.soliq.uz → «Shaxsiy ma’lumotlar» → «Fuqarolarning hisoblangan ish haqi».</small></div></li>
@@ -890,7 +915,7 @@ body[data-view="result"] { padding-bottom: 120px; }
       </section>
       <section class="card future" id="future" hidden aria-labelledby="fTitle">
         <div class="fhead">
-          <div class="hl"><span class="dotic">⏳</span><div><b id="fTitle">Pensiyagacha</b><small id="fWhoS"></small></div></div>
+          <div class="hl"><span class="dotic"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><div><b id="fTitle">Pensiyagacha</b><small id="fWhoS"></small></div></div>
           <div class="fmain"><div class="fleft"><div class="fcount" id="fCount">—</div><p class="fwhen" id="fWhen"></p></div>
           <div class="ring" id="fRing" style="--p:0%"><div><b id="fRingN">—</b><small id="fRingS"></small></div></div></div>
           <div class="ribbon"><div class="ra"><small>Hozirgi staj</small><b id="fStA">—</b></div><div class="rbn"><small id="fStBL">Pensiyada</small><b id="fStB">—</b></div></div>
@@ -927,8 +952,8 @@ body[data-view="result"] { padding-bottom: 120px; }
         <p class="fine" id="fFine" style="text-align:left">“Bugungi pulda” — oylik va narxlar bir xil sur’atda oshsa, pensiyangizning xarid quvvati. Prognoz kafolat emas. Pensiya qoidalari, miqdorlar va pensiya yoshi o‘zgarishi mumkin. Oylik inflyatsiyadan tezroq oshsa, pensiya yuqoriroq, sekinroq oshsa, pastroq chiqadi.</p>
       </section>
       <div class="ractions" id="resActions">
-        <div class="card upsell" id="upsell"><b>Ko‘proq ma’lumot kiritasizmi?</b><p>“Batafsil hisob”da tug‘ilgan sanangizni kiritsangiz, pensiyaga chiqish sanasi va <b>kelajakdagi pensiyangiz</b> ham hisoblanadi. Yillar bo‘yicha oylik va faxriy unvon ham shu yerda.</p><button type="button" class="btn-p" id="toFull" style="width:100%">📋 Batafsil hisobga o‘tish</button></div>
-        <div class="two-b"><button type="button" class="btn-s" id="editBtn">✎ Tahrirlash</button><button type="button" class="btn-s" id="rulesBtn">📚 Qoidalar</button></div>
+        <div class="card upsell" id="upsell"><b>Ko‘proq ma’lumot kiritasizmi?</b><p>“Batafsil hisob”da tug‘ilgan sanangizni kiritsangiz, pensiyaga chiqish sanasi va <b>kelajakdagi pensiyangiz</b> ham hisoblanadi. Yillar bo‘yicha oylik va faxriy unvon ham shu yerda.</p><button type="button" class="btn-p" id="toFull" style="width:100%">Batafsil hisobga o‘tish</button></div>
+        <div class="two-b"><button type="button" class="btn-s" id="editBtn"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4z"/></svg>Tahrirlash</button><button type="button" class="btn-s" id="rulesBtn"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 4h6a4 4 0 0 1 4 4v13a3 3 0 0 0-3-3H2z"/><path d="M22 4h-6a4 4 0 0 0-4 4v13a3 3 0 0 1 3-3h7z"/></svg>Qoidalar</button></div>
         <button type="button" class="btn-p" id="shareBtn">Hisoblagichni ulashish</button>
         <button type="button" class="btn-s" id="restartBtn">Boshidan boshlash</button>
         <p class="fine">Natija taxminiy. Rasmiy miqdorni Pensiya jamg‘armasi belgilaydi.</p>
@@ -1127,10 +1152,10 @@ body[data-view="result"] { padding-bottom: 120px; }
 </button>
 
 <nav class="mdock" aria-label="Bo‘limlar">
-  <button type="button" id="dkCalc" aria-label="Hisob">🧮</button>
-  <button type="button" id="dkRes" class="on" aria-label="Natija">📊</button>
-  <button type="button" id="dkRules" aria-label="Qoidalar">📚</button>
-  <button type="button" id="dkShare" aria-label="Ulashish">⤴</button>
+  <button type="button" id="dkCalc" aria-label="Hisob"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M8 6h8M8 11h.01M12 11h.01M16 11h.01M8 15h.01M12 15h.01M16 15h.01M8 18h8"/></svg></button>
+  <button type="button" id="dkRes" class="on" aria-label="Natija"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v18h18"/><path d="M8 16v-4M13 16V8M18 16v-7"/></svg></button>
+  <button type="button" id="dkRules" aria-label="Qoidalar"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 4h6a4 4 0 0 1 4 4v13a3 3 0 0 0-3-3H2z"/><path d="M22 4h-6a4 4 0 0 0-4 4v13a3 3 0 0 1 3-3h7z"/></svg></button>
+  <button type="button" id="dkShare" aria-label="Ulashish"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12v7a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7"/><path d="M16 6l-4-4-4 4"/><path d="M12 2v13"/></svg></button>
 </nav>
 <script>
 /*CALC-START*/
@@ -1259,7 +1284,7 @@ function calc(s) {
   const sum = () => r.parts.reduce((a, p) => a + p.value, 0);
   const noWage = !(s.salary > 0);
   const titleK = TITLES[s.titleK] || 0;
-  if (s.birthY && typeof NOW_Y !== 'undefined') {
+  if ((s.type === 'age' || s.type === 'priv') && s.birthY && typeof NOW_Y !== 'undefined') {
     const ageM = (NOW_Y * 12 + NOW_M - 1) - (s.birthY * 12 + s.birthM - 1);
     if (months > Math.max(0, ageM - 14 * 12)) r.checks.push({ st: 'warn', t: 'Staj (' + stajText(months) + ') yoshingizga (' + Math.floor(ageM / 12) + ') nisbatan juda katta. Ma’lumotlarni tekshiring' });
   }
@@ -1314,6 +1339,10 @@ function calc(s) {
     }
     r.checks.push({ st: 'ok', t: (s.group === '1' ? 'I' : 'II') + ' guruh nogironligi belgilangan' });
     const allowance = DIS_ALLOW[s.group];
+    if (s.cause !== 'child' && s.onset > s.curAge) r.checks.push({ st: 'warn', t: 'Nogironlik belgilangan yosh (' + s.onset + ') hozirgi yoshingizdan (' + s.curAge + ') katta bo‘lishi mumkin emas. Ma’lumotlarni tekshiring' });
+    const stajAge = s.cause === 'general' ? Math.min(s.onset, s.curAge) : s.curAge;
+    if (months > Math.max(0, (stajAge - 14) * 12)) r.checks.push({ st: 'warn', t: (s.cause === 'general' ? 'Nogironlik belgilangan paytgacha staj (' + stajText(months) + ') o‘sha yoshga (' + stajAge + ')' : 'Staj (' + stajText(months) + ') hozirgi yoshingizga (' + stajAge + ')') + ' nisbatan juda katta. Ma’lumotlarni tekshiring' });
+    if (s.curAge >= 55) r.notes.push('Pensiya yoshiga (erkaklar 60, ayollar 55 yosh) yetganingizda nogironlik pensiyasi yoki yoshga doir pensiyadan birini tanlashingiz mumkin. Ikkalasi birga to‘lanmaydi.');
     if (s.cause !== 'injury' && months === 0) {
       r.kind = 'allowance'; r.pill = s.cause === 'child' ? 'Ijtimoiy nafaqa: bolalikdan nogironlik' : 'Ijtimoiy nafaqa: nogironlik';
       r.checks.push({ st: 'warn', t: s.cause === 'child' ? 'Bolalikdan nogironligi bor va ishlamagan: pensiya emas, ijtimoiy nafaqa beriladi' : 'Ish staji yo‘q: pensiya tayinlanmaydi, o‘rniga ijtimoiy nafaqa beriladi' });
@@ -1327,8 +1356,8 @@ function calc(s) {
     else if (s.cause === 'child' || s.onset < 20) {
       req = 2; extraOver = 2;
       const ok = months >= 24;
-      r.checks.push({ st: 'ok', t: (s.cause === 'child' ? 'Bolalikdan' : '20 yoshgacha') + ' nogironlik: pensiya olish uchun staj talab qilinmaydi (17-modda)' });
-      r.checks.push({ st: ok ? 'ok' : 'warn', t: 'Staj ' + stajText(months) + (ok ? ': 2 yildan ko‘p, pensiya to‘liq' : ': 2 yildan kam, pensiya 2 yilga nisbatan mutanosib (Pensiya jamg‘armasi amaliyoti)') });
+      r.checks.push({ st: 'ok', t: (s.cause === 'child' ? 'Bolalikdan' : '20 yoshgacha') + ' nogironlik: pensiya olish uchun staj talab qilinmaydi (17-modda)' + (s.curAge >= 20 ? '. Hozir ' + s.curAge + ' yoshda bo‘lsangiz ham talab o‘zgarmaydi: nogironlik boshlangan yosh olinadi' : '') });
+      r.checks.push({ st: ok ? 'ok' : 'warn', t: 'Staj ' + stajText(months) + (ok ? ': kamida 2 yil, pensiya to‘liq' : ': 2 yildan kam, pensiya 2 yilga nisbatan mutanosib (Pensiya jamg‘armasi amaliyoti)') });
     }
     else {
       req = disRequired(s.onset); extraOver = req;
@@ -1351,6 +1380,7 @@ function calc(s) {
     const n = Math.max(1, Math.min(10, s.members));
     r.checks.push({ st: 'ok', t: n + ' nafar mehnatga layoqatsiz oila a’zosi (19-modda)' });
     const reqTab = disRequired(s.deathAge);
+    if (months > Math.max(0, (s.deathAge - 14) * 12)) r.checks.push({ st: 'warn', t: 'Boquvchining staji (' + stajText(months) + ') vafot etgan paytdagi yoshiga (' + s.deathAge + ') nisbatan juda katta. Ma’lumotlarni tekshiring' });
     let req = 0;
     if (s.scause === 'pensioner') r.checks.push({ st: 'ok', t: 'Boquvchi pensioner bo‘lgan: staj talab qilinmaydi' });
     else if (s.scause === 'injury') r.checks.push({ st: 'ok', t: 'Ishdagi jarohatdan vafot: staj talab qilinmaydi (21-modda)' });
@@ -1472,7 +1502,7 @@ function readState() {
   return {
     type: val('ptype'), sex: val('sex'), priv: val('priv'), special: Math.max(0, parseFloat(String($('special').value).replace(',', '.')) || 0),
     birthY: !quickM && by >= 1930 && by <= 2015 ? by : null, birthM: parseInt($('birthM').value, 10) || 1,
-    group: val('group'), cause: val('cause'), onset: Math.max(0, parseInt($('onset').value, 10) || 0),
+    group: val('group'), cause: val('cause'), onset: Math.max(0, parseInt($('onset').value, 10) || 0), curAge: Math.min(100, Math.max(16, parseInt($('curAge').value, 10) || 16)),
     members: Math.max(1, Math.min(10, parseInt($('members').value, 10) || 1)), orphan: $('orphan').checked,
     scause: val('scause'), deathAge: Math.max(0, parseInt($('deathAge').value, 10) || 0),
     staj: y, stajM: y * 12 + mo, wmode, salary, yearsRes, titleK: quickM ? '0' : val('title'), underground: $('underground').checked, lone: $('lone').checked, card: $('card').checked
@@ -1534,6 +1564,8 @@ function render() {
   $('disBox').hidden = T !== 'dis';
   $('onsetBox').hidden = false; $('onsetRow').hidden = $('onsetLbl').hidden = s.cause === 'child';
   $('loneBox').hidden = s.group !== '2';
+  $('onset').max = s.curAge;
+  $('curAgeHint').textContent = s.cause === 'child' ? 'Kiritilgan stajni tekshirish uchun kerak.' : 'Staj va nogironlik belgilangan yoshni tekshirish uchun kerak.';
   $('groupHint').textContent = s.group === '1' ? 'I guruh nogironligida pensiyaga ustama qo‘shiladi: pensiyani hisoblash bazaviy miqdorining 75% (' + som(DIS1_BONUS) + ').' : (s.group === '3' ? 'III guruhga pensiya faqat Chernobil bilan bog‘liq holatda.' : '');
   $('survBox').hidden = T !== 'surv';
   $('simpleBox').hidden = s.wmode !== 'simple';
@@ -1559,7 +1591,7 @@ function render() {
   else if (T === 'priv') $('stajHint').textContent = pr ? 'Bu toifa uchun umumiy staj kamida ' + pr.total + ' yil bo‘lishi kerak.' : '';
   else if (T === 'dis') $('stajHint').textContent = s.cause === 'injury' ? 'Ishdagi jarohatda staj talab qilinmaydi, lekin ish haqi hisobga olinadi.' : 'Nogironlik belgilangan paytgacha bo‘lgan staj.';
   else $('stajHint').textContent = s.scause === 'general' ? 'Boquvchining vafot etgan kunigacha bo‘lgan staji.' : 'Bu holda staj talab qilinmaydi, lekin pensiya boquvchining ish haqidan hisoblanadi.';
-  $('onsetHint').textContent = s.cause === 'child' ? 'Staj hozirgi yoshga emas, nogironlik birinchi marta belgilangan yoshga qarab aniqlanadi. Bolalikdan nogironlikda pensiya olish uchun staj talab qilinmaydi, lekin staj 2 yildan kam bo‘lsa, pensiya 2 yilga nisbatan mutanosib hisoblanadi.' : s.cause === 'injury' ? 'Staj talab qilinmaydi. Shu yoshdagi talabdan (' + disRequired(s.onset) + ' yil) ortiq har bir yil uchun +1%.' : (s.onset < 20 ? '20 yoshgacha nogiron bo‘lganlarga pensiya olish uchun staj talab qilinmaydi. Staj 2 yildan kam bo‘lsa, pensiya 2 yilga nisbatan mutanosib.' : 'Shu yoshda to‘liq pensiya uchun ' + disRequired(s.onset) + ' yil staj kerak.');
+  $('onsetHint').textContent = s.cause === 'child' ? 'Bolalikdan nogironlikda pensiya olish uchun staj talab qilinmaydi' + (s.curAge >= 20 ? ', hozir ' + s.curAge + ' yoshda bo‘lsangiz ham: talab hozirgi yoshga emas, nogironlik boshlangan yoshga qarab aniqlanadi (17-modda).' : '.') + ' Staj 2 yildan kam bo‘lsa, pensiya 2 yilga nisbatan mutanosib hisoblanadi.' : s.cause === 'injury' ? 'Staj talab qilinmaydi. Shu yoshdagi talabdan (' + disRequired(s.onset) + ' yil) ortiq har bir yil uchun +1%.' : (s.onset < 20 ? '20 yoshgacha nogiron bo‘lganlarga pensiya olish uchun staj talab qilinmaydi. Staj 2 yildan kam bo‘lsa, pensiya 2 yilga nisbatan mutanosib.' : 'Shu yoshda to‘liq pensiya uchun ' + disRequired(s.onset) + ' yil staj kerak.');
   (function () {
     const rows = [['20 yoshgacha (bolalikdan ham)', 0]]; let from = 20;
     DIS_TABLE.forEach(([lim, yrs]) => { rows.push([lim === Infinity ? from + ' yosh va undan katta' : (from === 20 ? '20–' + (lim - 1) : from + '–' + (lim - 1)) + (lim === Infinity ? '' : ' yosh'), yrs]); from = lim; });
@@ -1680,7 +1712,7 @@ memEl.addEventListener('input', render);
 memEl.addEventListener('blur', () => setMem(parseInt(memEl.value, 10) || 1));
 
 document.querySelectorAll('input[type=radio]').forEach((el) => el.addEventListener('change', render));
-['onset', 'deathAge', 'special', 'birthY'].forEach((id) => $(id).addEventListener('input', render));
+['onset', 'curAge', 'deathAge', 'special', 'birthY'].forEach((id) => $(id).addEventListener('input', render));
 ['card', 'orphan', 'birthM', 'underground', 'lone'].forEach((id) => $(id).addEventListener('change', render));
 $('dock').addEventListener('click', () => { $('result').scrollIntoView({ behavior: 'smooth', block: 'start' }); });
 
