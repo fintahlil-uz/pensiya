@@ -2,6 +2,8 @@
 <html lang="uz" data-theme="light">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-roHIKjn6zYB7U333XB5NmRf+NFTIcOSsW6Zu77UUqQs='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'none'; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>FinTahlil.uz pensiya hisoblagichi</title>
 <meta name="description" content="Pensiyangiz qancha bo‘lishini taxminiy hisoblang: yoshga doir, imtiyozli, nogironlik va boquvchisini yo‘qotganlik pensiyasi. Qonun va 2026-yil miqdorlari asosida.">
@@ -19,7 +21,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231F2A44'/%3E%3Ctext x='32' y='44' font-family='Georgia,serif' font-weight='700' font-size='34' text-anchor='middle' fill='%23F4EFE6'%3EF%3C/text%3E%3Ccircle cx='47' cy='42' r='4' fill='%23B08D57'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 /* FinTahlil.uz brendi: krem fon, to'q ko'k asosiy, to'q yashil ikkinchi, mat oltin faqat kalit raqam uchun ("Old Money", minimalist).
    Layout: brend qatori; pensiya turi kartalari; shakl (chap) + yopishqoq natija (o'ng); pastda qo'llanma va brend bloki */
@@ -867,7 +869,7 @@ body[data-view="result"] { padding-bottom: 120px; }
         </fieldset>
         <div class="field" id="simpleBox">
           <label class="lbl" for="salary" id="salaryLbl">O‘rtacha oylik ish haqi (bugungi so‘mda)</label>
-          <div class="input-row"><input type="text" id="salary" inputmode="numeric" autocomplete="off" value="5 000 000"><span class="unit">so‘m</span></div>
+          <div class="input-row"><input type="text" id="salary" inputmode="numeric" autocomplete="off" maxlength="16" value="5 000 000"><span class="unit">so‘m</span></div>
           <div class="chips" id="chips"></div>
           <p class="hint" id="salaryHint"></p>
         </div>
@@ -1474,7 +1476,7 @@ const YR_DEFAULT = [[2021, 12, 2500000], [2022, 12, 3000000], [2023, 12, 3500000
     let opts = ''; for (let y = MAX_YEAR; y >= 2000; y--) opts += '<option value="' + y + '"' + (y === d[0] ? ' selected' : '') + '>' + y + '</option>';
     row.innerHTML = '<select id="yy' + i + '" aria-label="' + (i + 1) + '-qator: yil">' + opts + '</select>' +
       '<input type="number" id="ym' + i + '" inputmode="numeric" min="0" max="12" value="' + d[1] + '" aria-label="' + (i + 1) + '-qator: oylar soni">' +
-      '<input type="text" id="yw' + i + '" inputmode="numeric" autocomplete="off" value="' + fmt(d[2]) + '" aria-label="' + (i + 1) + '-qator: o‘rtacha oylik">';
+      '<input type="text" id="yw' + i + '" inputmode="numeric" autocomplete="off" maxlength="16" value="' + fmt(d[2]) + '" aria-label="' + (i + 1) + '-qator: o‘rtacha oylik">';
     box.appendChild(row);
   });
   for (let i = 0; i < YR_DEFAULT.length; i++) {
@@ -1500,11 +1502,11 @@ function readState() {
   const by = parseInt($('birthY').value, 10);
   const quickM = (document.querySelector('input[name=mode]:checked') || {}).value === 'quick';
   return {
-    type: val('ptype'), sex: val('sex'), priv: val('priv'), special: Math.max(0, parseFloat(String($('special').value).replace(',', '.')) || 0),
+    type: val('ptype'), sex: val('sex'), priv: val('priv'), special: Math.min(60, Math.max(0, parseFloat(String($('special').value).replace(',', '.')) || 0)),
     birthY: !quickM && by >= 1930 && by <= 2015 ? by : null, birthM: parseInt($('birthM').value, 10) || 1,
-    group: val('group'), cause: val('cause'), onset: Math.max(0, parseInt($('onset').value, 10) || 0), curAge: Math.min(100, Math.max(16, parseInt($('curAge').value, 10) || 16)),
+    group: val('group'), cause: val('cause'), onset: Math.min(100, Math.max(0, parseInt($('onset').value, 10) || 0)), curAge: Math.min(100, Math.max(16, parseInt($('curAge').value, 10) || 16)),
     members: Math.max(1, Math.min(10, parseInt($('members').value, 10) || 1)), orphan: $('orphan').checked,
-    scause: val('scause'), deathAge: Math.max(0, parseInt($('deathAge').value, 10) || 0),
+    scause: val('scause'), deathAge: Math.min(100, Math.max(0, parseInt($('deathAge').value, 10) || 0)),
     staj: y, stajM: y * 12 + mo, wmode, salary, yearsRes, titleK: quickM ? '0' : val('title'), underground: $('underground').checked, lone: $('lone').checked, card: $('card').checked
   };
 }
@@ -1832,7 +1834,7 @@ $('shareBtn').addEventListener('click', async () => {
 });
 // Oyma-oy kiritish: yig'indi ÷ ishlangan oylar
 const MON = ['Yanvar', 'Fevral', 'Mart', 'Aprel', 'May', 'Iyun', 'Iyul', 'Avgust', 'Sentyabr', 'Oktyabr', 'Noyabr', 'Dekabr'];
-$('mGrid').innerHTML = MON.map((m, k) => '<label class="mcell"><span>' + m + '</span><input type="text" id="mm' + k + '" inputmode="numeric" autocomplete="off" placeholder="—" aria-label="' + m + ' oyi ish haqi, so‘m"></label>').join('');
+$('mGrid').innerHTML = MON.map((m, k) => '<label class="mcell"><span>' + m + '</span><input type="text" id="mm' + k + '" inputmode="numeric" autocomplete="off" maxlength="16" placeholder="—" aria-label="' + m + ' oyi ish haqi, so‘m"></label>').join('');
 (function () { let o = ''; for (let y = MAX_YEAR; y >= 2000; y--) o += '<option value="' + y + '">' + y + '</option>'; $('mYear').innerHTML = o; $('mYear').value = String(Math.min(MAX_YEAR, NOW_Y - 1)); })();
 const isYears = () => document.querySelector('input[name=wmode]:checked').value === 'years';
 function howtoText() {
