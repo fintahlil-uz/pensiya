@@ -593,6 +593,9 @@ body[data-view="start"] #abBack { visibility: hidden; }
 .fbars { height: 120px; gap: 8px; }
 .fbars i { border-radius: 10px 10px 6px 6px; }
 #fAgeBox .seg span { border-radius: 16px; }
+/* Nogironlik sababi: tugmalar ustma-ust, to‘liq matn bir qatorda (2026-12-05) */
+.seg.seg-col { display: grid; grid-template-columns: 1fr; gap: 8px; }
+.seg.seg-col label { min-width: 0; }
 .wz-nav .btn-p, .wz-nav .btn-s { white-space: nowrap; padding: 15px 18px; font-size: 16px; }
 .rtop .rhead { flex-wrap: wrap; gap: 8px; }
 .rlabel { white-space: nowrap; }
@@ -753,7 +756,7 @@ body[data-view="result"] { padding-bottom: 120px; }
           </label>
           <fieldset>
             <legend>Nogironlik sababi</legend>
-            <div class="seg">
+            <div class="seg seg-col">
               <label><input type="radio" name="cause" value="general" checked><span>Umumiy kasallik</span></label>
               <label><input type="radio" name="cause" value="child"><span>Bolalikdan</span></label>
               <label><input type="radio" name="cause" value="injury"><span>Ishdagi jarohat yoki kasb kasalligi</span></label>
