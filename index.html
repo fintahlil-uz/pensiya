@@ -2,7 +2,7 @@
 <html lang="uz" data-theme="light">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-roHIKjn6zYB7U333XB5NmRf+NFTIcOSsW6Zu77UUqQs='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'none'; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-GDOXfeup0xIqZsropBRG/aLMo8gcN+tEgDlLsQEMl6o='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'none'; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>FinTahlil.uz pensiya hisoblagichi</title>
@@ -650,6 +650,40 @@ body[data-view="result"] { padding-bottom: 120px; }
 #editBtn, #rulesBtn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; }
 .mdock button .ic { width: 22px; height: 22px; }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; scroll-behavior: auto !important; } }
+
+/* Xorijda ishlangan staj (Nizom 41-band) */
+.xs .tag { display: inline-block; font-size: 11px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--gold); margin-bottom: 6px; }
+.xs h2 { display: flex; gap: 10px; align-items: center; }
+.xs .status { display: flex; gap: 10px; align-items: flex-start; border: 1px solid var(--warn-line); background: var(--warn-bg); color: var(--warn); border-radius: 12px; padding: 10px 12px; font-size: 13.5px; margin: 4px 0 14px; }
+.xs .status .ic { margin-top: 2px; }
+.xs h3 { font-size: 16px; margin: 0 0 10px; }
+.xs .xgrid { display: grid; gap: 16px; grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 860px) { .xs .xgrid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }
+.xs .xcalc { background: var(--hero); color: #F4EFE6; border-radius: 18px; padding: 16px; align-self: start; }
+.xs .xcalc h3 { color: #F4EFE6; }
+.xs .xrow { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 10px; margin: 0 0 14px; }
+.xs .xrow label { display: block; font-size: 12.5px; color: #C9C2B3; margin-bottom: 4px; }
+.xs .xrow input { width: 100%; min-width: 0; border: 1.5px solid transparent; border-radius: 12px; background: #F4EFE6; color: #1F2A44; font: inherit; font-size: 18px; font-weight: 700; padding: 10px 12px; font-variant-numeric: lining-nums tabular-nums; outline: none; }
+.xs .xrow input:focus-visible { border-color: #CFAE78; box-shadow: 0 0 0 3px rgba(207,174,120,.35); }
+.xs .xrow input[aria-invalid="true"] { border-color: #D9907F; }
+.xs .xbrk { font-size: 13.5px; border-top: 1px solid rgba(244,239,230,.18); }
+.xs .xbrk div { display: flex; justify-content: space-between; gap: 12px; padding: 8px 0; border-bottom: 1px solid rgba(244,239,230,.12); font-variant-numeric: lining-nums tabular-nums; }
+.xs .xbrk span:last-child { font-weight: 600; white-space: nowrap; }
+.xs .xtot { font-size: clamp(28px, 8vw, 34px); font-weight: 700; color: #CFAE78; margin: 12px 0 2px; font-variant-numeric: lining-nums tabular-nums; letter-spacing: -.01em; line-height: 1.15; }
+.xs .xsub { font-size: 12.5px; color: #C9C2B3; }
+.xs .xmsg { margin-top: 12px; font-size: 12.5px; background: rgba(207,174,120,.14); border-radius: 10px; padding: 9px 11px; color: #E0C08A; }
+.xs .xmsg.bad { background: rgba(217,144,127,.16); color: #F0B7A9; }
+.xs .xsteps { list-style: none; padding: 0; margin: 0; font-size: 13.5px; counter-reset: xs; }
+.xs .xsteps li { display: flex; gap: 10px; padding: 8px 0; border-bottom: 1px solid var(--line); }
+.xs .xsteps li::before { counter-increment: xs; content: counter(xs); flex: none; width: 24px; height: 24px; border-radius: 50%; border: 1.5px solid var(--gold); color: var(--gold); display: grid; place-items: center; font-weight: 700; font-size: 12px; }
+.xs .xsteps b { color: var(--navy); font-weight: 700; }
+.xs .xwhere { display: grid; gap: 8px; font-size: 13.5px; }
+.xs .xwhere div { display: flex; gap: 10px; align-items: center; background: var(--surface-2); border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; }
+.xs .xwhere .ic { color: var(--gold); }
+.xs .xask { margin-top: 14px; border: 1px dashed var(--gold); border-radius: 14px; padding: 12px 14px; background: var(--surface-2); }
+.xs .xask ul { margin: 0; padding-left: 18px; font-size: 13.5px; }
+.xs .xask li { margin-bottom: 3px; }
+.xs .xnote { font-size: 12.5px; color: var(--muted); margin: 12px 0 0; }
 </style>
 </head>
 <body>
@@ -1031,6 +1065,52 @@ body[data-view="result"] { padding-bottom: 120px; }
       </div>
     </section>
 
+    <section class="card span2 xs" id="xorij" aria-labelledby="xsTitle">
+      <span class="tag">Xorijda ishlaganlar uchun</span>
+      <h2 id="xsTitle"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/></svg>Xorijdagi stajni qo‘shish: qancha turadi?</h2>
+      <p class="lead">Qaysi yillari xorijda ishlaganingizni kiriting: hisoblagich o‘sha yillarni stajga qo‘shish uchun to‘lanadigan ijtimoiy soliqni ko‘rsatadi.</p>
+      <div class="status" role="note"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></svg><span>Rossiya 2023-yil 1-yanvardan 1992-yilgi MDH pensiya bitimidan chiqqan, yangi bitim hozircha yo‘q (muzokaralar davom etmoqda). Shuning uchun Rossiyada ishlagan yillar faqat O‘zbekistonga <b>ijtimoiy soliq to‘lansa</b> stajga qo‘shiladi. Qirg‘iziston, Ozarbayjon va Turkiya bilan bitimlar 2026-yilda imzolangan.</span></div>
+      <div class="xgrid">
+        <div class="xcalc">
+          <h3>Xorijda ishlagan davringiz</h3>
+          <div class="xrow">
+            <div><label for="xsFrom">Ketgan yil</label><input id="xsFrom" type="number" inputmode="numeric" min="1992" max="2100" step="1" value="2015" autocomplete="off"></div>
+            <div><label for="xsTo">Qaytgan yil</label><input id="xsTo" type="number" inputmode="numeric" min="1992" max="2100" step="1" value="2025" autocomplete="off"></div>
+          </div>
+          <div aria-live="polite">
+            <div class="xbrk" id="xsBrk"></div>
+            <div class="xtot" id="xsTot"></div>
+            <div class="xsub" id="xsSub"></div>
+            <div class="xmsg" id="xsMsg"></div>
+          </div>
+        </div>
+        <div>
+          <h3>Qanday qilinadi</h3>
+          <ol class="xsteps">
+            <li><span><b>Hujjatlarni yig‘ing.</b> Pasport (chegara belgilari bilan), Rossiya mehnat daftarchasi yoki konsullik ma’lumoti, JSHSHIR.</span></li>
+            <li><span><b>Pensiya jamg‘armasiga murojaat qiling.</b> Onlayn yoki tuman bo‘limi orqali. Qaysi yillar uchun qancha to‘lashni va to‘lov hisob raqamini aniqlang. 2027-yildan qog‘oz hujjat qabul qilinmaydi.</span></li>
+            <li><span><b>Ijtimoiy soliqni to‘lang.</b> Bir yo‘la yoki bo‘lib. To‘lov hujjatida F.I.Sh., JSHSHIR va qaysi davr uchun ekani yozilsin.</span></li>
+            <li><span><b>Stajni tekshiring.</b> my.gov.uz ilovasidagi «Mehnat faoliyati» bo‘limida mehnat tarixingizni ko‘ring. Xorij uchun to‘langan yillar qo‘shilganini Pensiya jamg‘armasida tasdiqlating.</span></li>
+          </ol>
+          <h3 style="margin-top:14px">Qayerga murojaat qilish</h3>
+          <div class="xwhere">
+            <div><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg><span>Pensiya jamg‘armasi: onlayn yoki tuman (shahar) bo‘limi</span></div>
+            <div><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg><span>Ishonch telefoni: <b>12-71</b></span></div>
+            <div><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20"/></svg><span>my.gov.uz ilovasi: «Mehnat faoliyati» bo‘limida mehnat tarixingiz</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="xask">
+        <h3>Pensiya jamg‘armasidan aniqlang</h3>
+        <ul>
+          <li>faqat ayrim yillar uchun to‘lash mumkinmi;</li>
+          <li>xorijdan turib to‘lash (buning uchun ilova tayyorlanmoqda);</li>
+          <li>Rossiyaga doimiy yashashga ko‘chib, keyin qaytgan bo‘lsangiz, stajingiz qanday hisoblanadi.</li>
+        </ul>
+      </div>
+      <p class="xnote">Summalar eng kam miqdor: ko‘proq to‘lasangiz, pensiyangiz ham ko‘proq bo‘ladi. 2019-yilgacha har oy uchun 1 BHM, 2019-yil uchun 4,5 BHM, 2020-yildan har yil uchun 1 BHM; summa to‘lov kunidagi BHM bo‘yicha olinadi (BHM 2026-yil 1-sentyabrdan 440 000 so‘m). Yillar to‘liq ishlangan deb hisoblandi. 2027-yil 1-yanvardan Pensiya jamg‘armasi qog‘oz hujjat qabul qilmaydi (PQ-355). Asos: Qonun 40-modda; VM 592-son qarori bilan tasdiqlangan Nizom, 41-band.</p>
+    </section>
+
     <section class="card" aria-labelledby="todayTitle">
       <h2 id="todayTitle">Bugungi kundagi hisoblash miqdorlari</h2>
       <p class="lead">Hisoblagich shu miqdorlar bilan ishlaydi. Holat: 2026-yil noyabr.</p>
@@ -1108,6 +1188,7 @@ body[data-view="result"] { padding-bottom: 120px; }
               <li><a href="https://lex.uz/docs/-1976988" target="_blank" rel="noopener">2337-son yo‘riqnoma: imtiyozli pensiya ro‘yxatlarini qo‘llash tartibi</a></li>
               <li><a href="https://lex.uz/ru/docs/-1297848" target="_blank" rel="noopener">Vazirlar Mahkamasining 2-son qarori, 03.01.2008: faxriy unvon egalariga to‘lovlar</a></li>
               <li><a href="https://president.uz/oz/lists/view/5113" target="_blank" rel="noopener">Prezident qarori (2022): kartaga oluvchilarga 1% qo‘shimcha</a></li>
+              <li><a href="https://lex.uz/docs/-6236060" target="_blank" rel="noopener">VM 592-son qarori, 13.10.2022: Davlat pensiyalarini tayinlash va to‘lash tartibi to‘g‘risidagi nizom (41-band: xorijda ishlaganlar)</a></li>
               <li><a href="https://gov.uz/oz/advice/64/document/1884" target="_blank" rel="noopener">Davlat xizmatlari: ish staji bo‘lmaganlar va mehnatga layoqatsizlarga nafaqalar (VM 119-son qarori asosida)</a></li>
               <li><a href="https://gov.uz/oz/pj/news/view/226187" target="_blank" rel="noopener">PQ-355, 28.09.2026: pensiya xizmatlarini raqamlashtirish (Pensiya jamg‘armasi xabari)</a></li>
             </ul>
@@ -1122,6 +1203,9 @@ body[data-view="result"] { padding-bottom: 120px; }
             </ul>
             <p style="margin-top:10px"><b>Tushuntirishlar va yangiliklar</b></p>
             <ul class="srclist">
+              <li><a href="https://gov.uz/oz/news/view/241375" target="_blank" rel="noopener">Hukumat portali: mehnat migratsiyasi, xorijdagi stajni tan olish bo‘yicha bitimlar (2026)</a></li>
+              <li><a href="https://www.gazeta.uz/oz/2026/11/02/length-of-service/" target="_blank" rel="noopener">Gazeta.uz: xorijdagi ish stajini tan olish, Rossiya bilan muzokaralar (02.11.2026)</a></li>
+              <li><a href="https://www.spot.uz/oz/2026/09/26/labor-migrants" target="_blank" rel="noopener">Spot.uz: migrantlar uchun ixtiyoriy ijtimoiy soliq, 3 yillik muddat (26.09.2026)</a></li>
               <li><a href="https://gov.uz/oz/pj/news/view/183000" target="_blank" rel="noopener">Pensiya jamg‘armasi: PF-115 farmoni, 2026-yil 1-iyuldan miqdorlar</a></li>
               <li><a href="https://gov.uz/oz/pj/sections/view/2061" target="_blank" rel="noopener">Pensiya jamg‘armasi: yakka tartibdagi koeffitsient va bazaviy miqdorlar</a></li>
               <li><a href="https://gov.uz/oz/advice/64/document/248" target="_blank" rel="noopener">Davlat xizmatlari: boquvchisini yo‘qotganlik pensiyasi</a></li>
@@ -2040,6 +2124,45 @@ applyMode();
 const h0 = location.hash.slice(1);
 if (h0 === 'result') setView('result'); else setView('start');
 showStep(0);
+
+// Xorijda ishlangan yillar uchun ijtimoiy soliq (VM 592 Nizomi, 41-band): 2019-yilgacha oyiga 1 BHM, 2019: 4,5 BHM, 2020-yildan yiliga 1 BHM
+(function () {
+  const fromEl = $('xsFrom'), toEl = $('xsTo');
+  if (!fromEl || !toEl) return;
+  const NOW_Y = new Date().getFullYear();
+  toEl.max = NOW_Y; fromEl.max = NOW_Y;
+  const yrs = (n) => n + ' yil';
+  const span = (a, b) => (a === b ? String(a) : a + '–' + b);
+  function out(rows, tot, sub, msg, bad) {
+    $('xsBrk').innerHTML = rows.map((r) => '<div><span>' + r[0] + '</span><span>' + r[1] + '</span></div>').join('');
+    $('xsTot').textContent = tot; $('xsSub').textContent = sub;
+    const m = $('xsMsg'); m.textContent = msg; m.hidden = !msg; m.classList.toggle('bad', !!bad);
+  }
+  function calc() {
+    const a = parseInt(fromEl.value, 10), b = parseInt(toEl.value, 10);
+    let err = '';
+    if (isNaN(a) || isNaN(b) || fromEl.value.length < 4 || toEl.value.length < 4) err = 'Ikkala yilni to‘liq kiriting, masalan 2015 va 2025.';
+    else if (a < 1992 || b < 1992) err = '1992-yil 13-martgacha bo‘lgan davr SSSR staji sifatida alohida hisoblanadi. 1992-yildan keyingi yillarni kiriting.';
+    else if (a > NOW_Y || b > NOW_Y) err = 'Yil ' + NOW_Y + '-yildan keyin bo‘lishi mumkin emas.';
+    else if (b < a) err = 'Qaytgan yil ketgan yildan oldin bo‘lishi mumkin emas.';
+    fromEl.setAttribute('aria-invalid', err && (isNaN(a) || a < 1992 || a > NOW_Y || b < a) ? 'true' : 'false');
+    toEl.setAttribute('aria-invalid', err && (isNaN(b) || b < 1992 || b > NOW_Y || b < a) ? 'true' : 'false');
+    if (err) { out([], '—', '', err, true); return; }
+    const rows = []; let total = 0;
+    const p1a = a, p1b = Math.min(b, 2018);
+    if (p1a <= p1b) { const n = p1b - p1a + 1, v = n * 12 * BHM; total += v; rows.push([span(p1a, p1b) + ' (' + yrs(n) + ', har oyiga 1 BHM)', som(v)]); }
+    if (a <= 2019 && b >= 2019) { const v = 4.5 * BHM; total += v; rows.push(['2019 (4,5 BHM)', som(v)]); }
+    const p3a = Math.max(a, 2020), p3b = b;
+    if (p3a <= p3b) { const n = p3b - p3a + 1, v = n * BHM; total += v; rows.push([span(p3a, p3b) + ' (' + yrs(n) + ', yiliga 1 BHM)', som(v)]); }
+    const n = b - a + 1, dl = b + 3;
+    const msg = dl < NOW_Y
+      ? 'Bir yo‘la to‘lash muddati qaytgan kuningizdan 3 yil, ya’ni ' + dl + '-yilda tugagan bo‘lishi mumkin. Pensiya jamg‘armasidan aniqlang.'
+      : 'To‘lov muddati: qaytgan kuningizdan 3 yil, ya’ni ' + dl + '-yilning shu kunigacha.';
+    out(rows, som(total), 'eng kam summa; to‘lansa, ' + yrs(n) + ' ish stajiga qo‘shiladi', msg, dl < NOW_Y);
+  }
+  [fromEl, toEl].forEach((e) => e.addEventListener('input', () => { if (e.value.length > 4) e.value = e.value.slice(0, 4); calc(); }));
+  calc();
+})();
 </script>
 </body>
 </html>
