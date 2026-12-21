@@ -2,7 +2,7 @@
 <html lang="uz" data-theme="light">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-GDOXfeup0xIqZsropBRG/aLMo8gcN+tEgDlLsQEMl6o='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'none'; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Q4sil5O+ErkRszrsrpQdV0GdmY45eibiZs2zu4YU2YI='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'none'; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>FinTahlil.uz pensiya hisoblagichi</title>
@@ -529,19 +529,12 @@ body[data-view="start"] #abBack { visibility: hidden; }
 .hl b { display: block; font-size: 17px; font-weight: 700; color: #1F2A44; }
 .hl small { display: block; font-size: 13px; color: var(--muted); }
 .dotic { width: 40px; height: 40px; border-radius: 50%; background: #fff; display: grid; place-items: center; font-size: 18px; flex: none; box-shadow: 0 2px 8px rgba(31,42,68,.08); }
-.sdash { display: grid; gap: 14px; }
-.stitle { font-size: clamp(30px, 8vw, 40px); line-height: 1.1; color: #1F2A44; margin: 4px 0 0; }
-.sdesc { margin: 0; color: var(--muted); font-size: 15px; line-height: 1.5; }
 .ribbon { display: flex; height: 58px; border-radius: 16px; overflow: hidden; }
 .ribbon > div { flex: 1; display: flex; flex-direction: column; justify-content: center; padding: 0 clamp(10px, 3.5vw, 16px); min-width: 0; }
 .ribbon small { font-size: 12px; opacity: .85; white-space: nowrap; }
 .ribbon b { font-size: clamp(14px, 4.4vw, 17px); font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .ribbon .ra { background: #1F2A44; color: #fff; clip-path: polygon(0 0, 100% 0, calc(100% - 18px) 100%, 0 100%); }
 .ribbon .rbn { background: #CFAE78; color: #1F2A44; margin-left: -14px; padding-left: 26px; text-align: right; align-items: flex-end; clip-path: polygon(18px 0, 100% 0, 100% 100%, 0 100%); }
-.tiles2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-.tile2 { background: var(--surface); border: 1px solid var(--glass-b); border-radius: 22px; padding: 16px; box-shadow: var(--sh); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); }
-.tile2 span { display: block; font-size: 11.5px; font-weight: 800; letter-spacing: .06em; color: var(--muted); }
-.tile2 b { display: block; font-size: 17px; font-weight: 800; color: #1F2A44; margin-top: 6px; }
 .btn-p { padding: 17px 18px; font-size: 17px; }
 .startv .fine { color: var(--muted); }
 /* Wizard */
@@ -684,9 +677,98 @@ body[data-view="result"] { padding-bottom: 120px; }
 .xs .xask ul { margin: 0; padding-left: 18px; font-size: 13.5px; }
 .xs .xask li { margin-bottom: 3px; }
 .xs .xnote { font-size: 12.5px; color: var(--muted); margin: 12px 0 0; }
+/* ===== Kirish ekrani (2026-12-22): mahalla ustida tong, umr yo'li bo'ylab yosh va pensiya ===== */
+body[data-view="start"] { background: #141C33; padding: 0; }
+body[data-view="start"] .wrap { max-width: none; padding: 0; position: relative; }
+body[data-view="start"] .appbar { position: absolute; inset: 0 0 auto; grid-template-columns: 1fr 44px; padding: 14px 20px; }
+body[data-view="start"] #abBack { display: none; }
+body[data-view="start"] .appbar .brand { justify-self: start; font-size: 21px; }
+body[data-view="start"] .abbox { right: 20px; top: 64px; }
+.startv { display: block; max-width: none; margin: 0; }
+.pm { position: relative; height: 100vh; height: 100svh; min-height: 560px; overflow: hidden; color: #F6F2EA; display: flex; flex-direction: column; gap: 10px; padding: 74px 20px calc(12px + env(safe-area-inset-bottom, 0px)); }
+.pm > *:not(.pm-st) { position: relative; z-index: 5; }
+.pm h1 { font-size: min(33px, 9.2vw); line-height: 1.06; letter-spacing: -.035em; color: inherit; }
+.pm h1 em { font-style: normal; color: #E0C08A; }
+.pm .modes { position: absolute; top: 14px; right: 72px; z-index: 51; height: 44px; padding: 3px; border-color: rgba(255,255,255,.22); }
+.pm .modes .mcard .mc { padding: 0 11px; height: 36px; }
+.pm .modes .mcard b { font-size: 13.5px; }
+.pm .modes b span { display: none; }
+.pm-sum small { display: block; min-height: 1.5em; font-size: 14px; font-weight: 600; color: #D5D9E4; }
+.pm-roll { display: flex; min-height: 1.15em; font-size: 35px; font-weight: 800; letter-spacing: -.03em; line-height: 1.15; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.pm-roll i { font-style: normal; display: block; height: 1.15em; overflow: hidden; }
+.pm-roll s { text-decoration: none; display: block; transition: transform .38s cubic-bezier(.2,.9,.2,1); }
+.pm-roll u { text-decoration: none; display: block; height: 1.15em; }
+.pm-roll .sp { width: .24em; }
+.pm-roll .un { font-size: .5em; align-self: flex-end; margin: 0 0 .22em .35em; letter-spacing: 0; }
+.pm-rng { display: grid; gap: 2px; margin-top: auto; font-weight: 700; font-size: 15px; }
+.pm-rng > span { display: flex; justify-content: space-between; }
+.pm-rng input { -webkit-appearance: none; appearance: none; width: 100%; height: 44px; margin: 0; padding: 0; border: 0; background: none; cursor: pointer; touch-action: pan-y; }
+.pm-rng input::-webkit-slider-runnable-track { height: 8px; border-radius: 9px; background: linear-gradient(90deg, #CFAE78 var(--v, 100%), rgba(246,242,234,.24) 0); }
+.pm-rng input::-moz-range-track { height: 8px; border-radius: 9px; background: linear-gradient(90deg, #CFAE78 var(--v, 100%), rgba(246,242,234,.24) 0); }
+.pm-rng input::-webkit-slider-thumb { -webkit-appearance: none; width: 30px; height: 30px; margin-top: -11px; border-radius: 50%; background: #CFAE78; border: 5px solid #fff; box-shadow: 0 3px 10px rgba(31,42,68,.33); }
+.pm-rng input::-moz-range-thumb { width: 22px; height: 22px; border-radius: 50%; background: #CFAE78; border: 5px solid #fff; }
+.pm-rng input:focus-visible { outline: 3px solid #E0C08A; outline-offset: 2px; border-radius: 10px; }
+.pm #startBtn { width: 100%; min-height: 58px; padding: 8px 30px; border: 0; border-radius: 18px; background: #E0C08A; color: #1F2A44; font: inherit; font-weight: 800; font-size: 17px; line-height: 1.25; cursor: pointer; transition: transform .25s; box-shadow: none; }
+.pm #startBtn small { display: block; font-size: 13px; font-weight: 600; color: #3B465F; }
+.pm #startBtn:active { transform: scale(.97); }
+.pm #startBtn:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+.pm .fine { margin: 0; font-size: 12px; line-height: 1.4; color: #C3C8D6; }
+.pm-st { position: absolute; inset: 0; z-index: 0; }
+.pm-st > svg { position: relative; display: block; width: 100%; height: 100%; }
+.pm-sky { position: absolute; inset: 0; opacity: .1; background: linear-gradient(#26345A, #5D6384 34%, #C79F7C 62%, #F4DCAE 82%); }
+.pm-pin { position: absolute; translate: -50% calc(-100% - 26px); padding: 6px 10px; border-radius: 14px; background: #fff; color: #1F2A44; font-weight: 700; font-size: 13px; line-height: 1.25; white-space: nowrap; text-align: center; opacity: 0; transform: translateY(14px) scale(.8); transition: opacity .5s, transform .5s cubic-bezier(.2,1.5,.4,1); }
+.pm-pin.on { opacity: 1; transform: none; }
+.pm-pin small { display: block; font-weight: 600; font-size: 11.5px; color: #5B6375; }
+.pm-pin::after { content: ""; position: absolute; left: 50%; top: 100%; width: 2px; height: 10px; background: #F0D9AA; }
+.pm-pin.end { background: #E0C08A; }
+.pm-pin.end small { color: #3B465F; }
+.pm-me { position: absolute; left: 0; top: 0; width: 46px; height: 46px; margin: -23px; border-radius: 50%; background: #CFAE78; border: 4px solid #fff; color: #1F2A44; display: grid; place-items: center; font-weight: 800; font-size: 16px; box-shadow: 0 8px 20px -6px rgba(31,42,68,.47); }
+.pm-in { animation: pmin .9s both cubic-bezier(.2,.8,.2,1); }
+@keyframes pmin { from { opacity: 0; transform: translateY(22px); } }
+.pm-dr { stroke-dasharray: 1; animation: pmdr var(--d, 1.4s) var(--w, 0s) both cubic-bezier(.5,0,.3,1); }
+@keyframes pmdr { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+.pm-fi { animation: pmfi .9s var(--w, 0s) both; }
+@keyframes pmfi { from { opacity: 0; } }
+.pm-st.still * { animation: none !important; }
+.pm-b { background: #F6F2EA; color: #1F2A44; padding: 26px 20px calc(30px + env(safe-area-inset-bottom, 0px)); }
+.pm-b > * { max-width: 1180px; margin-left: auto; margin-right: auto; }
+.pm-b #modeDesc { margin-top: 0; margin-bottom: 18px; font-size: 16px; line-height: 1.5; text-wrap: pretty; }
+.pm-f { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 20px; border-top: 1px solid rgba(31,42,68,.16); padding-top: 16px; }
+.pm-f span { display: block; font-size: 13.5px; font-weight: 600; color: #6A6458; }
+.pm-f b { display: block; font-size: 16px; font-weight: 800; line-height: 1.3; }
+.pm-b .fine { margin-top: 18px; margin-bottom: 0; text-align: left; }
+body[data-view="start"] .copy { margin: 0; padding: 14px 20px; color: #C3C8D6; }
+@media (max-width: 899px) and (max-height: 620px) { .pm-pin { display: none; } }
+@media (max-width: 349px) { .pm { padding-left: 14px; padding-right: 14px; } body[data-view="start"] .appbar { padding-left: 14px; padding-right: 14px; } body[data-view="start"] .appbar .brand { font-size: 18px; } .pm .modes { right: 64px; } .pm .modes .mcard .mc { padding: 0 9px; } .pm-roll { font-size: 31px; } }
+@media (min-width: 900px) {
+  body[data-view="start"] .appbar { padding: 18px 48px; }
+  body[data-view="start"] .abbox { right: 48px; top: 70px; }
+  .pm { display: block; min-height: 600px; padding: 0; }
+  .pm .modes { top: 18px; right: 108px; }
+  .pm .modes .mcard .mc { padding: 0 18px; }
+  .pm .modes .mcard b { font-size: 15px; }
+  .pm .modes b span { display: inline; }
+  .pm-c { position: absolute !important; left: 48px; top: 88px; width: 560px; display: grid; gap: 13px; justify-items: start; }
+  .pm h1 { font-size: min(58px, 4.6vw); }
+  .pm-sum small { font-size: 16px; }
+  .pm-roll { font-size: 46px; }
+  .pm-rng { width: 100%; max-width: 380px; margin: 0; }
+  .pm #startBtn { width: auto; }
+  .pm #startBtn:hover { transform: translateY(-2px); }
+  .pm .pm-n { position: absolute; left: 48px; bottom: 14px; font-size: 13px; color: #D5D9E4; }
+  .pm-pin { translate: -50% calc(-100% - 30px); padding: 8px 14px; font-size: 15px; }
+  .pm-pin small { font-size: 13px; }
+  .pm-pin::after { height: 14px; }
+  .pm-me { width: 58px; height: 58px; margin: -29px; border-width: 5px; font-size: 19px; }
+  .pm-b { padding: 34px 48px 40px; }
+  .pm-f { grid-template-columns: repeat(4, 1fr); }
+}
+@media (max-width: 899px) { .pm-c { display: contents; } .pm-c > * { position: relative; z-index: 5; } }
+@media (min-width: 900px) and (max-height: 700px) { .pm-c { top: 76px; gap: 10px; } .pm h1 { font-size: min(50px, 4.2vw); } }
+@media (prefers-reduced-motion: reduce) { .pm *, .pm *::after { animation: none !important; } }
 </style>
 </head>
-<body>
+<body data-view="start">
 <div class="wrap">
   <div class="appbar">
     <button type="button" class="rb" id="abBack" aria-label="Orqaga"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6"/></svg></button>
@@ -711,22 +793,30 @@ body[data-view="result"] { padding-bottom: 120px; }
   </div>
 
   <section class="startv" id="startView" aria-label="Hisoblash turini tanlang">
-    <div class="modes" role="radiogroup" aria-label="Hisoblash turi">
-      <label class="mcard"><input type="radio" name="mode" value="quick" checked><span class="mc"><b>Qisqa hisob</b><em>≈1 daqiqa</em><small>Pensiya turi, siz haqingizda, staj va o‘rtacha oylik. Tez, taxminiy natija.</small></span></label>
-      <label class="mcard"><input type="radio" name="mode" value="full"><span class="mc"><b>Batafsil hisob</b><em>≈3 daqiqa</em><small>Qo‘shimcha: yillar bo‘yicha oylik, tug‘ilgan sana (pensiya sanasi), faxriy unvon. Natija shaxsiy holatingizga yaqinroq bo‘ladi.</small></span></label>
+    <div class="pm" id="pm">
+      <div class="pm-st" id="pmSt" aria-hidden="true"><div class="pm-sky" id="pmSky"></div><svg id="pmSvg"></svg><div id="pmPins"></div><div class="pm-me" id="pmMe"></div></div>
+      <div class="modes" role="radiogroup" aria-label="Hisoblash turi">
+        <label class="mcard"><input type="radio" name="mode" value="quick" checked><span class="mc"><b>Qisqa<span> hisob</span></b></span></label>
+        <label class="mcard"><input type="radio" name="mode" value="full"><span class="mc"><b>Batafsil<span> hisob</span></b></span></label>
+      </div>
+      <div class="pm-c">
+        <h1 class="pm-in">Pensiyangiz <em>qancha</em> bo‘ladi?</h1>
+        <div class="pm-sum pm-in"><small id="pmCap">35 yil staj bilan, oyiga</small><div class="pm-roll" id="pmRoll" aria-hidden="true"></div></div>
+        <label class="pm-rng pm-in"><span>Yoshingiz<b id="pmAge">60 yosh</b></span><input type="range" id="pmR" min="25" max="60" value="60"></label>
+        <button type="button" class="pm-in" id="startBtn">Hisoblashni boshlash<small id="goMode"></small></button>
+      </div>
+      <p class="fine pm-n">Misol: erkak kishi, o‘rtacha oylik 4 000 000 so‘m, 25 yoshdan uzluksiz ish. Natija taxminiy.</p>
     </div>
-    <div class="card sdash">
-      <div class="hl"><span class="dotic"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><div><b>Pensiya hisoblagich</b><small>Qonun va 2026-yil miqdorlari asosida</small></div></div>
-      <h1 class="stitle">Pensiyangiz <span class="gold">qancha</span> bo‘ladi?</h1>
-      <p class="sdesc" id="modeDesc"></p>
-      <div class="ribbon"><div class="ra"><small>Turlari</small><b>4 ta pensiya</b></div><div class="rbn"><small>Natija</small><b id="rbnRes">bugun + kelajak</b></div></div>
+    <div class="pm-b">
+      <p id="modeDesc"></p>
+      <div class="pm-f">
+        <div><span>Turlari</span><b>4 ta pensiya</b></div>
+        <div><span>Natija</span><b id="rbnRes">bugun + kelajak</b></div>
+        <div><span>Ma’lumotlar</span><b>2026-yil noyabr</b></div>
+        <div><span>Usul</span><b>Pensiya jamg‘armasi</b></div>
+      </div>
+      <p class="fine">Ikkala hisob ham taxminiy. Rasmiy miqdorni Pensiya jamg‘armasi staj va ish haqi yozuvlaringiz bo‘yicha belgilaydi.</p>
     </div>
-    <div class="tiles2">
-      <div class="tile2"><span>MA’LUMOTLAR</span><b>2026-yil noyabr</b></div>
-      <div class="tile2"><span>USUL</span><b>Pensiya jamg‘armasi</b></div>
-    </div>
-    <button type="button" class="btn-p" id="startBtn">Hisoblashni boshlash</button>
-    <p class="fine">Ikkala hisob ham taxminiy. Rasmiy miqdorni Pensiya jamg‘armasi staj va ish haqi yozuvlaringiz bo‘yicha belgilaydi.</p>
   </section>
   <div id="typesHold">
   <p class="types-h" id="typesLabel">Qaysi pensiyani hisoblaymiz?</p>
@@ -1846,6 +1936,105 @@ $('dock').addEventListener('click', () => { $('result').scrollIntoView({ behavio
   $('baseTable').innerHTML = BASES.filter((b) => b[0] >= 2000).slice().reverse().map((b) => '<tr><td>' + String(b[1]).padStart(2, '0') + '.' + b[0] + ' dan</td><td>' + som(b[2]) + '</td></tr>').join('');
 })();
 
+// ===== Kirish ekrani: yosh surilsa belgi umr yo'lidan yuradi, quyosh ko'tariladi, misol pensiya o'sadi =====
+const PM = (() => {
+  const box = $('pm'), st = $('pmSt'), svg = $('pmSvg'), rng = $('pmR'), me = $('pmMe'), sky = $('pmSky'), roll = $('pmRoll');
+  const calm = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // Misol asosiy hisoblagichning o'zi bilan hisoblanadi: erkak, yoshga doir pensiya, 4 000 000 so'm
+  const sample = (years) => calc({ type: 'age', sex: 'm', stajM: years * 12, salary: 4000000, titleK: '0', card: false });
+  let key = '', put = null, cur = 0, aim = 0, raf = 0, auto = null, seen = false, t0 = 0;
+  function digitsTo(n) {
+    const s = String(Math.round(n)).replace(/\B(?=(\d{3})+$)/g, ' ');
+    if (roll.dataset.l !== String(s.length)) {
+      roll.dataset.l = s.length;
+      roll.innerHTML = [...s].map((c) => c === ' ' ? '<i class="sp"></i>' : '<i class="dg"><s>' + [...'0123456789'].map((d) => '<u>' + d + '</u>').join('') + '</s></i>').join('') + '<i class="un">so‘m</i>';
+    }
+    const ds = s.replace(/ /g, '');
+    roll.querySelectorAll('.dg > s').forEach((e, i) => { e.style.transform = 'translateY(' + -1.15 * ds[i] + 'em)'; });
+  }
+  function show(age) {
+    const y = age - 25, r = sample(y), pens = r.kind === 'pension' || r.kind === 'partial';
+    const cap = pens ? y + ' yil staj bilan, oyiga' : y + ' yil staj: pensiya uchun kamida ' + MIN_PARTIAL + ' yil kerak';
+    rng.value = age; rng.style.setProperty('--v', y / 35 * 100 + '%');
+    rng.setAttribute('aria-valuetext', age + ' yosh. ' + cap + (pens ? ' ' + som(r.total) : ''));
+    me.textContent = age; $('pmAge').textContent = age + ' yosh'; $('pmCap').textContent = cap;
+    digitsTo(pens ? r.total : 0);
+    st.querySelectorAll('.pm-pin').forEach((p) => p.classList.toggle('on', age >= +p.dataset.y));
+    aim = y / 35; if (calm()) { cur = aim; if (put) put(cur); } else run();
+  }
+  // Harakat tugagach sikl to'xtaydi: telefon batareyasi bekorga sarflanmaydi
+  function run() { if (!raf && document.body.dataset.view === 'start') raf = requestAnimationFrame(tick); }
+  function tick(now) {
+    raf = 0;
+    if (auto) {
+      const q = Math.min(1, Math.max(0, (now - auto) / 5200)), e = q < .5 ? 2 * q * q : 1 - ((-2 * q + 2) ** 2) / 2, a = Math.round(25 + 35 * e);
+      if (q === 1) auto = null;
+      if (a !== +rng.value) show(a);
+    }
+    cur += (aim - cur) * .08; if (Math.abs(aim - cur) < .0004) cur = aim;
+    if (put) put(cur);
+    if (auto || cur !== aim) run();
+  }
+  const curve = (p) => { let d = 'M' + p[0]; for (let i = 0; i < p.length - 1; i++) { const a = p[i - 1] || p[i], b = p[i], c = p[i + 1], e = p[i + 2] || c; d += 'C' + (b[0] + (c[0] - a[0]) / 6) + ' ' + (b[1] + (c[1] - a[1]) / 6) + ' ' + (c[0] - (e[0] - b[0]) / 6) + ' ' + (c[1] - (e[1] - b[1]) / 6) + ' ' + c[0] + ' ' + c[1]; } return d; };
+  // Tog'lar va mahalla chizmasi: B — yer chizig'i, k — bino kattaligi, x0 — birinchi bino o'rni, sr — quyosh radiusi
+  function town(W, H, m, k, B, x0, sr) {
+    const ridge = (y, amp, n, sd) => { let d = ''; for (let i = 0; i <= n; i++) { const q = (Math.sin(i * sd) * .5 + .5) * (i % 2 ? 1 : .35); d += (i ? 'L' : 'M') + (i / n * 1.1 - .05) * W + ' ' + (y - q * amp); } return d; };
+    const r1 = ridge(B - 70 * k, 190 * k, m ? 9 : 15, 2.3), r2 = ridge(B - 26 * k, 120 * k, m ? 11 : 19, 1.7), cl = 'V' + H + 'H' + -W * .05 + 'z';
+    const win = (x, y) => `<rect class="wn" x="${x}" y="${y}" width="16" height="22" rx="2" fill="#FFD98F" stroke="none"/>`;
+    const house = (w, h) => [w, `<path d="M0 0V${-h}H${w}V0" class="so"/><path d="M-8 ${-h}H${w + 8}"/>` + win(w * .22, -h + 22) + win(w * .62, -h + 22)];
+    const dome = (w, h) => [w, `<path d="M0 0V${-h}H${w}V0" class="so"/><path d="M8 ${-h}q-14-${w * .62} ${w / 2 - 8} -${w * .72} ${w / 2 + 6} ${w * .1} ${w / 2 - 8} ${w * .72}" class="so"/><path d="M${w / 2} ${-h - w * .72}v-20"/><path d="M${w * .3} 0v${-h * .5}q${w * .2}-${h * .36} ${w * .4} 0V0"/><path d="M${w * .32} ${-h - 4}q2-40 ${w * .16}-${w * .62}M${w * .68} ${-h - 4}q-2-40 -${w * .16}-${w * .62}"/>`];
+    const minar = (h) => [44, `<path d="M4 0l6-${h}h24l6 ${h}" class="so"/><path d="M4 ${-h}h36v-14H4zM10 ${-h - 14}q12-34 24 0M22 ${-h - 31}v-16M8 ${-h * .35}h28M9 ${-h * .62}h26"/>`];
+    const pop = (h) => [36, `<path d="M18 0V${-h}"/><path d="M18 ${-h}Q-6 ${-h * .4} 18 ${-h * .14}Q42 ${-h * .4} 18 ${-h}z" class="gr"/>`];
+    const seq = [house(120, 74), pop(130), house(96, 96), pop(160), pop(120), dome(150, 92), minar(210), house(130, 70), pop(150), house(100, 104), house(140, 66), pop(170), pop(140), dome(110, 70), house(120, 90), pop(120), house(150, 72)];
+    let x = x0, tw = '';
+    // Keng ekranda qator o'ng chetgacha yetsin
+    for (let i = 0; i < 60 && x * k < W; i++) { const [w, h] = seq[i % seq.length]; tw += `<g transform="translate(${x} 0)">${h}</g>`; x += w + (i % 3 ? 14 : 26); }
+    svg.innerHTML = `<defs><radialGradient id="pmGl"><stop offset="0" stop-color="#FFE9B8" stop-opacity=".95"/><stop offset=".35" stop-color="#FFD48A" stop-opacity=".5"/><stop offset="1" stop-color="#FFD48A" stop-opacity="0"/></radialGradient></defs>
+<g id="pmStars">${Array.from({ length: m ? 26 : 60 }, (_, i) => `<circle cx="${(i * 137.5) % W}" cy="${(i * 61.8) % (H * .5)}" r="${1 + i % 3 * .6}" fill="#fff" opacity="${.35 + i % 4 * .15}"/>`).join('')}</g>
+<g id="pmSun"><circle r="${m ? sr * 5.4 : 420}" fill="url(#pmGl)"/><circle r="${sr}" fill="#FFF1CF"/></g>
+<g fill="none" stroke-linejoin="round" stroke-linecap="round"><path d="${r1 + cl}" fill="#6D7391" class="pm-fi"/><path class="pm-dr" pathLength="1" style="--d:2.4s" d="${r1}" stroke="#F6E3BD" stroke-width="3"/><path d="${r2 + cl}" fill="#424C70" class="pm-fi"/><path class="pm-dr" pathLength="1" style="--d:2.4s;--w:.3s" d="${r2}" stroke="#D9C49B" stroke-width="3"/>
+<path d="M0 ${B - 1}H${W}V${H}H0z" fill="#1A2440"/><g transform="translate(0 ${B}) scale(${k})" stroke="#F0D9AA" stroke-width="${m ? 3.6 : 3}" id="pmTown">${tw}</g></g>`;
+    svg.querySelectorAll('#pmTown .so').forEach((e) => e.setAttribute('fill', '#26314F'));
+    svg.querySelectorAll('#pmTown .gr').forEach((e) => e.setAttribute('fill', '#2F4F3E'));
+    svg.querySelectorAll('#pmTown path').forEach((e, i) => { e.setAttribute('pathLength', 1); e.classList.add('pm-dr'); e.style.setProperty('--w', .5 + (i % 26) * .05 + 's'); });
+    svg.querySelectorAll('.wn').forEach((e, i) => { e.classList.add('pm-fi'); e.style.setProperty('--w', 1.6 + (i * 7 % 11) * .12 + 's'); });
+  }
+  function build(still) {
+    const W = st.clientWidth, H = st.clientHeight; if (!W || !H) return;
+    const m = window.innerWidth < 900, lbl = rng.parentNode, top = m ? lbl.offsetTop : 0, sum = $('pmCap').parentNode, sb = m ? sum.offsetTop + sum.offsetHeight : 0, k0 = [W, H, top, sb].join();
+    if (k0 === key) return; key = k0;
+    const R = m ? top - 8 : H - 44, Z = m ? Math.min(150, H * .17) : H * .2, B = R - Z, k = m ? Math.min(.6, H / 1400, (B - sb - 4) / 270) : Math.min(.74, H / 1080);
+    // Telefonda quyosh va tog'lar yozuv ostiga kirmaydi
+    const sr = m ? Math.min(42, (B - sb) * .27) : 72, rise = m ? Math.min(.33 * H, B - sb - sr - 4) / H : .56;
+    st.classList.toggle('still', !!still);
+    svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H); town(W, H, m, k, B, m ? -560 : -40, sr);
+    const P = (m ? [[-.05, .82], [.16, .8], [.42, .5], [.66, .72], [.86, .42]] : [[-.03, .72], [.12, .74], [.3, .5], [.46, .72], [.64, .42], [.78, .5], [.9, .24]]).map(([x, y]) => [x * W, B + y * Z]), d = curve(P), w = m ? 20 : 32;
+    svg.insertAdjacentHTML('beforeend', `<g fill="none" stroke-linecap="round"><path d="${d}" stroke="#3A466B" stroke-width="${w}"/><path id="pmWay" d="${d}" stroke="#4F8067" stroke-width="${w}"/><path d="${d}" stroke="#F0D9AA" stroke-width="2.5" stroke-dasharray="${m ? '8 10' : '14 16'}"/></g>`);
+    const way = $('pmWay'), len = way.getTotalLength(), at = (q) => len * (.14 + .86 * q), sun = $('pmSun'), stars = $('pmStars');
+    way.style.strokeDasharray = len;
+    $('pmPins').innerHTML = [[25, 'Birinchi ish', '25 yosh'], [50, '25 yil staj', 'oylikning 55%'], [60, '35 yil staj', 'oylikning 65%']].filter((q) => !m || q[0] === 60).map(([y, t, u]) => { const p = way.getPointAtLength(at((y - 25) / 35)); return `<div class="pm-pin${y === 60 ? ' end' : ''}${+rng.value >= y ? ' on' : ''}" data-y="${y}" style="left:${Math.max(80, Math.min(W - (m ? 70 : 100), p.x))}px;top:${p.y}px">${t}<small>${u}</small></div>`; }).join('');
+    put = (q) => {
+      const p = way.getPointAtLength(at(q)), e = .06 + .94 * q;
+      me.style.transform = 'translate(' + p.x + 'px,' + p.y + 'px)'; way.style.strokeDashoffset = len - at(q);
+      sun.setAttribute('transform', 'translate(' + W * (m ? .6 + .12 * q : .56 + .16 * q) + ' ' + (B - (-.08 * (1 - q) + e * rise) * H) + ')');
+      sky.style.opacity = .1 + .9 * Math.min(1, e * 1.15); stars.style.opacity = 1 - Math.min(1, e * 1.6);
+    };
+    put(cur);
+  }
+  rng.addEventListener('input', () => { auto = null; show(+rng.value); });
+  window.addEventListener('resize', () => { if (document.body.dataset.view === 'start') build(true); });
+  function stop() { if (auto) { auto = null; show(60); } if (raf) cancelAnimationFrame(raf); raf = 0; }
+  function start() {
+    if (seen) { stop(); cur = aim; st.classList.add('still'); build(true); show(+rng.value); return; }
+    seen = true; t0 = performance.now();
+    if (calm()) { build(true); show(60); return; }
+    show(25); cur = 0; build(false); auto = performance.now() + 1700; run();
+    // Shrift yuklangach balandliklar o'zgarsa, chizma joyiga moslanadi
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { if (document.body.dataset.view === 'start') build(performance.now() - t0 > 900); });
+  }
+  return { start, stop };
+})();
+
 // ===== Mix: qadam-baqadam =====
 $('typesSlot').appendChild(document.querySelector('.types'));
 $('typesLabel').hidden = true;
@@ -1867,6 +2056,7 @@ const isDesk = () => window.matchMedia('(min-width: 1024px)').matches;
 function setView(v) {
   if (v === 'result' && isDesk()) v = 'wizard';
   document.body.dataset.view = v;
+  if (v === 'start') PM.start(); else PM.stop();
   try { history.replaceState(null, '', v === 'start' ? location.pathname : location.pathname + '#' + v); } catch (e) {}
   window.scrollTo({ top: 0, behavior: 'auto' });
 }
@@ -1900,7 +2090,7 @@ $('abRules').addEventListener('click', () => { $('abBox').hidden = true; if (doc
 $('abMenu').addEventListener('click', (e) => { e.stopPropagation(); const b = $('abBox'); b.hidden = !b.hidden; $('abMenu').setAttribute('aria-expanded', String(!b.hidden)); });
 document.addEventListener('click', (e) => { if (!e.target.closest('.appbar')) $('abBox').hidden = true; });
 $('abBack').addEventListener('click', () => { const v = document.body.dataset.view; if (v === 'result') { setView('wizard'); showStep(stepIds().length - 1); } else if (v === 'wizard') { if (isDesk() || wzStep === 0) setView('start'); else showStep(wzStep - 1); } });
-function modeDesc() { $('rbnRes').textContent = getMode() === 'quick' ? 'bugungi pensiya' : 'bugun + kelajak'; $('modeDesc').textContent = getMode() === 'quick' ? 'Qisqa hisob: pensiya turi, siz haqingizda, staj va o‘rtacha oylik. Taxminan 1 daqiqa.' : 'Batafsil hisob: qo‘shimcha ravishda tug‘ilgan sana, yillar bo‘yicha oylik va faxriy unvon. Pensiyaga chiqish sanasi va kelajakdagi pensiya ham hisoblanadi.'; }
+function modeDesc() { $('goMode').textContent = getMode() === 'quick' ? 'Qisqa hisob, taxminan 1 daqiqa' : 'Batafsil hisob, taxminan 3 daqiqa'; $('rbnRes').textContent = getMode() === 'quick' ? 'bugungi pensiya' : 'bugun + kelajak'; $('modeDesc').textContent = getMode() === 'quick' ? 'Qisqa hisob: pensiya turi, siz haqingizda, staj va o‘rtacha oylik. Taxminan 1 daqiqa.' : 'Batafsil hisob: qo‘shimcha ravishda tug‘ilgan sana, yillar bo‘yicha oylik va faxriy unvon. Pensiyaga chiqish sanasi va kelajakdagi pensiya ham hisoblanadi.'; }
 document.querySelectorAll('input[name=mode]').forEach((el) => el.addEventListener('change', modeDesc)); modeDesc();
 $('dkRes').addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
 $('dkRules').addEventListener('click', () => document.querySelector('.more').scrollIntoView({ behavior: 'smooth', block: 'start' }));
