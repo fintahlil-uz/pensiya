@@ -2,7 +2,7 @@
 <html lang="uz" data-theme="light">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-cIR9VCeTb+G/Y6x+wvwqsm93zTTTI4MSfSPsQ6nMFP0='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'none'; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-wMIGWIp50WzBv/Y2y6U3ILT/80Ba1HBpmc4we/EwbCA='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'none'; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>FinTahlil.uz pensiya hisoblagichi</title>
@@ -1631,22 +1631,24 @@ function renderFuture(s, r0) {
   const work = $('fWork').checked, p = plan(work), w = plan(true);
   if (p.ym <= NOW_YM) return;
   futureOk = true; row.hidden = false;
+  // Oylik yozilmagan bo'lsa, ishlab yig'iladigan pensiyani hisoblab bo'lmaydi: 0 emas, chiziqcha va izoh chiqadi
+  const noWage = (q) => q.r.kind === 'empty', need = noWage(p);
   const alwAge = s.sex === 'f' ? 60 : 65, alw = (q) => q.r.kind === 'allowance';
-  $('futS').textContent = alw(w) ? 'Pensiyaga yetmaydi, ' + alwAge + ' yoshda nafaqa' : Math.floor(w.stajM / 12) + ' yil staj bilan, bugungi pulda';
-  $('futV').textContent = fmt(w.r.total);
+  $('futS').textContent = noWage(w) ? 'O‘rtacha oylikni yozsangiz hisoblanadi' : alw(w) ? 'Pensiyaga yetmaydi, ' + alwAge + ' yoshda nafaqa' : Math.floor(w.stajM / 12) + ' yil staj bilan, bugungi pulda';
+  $('futV').textContent = noWage(w) ? '—' : fmt(w.r.total);
   $('fAgeBox').hidden = !(p.can54 && work);
-  if (p.can54 && work) [54, 55].forEach((a) => { $('fA' + a).innerHTML = a + ' yoshda<small>' + som(withStaj(birth + a * 12, true).total) + '</small>'; });
+  if (p.can54 && work) [54, 55].forEach((a) => { $('fA' + a).innerHTML = a + ' yoshda' + (need ? '' : '<small>' + som(withStaj(birth + a * 12, true).total) + '</small>'); });
   const tgt = alw(p) ? birth + alwAge * 12 : p.ym, ry = Math.floor(tgt / 12), S = SCEN[val('fscen')], real = p.r.total;
-  $('fCap').textContent = (alw(p) ? 'Ijtimoiy nafaqa, ' : '') + ymText(tgt) + ', bugungi pulda';
-  $('fReal').innerHTML = fmt(real) + ' <span>so‘m</span>';
+  $('fCap').textContent = need ? 'O‘rtacha oylikni yozsangiz hisoblanadi' : (alw(p) ? 'Ijtimoiy nafaqa, ' : '') + ymText(tgt) + ', bugungi pulda';
+  $('fReal').innerHTML = need ? '—' : fmt(real) + ' <span>so‘m</span>';
   $('fNomL').textContent = yil(ry) + 'gi so‘mda';
-  $('fNom').textContent = '≈ ' + fmt(Math.round(real * growthFactor(NOW_YM, tgt, S.rate) / 1000) * 1000);
+  $('fNom').textContent = need ? '—' : '≈ ' + fmt(Math.round(real * growthFactor(NOW_YM, tgt, S.rate) / 1000) * 1000);
   $('fStB').textContent = stajText(p.stajM);
   // Yillar bo'yicha o'sha yilgi so'mdagi pensiya
   const ys = []; for (let y = NOW_Y; y <= ry; y++) ys.push(y);
   const pick = ys.length <= 8 ? ys : Array.from({ length: 8 }, (_, i) => ys[Math.round(i * (ys.length - 1) / 7)]);
   const vals = pick.map((y) => real * growthFactor(NOW_YM, y === NOW_Y ? NOW_YM : y === ry ? tgt : y * 12 + 6, S.rate)), mx = Math.max(...vals) || 1;
-  $('fBars').innerHTML = pick.map((y, i) => '<i style="--k:' + i + ';height:' + Math.max(8, Math.round(vals[i] / mx * 100)) + '%" title="' + y + ': ' + som(Math.round(vals[i] / 1000) * 1000) + '"></i>').join('');
+  $('fBars').innerHTML = pick.map((y, i) => '<i style="--k:' + i + ';height:' + Math.max(8, Math.round(vals[i] / mx * 100)) + '%"' + (need ? '' : ' title="' + y + ': ' + som(Math.round(vals[i] / 1000) * 1000) + '"') + '></i>').join('');
   $('fY0').textContent = NOW_Y; $('fY1').textContent = ry > NOW_Y ? ry : '';
   const left = tgt - NOW_YM, b = [];
   b.push((alw(p) ? 'Pensiya tayinlanmaydi, ijtimoiy nafaqa ' + alwAge + ' yoshda: ' : 'Pensiyaga chiqish ' + p.age + ' yoshda: ') + ymText(tgt) + ', ' + stajText(left) + ' qoldi' + (viaAlt ? ' (umumiy tartibda)' : '') + '.');
