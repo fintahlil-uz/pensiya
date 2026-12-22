@@ -64,6 +64,9 @@ body:is([data-view="start"], [data-view="wizard"]) .calc { display: block; }
 #startView > *, .form, .side > *, .pg > * { animation: ent .35s var(--ease) both; }
 #startView > * { animation: none; }
 @keyframes ent { from { opacity: 0; transform: translateX(calc(24px * var(--dir, 1))); } }
+/* Ekran kirib kelayotganda sahifa eni kengaymasin: telefonda pastki panel surilib qolardi */
+@media screen { html, body { overflow-x: clip; } }
+@supports not (overflow: clip) { @keyframes ent { from { opacity: 0; } } }
 
 /* Pastki panel */
 .nav { position: fixed; z-index: 40; inset: auto 14px calc(14px + env(safe-area-inset-bottom, 0px)); max-width: 460px; margin-inline: auto; display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 4px; padding: 6px; border-radius: 24px; background: var(--ink); box-shadow: 0 14px 30px -14px rgba(31,42,68,.67); }
