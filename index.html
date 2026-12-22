@@ -2,7 +2,7 @@
 <html lang="uz" data-theme="light">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Q4sil5O+ErkRszrsrpQdV0GdmY45eibiZs2zu4YU2YI='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'none'; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-oOv2CjCxwWVWGaJMHOFcOYOzyhARGNz3GqpnHW2hv7s='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'none'; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>FinTahlil.uz pensiya hisoblagichi</title>
@@ -17,835 +17,618 @@
 <meta property="og:image:height" content="630">
 <meta property="og:locale" content="uz_UZ">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#1F2A44">
+<meta name="theme-color" content="#141C33">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231F2A44'/%3E%3Ctext x='32' y='44' font-family='Georgia,serif' font-weight='700' font-size='34' text-anchor='middle' fill='%23F4EFE6'%3EF%3C/text%3E%3Ccircle cx='47' cy='42' r='4' fill='%23B08D57'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-/* FinTahlil.uz brendi: krem fon, to'q ko'k asosiy, to'q yashil ikkinchi, mat oltin faqat kalit raqam uchun ("Old Money", minimalist).
-   Layout: brend qatori; pensiya turi kartalari; shakl (chap) + yopishqoq natija (o'ng); pastda qo'llanma va brend bloki */
+/* FinTahlil.uz pensiya hisoblagichi. Yagona dizayn (2026-12-22): har ekranda bitta manzara: tong, mahalla va umr yo'li.
+   Tepada manzara va katta raqam, pastda krem zamin. Yo'l belgisi (qalin yo'lak va uzuq chiziq) surgich, jarayon va taqsimotda takrorlanadi. */
 :root {
-  --bg: #F4EFE6;
-  --surface: #FBF8F2;
-  --surface-2: #F4EFE6;
-  --ink: #2B2B2B;
-  --navy: #1F2A44;
-  --green: #2F4F3E;
-  --gold: #B08D57;
-  --muted: #6B655B;
-  --line: #DDD3C2;
-  --accent: #1F2A44;
-  --accent-soft: #EAE2D3;
-  --accent-ink: #F4EFE6;
-  --hero: #1F2A44;
-  --hero-ink: #F4EFE6;
-  --hero-soft: #C9C2B3;
-  --hero-gold: #CFAE78;
-  --ok: #9DBFA6;
-  --warnc: #D9B77E;
-  --noc: #D9907F;
-  --warn: #6E5226;
-  --warn-bg: #F6ECD9;
-  --warn-line: #E2CDA3;
-  --seg1: #F4EFE6;
-  --seg2: #A9B6CB;
-  --seg3: #9DBFA6;
-  --seg4: #B08D57;
-  --seg5: #6F7E99;
-  --font-display: "Playfair Display", Georgia, "Times New Roman", serif;
-  --font-body: "Manrope", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --night: #141C33; --navy: #1F2A44; --earth: #1A2440; --gold: #E0C08A; --gold-2: #CFAE78; --bronze: #7A5A28;
+  --cream: #F6F2EA; --paper: #FFFFFF; --sand: #EBE2D1; --ink: #1F2A44; --soft: #5E594F; --line: rgba(31,42,68,.14);
+  --road: #4F8067; --leaf: #2F4F3E; --brick: #A4442F;
+  --seg1: #1F2A44; --seg2: #B08D57; --seg3: #4F8067; --seg4: #CFAE78; --seg5: #6F7E99;
+  --ease: cubic-bezier(.2,.8,.2,1); --spring: cubic-bezier(.2,1.4,.4,1);
+  --side: clamp(430px, 39vw, 580px);
   color-scheme: light;
 }
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    --bg: #141B2C; --surface: #1F2A44; --surface-2: #19223A; --ink: #F4EFE6; --navy: #F4EFE6; --green: #9DBFA6; --gold: #CFAE78;
-    --muted: #B8B0A1; --line: #34425F; --accent: #E6D7B8; --accent-soft: #2A3756; --accent-ink: #1F2A44;
-    --hero: #0E1422; --hero-ink: #F4EFE6; --hero-soft: #B8B0A1; --hero-gold: #D6B884;
-    --warn: #E2C28E; --warn-bg: #2A2619; --warn-line: #5A4A2A; color-scheme: dark;
-  }
-}
-:root[data-theme="dark"] {
-  --bg: #141B2C; --surface: #1F2A44; --surface-2: #19223A; --ink: #F4EFE6; --navy: #F4EFE6; --green: #9DBFA6; --gold: #CFAE78;
-  --muted: #B8B0A1; --line: #34425F; --accent: #E6D7B8; --accent-soft: #2A3756; --accent-ink: #1F2A44;
-  --hero: #0E1422; --hero-ink: #F4EFE6; --hero-soft: #B8B0A1; --hero-gold: #D6B884;
-  --warn: #E2C28E; --warn-bg: #2A2619; --warn-line: #5A4A2A; color-scheme: dark;
-}
-
 * { box-sizing: border-box; }
-html, body { margin: 0; }
-body { background: var(--bg); color: var(--ink); font-family: var(--font-body); font-size: 16px; line-height: 1.5; padding-bottom: 92px; -webkit-text-size-adjust: 100%; }
-h1, h2, h3 { font-family: var(--font-display); text-wrap: balance; margin: 0; line-height: 1.15; color: var(--navy); font-weight: 700; }
-.num { font-variant-numeric: tabular-nums; }
 [hidden] { display: none !important; }
-.wrap { max-width: 1040px; margin: 0 auto; padding: 22px 16px 32px; }
+html { -webkit-text-size-adjust: 100%; scroll-padding-top: 76px; }
+body { margin: 0; background: var(--cream); color: var(--ink); font: 500 16px/1.5 "Manrope", "Segoe UI", system-ui, -apple-system, sans-serif; font-variant-numeric: lining-nums; overflow-x: hidden; }
+h1, h2, h3, p, ul, ol, dl, dd, fieldset { margin: 0; padding: 0; }
+fieldset { border: 0; min-width: 0; }
+legend { padding: 0; }
+button, input, select { font: inherit; color: inherit; }
+button { cursor: pointer; }
+b, strong { font-weight: 700; }
+h1, h2, h3 { font-weight: 800; letter-spacing: -.03em; line-height: 1.12; text-wrap: balance; }
+a { color: var(--ink); }
+.ic { width: 20px; height: 20px; flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+:where(button, a, summary, .tog):focus-visible { outline: 3px solid var(--gold-2); outline-offset: 3px; }
 
-/* Sarlavha */
-.hero { display: flex; flex-direction: column; gap: 10px; margin-bottom: 16px; }
-.hero h1 { font-size: clamp(32px, 7vw, 48px); letter-spacing: -0.01em; }
-.hero p { margin: 0; color: var(--muted); max-width: 62ch; }
-.badges { display: flex; flex-wrap: wrap; gap: 6px; }
-.badge { font-size: 12px; font-weight: 600; padding: 4px 10px; border-radius: 999px; background: var(--accent-soft); color: var(--navy); }
+/* Qaysi ekranda nima ko'rinadi */
+body:not([data-view="start"]) #startView, body:not([data-view="wizard"]) main.form, body:not([data-view="rules"]) .more { display: none; }
+body[data-view="start"] .side, body[data-view="rules"] .side { display: none; }
+@media (max-width: 1023px) { body[data-view="wizard"] .side { display: none; } }
+body[data-view="wizard"] .brandfoot, body[data-view="wizard"] .copy, body[data-view="result"] .brandfoot { display: none; }
 
-.notice { display: flex; gap: 10px; align-items: flex-start; background: var(--warn-bg); border: 1px solid var(--warn-line); color: var(--warn); border-radius: 12px; padding: 10px 14px; font-size: 14px; margin-bottom: 18px; }
-.notice svg { flex: none; margin-top: 2px; }
-
-/* Pensiya turi kartalari */
-.types-h { font-size: 15px; font-weight: 700; margin: 0 0 10px; font-family: var(--font-body); }
-.types { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-bottom: 18px; }
-@media (min-width: 860px) { .types { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; } }
-.tcard { position: relative; display: block; cursor: pointer; }
-.tcard input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
-.tcard .tc { height: 100%; display: flex; flex-direction: column; gap: 6px; padding: 14px; border: 1.5px solid var(--line); border-radius: 16px; background: var(--surface); transition: border-color .15s, box-shadow .15s, background .15s; }
-.tcard .ic { width: 36px; height: 36px; border-radius: 10px; display: grid; place-items: center; background: var(--accent-soft); color: var(--accent); }
-.tcard b { font-size: 15px; line-height: 1.25; }
-.tcard small { font-size: 12.5px; color: var(--muted); line-height: 1.35; }
-.tcard input:checked + .tc { border-color: var(--accent); background: var(--accent-soft); box-shadow: 0 0 0 1.5px var(--accent) inset; }
-.tcard input:checked + .tc .ic { background: var(--accent); color: var(--accent-ink); }
-.tcard input:focus-visible + .tc { outline: 3px solid var(--accent); outline-offset: 2px; }
-
-/* Asosiy setka */
-.grid { display: grid; gap: 16px; grid-template-columns: minmax(0, 1fr); align-items: start; }
-@media (min-width: 860px) {
-  .grid { grid-template-columns: minmax(0, 1fr) minmax(0, 410px); gap: 24px; }
-  .side { position: sticky; top: 16px; }
-  body { padding-bottom: 32px; }
-  #dock { display: none !important; }
-}
-.card { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 18px; }
-.form { display: flex; flex-direction: column; gap: 6px; }
-.step { display: flex; flex-direction: column; gap: 16px; padding: 6px 0 18px; border-bottom: 1px solid var(--line); }
-.step:last-child { border-bottom: 0; padding-bottom: 4px; }
-.step-h { display: flex; align-items: center; gap: 10px; font-family: var(--font-display); font-size: 20px; font-weight: 700; margin-top: 8px; color: var(--navy); }
-.step-h .sn { width: 26px; height: 26px; border-radius: 50%; background: var(--ink); color: var(--surface); display: grid; place-items: center; font-family: var(--font-body); font-size: 13px; font-weight: 700; flex: none; }
-
-fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
-legend, .lbl { font-weight: 600; font-size: 14px; padding: 0; margin-bottom: 8px; display: block; }
-.hint { color: var(--muted); font-size: 13px; margin: 6px 0 0; }
-.hint.warn { color: var(--warn); }
-.dtab { margin-top: 12px; border: 1px solid var(--line, #e4dccd); border-radius: 12px; overflow: hidden; font-size: 14px; }
-.dtab .dt-h { padding: 10px 14px; font-weight: 600; background: rgba(176,141,87,.10); }
-.dtab .dt-r span:last-child { white-space: nowrap; text-align: right; }
-.dtab .dt-r { display: flex; justify-content: space-between; gap: 12px; padding: 8px 14px; border-top: 1px solid var(--line, #e4dccd); }
-.dtab .dt-r.on { background: rgba(176,141,87,.22); font-weight: 600; }
-.dtab .dt-n { padding: 8px 14px; border-top: 1px solid var(--line, #e4dccd); color: var(--muted); font-size: 12.5px; }
-.sub-box { display: flex; flex-direction: column; gap: 16px; }
-
-.seg { display: flex; gap: 6px; flex-wrap: wrap; }
-.seg label { flex: 1 1 0; min-width: 92px; position: relative; }
-.seg input { position: absolute; opacity: 0; inset: 0; width: 100%; height: 100%; margin: 0; cursor: pointer; }
-.seg span { display: flex; align-items: center; justify-content: center; text-align: center; min-height: 46px; padding: 8px 10px; border: 1.5px solid var(--line); border-radius: 12px; background: var(--surface-2); font-weight: 500; font-size: 15px; line-height: 1.25; transition: background .15s, border-color .15s; }
-.seg input:checked + span { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); font-weight: 600; }
-.seg input:focus-visible + span { outline: 3px solid var(--accent); outline-offset: 2px; }
-
-/* Imtiyozli toifalar */
-.cats { display: flex; flex-direction: column; gap: 8px; }
-.cat { position: relative; display: block; cursor: pointer; }
-.cat input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
-.cat .cb { display: grid; grid-template-columns: 22px minmax(0, 1fr); gap: 10px; padding: 12px 14px; border: 1.5px solid var(--line); border-radius: 12px; background: var(--surface-2); }
-.cat .dot { width: 20px; height: 20px; border-radius: 50%; border: 2px solid var(--line); margin-top: 1px; }
-.cat b { display: block; font-size: 14.5px; font-weight: 600; }
-.cat small { display: block; font-size: 12.5px; color: var(--muted); margin-top: 2px; }
-.cat input:checked + .cb { border-color: var(--accent); background: var(--accent-soft); }
-.cat input:checked + .cb .dot { border-color: var(--accent); background: radial-gradient(var(--accent) 45%, transparent 50%); }
-.cat input:focus-visible + .cb { outline: 3px solid var(--accent); outline-offset: 2px; }
-.cat.off .cb { opacity: .55; }
-
-.field { display: flex; flex-direction: column; }
-.input-row { display: flex; align-items: stretch; border: 1.5px solid var(--line); border-radius: 12px; background: var(--surface-2); overflow: hidden; }
-.input-row:focus-within { border-color: var(--accent); }
-.input-row input, .input-row select { flex: 1; min-width: 0; border: 0; background: transparent; color: var(--ink); font: inherit; font-size: 18px; font-weight: 600; padding: 11px 14px; outline: none; font-variant-numeric: tabular-nums; }
-.input-row .unit { display: flex; align-items: center; padding: 0 14px; color: var(--muted); font-size: 14px; border-left: 1px solid var(--line); white-space: nowrap; }
-.two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 8px; }
-
-.staj-box { display: grid; grid-template-columns: 42px minmax(0, 1fr) 42px; align-items: center; border: 1.5px solid var(--line); border-radius: 12px; background: var(--surface-2); min-height: 64px; }
-.staj-box:focus-within { border-color: var(--accent); }
-.staj-box .stp { height: 100%; width: 42px; border: 0; background: transparent; color: var(--ink); font-size: 22px; cursor: pointer; border-radius: 10px; }
-.staj-box .stp:hover { background: var(--line); }
-.staj-box .stp:focus-visible { outline: 3px solid var(--accent); outline-offset: -3px; }
-.staj-val { display: flex; flex-direction: column; align-items: center; min-width: 0; }
-.staj-val input { width: 100%; min-width: 0; border: 0; background: transparent; color: var(--ink); font: inherit; font-size: 22px; font-weight: 700; text-align: center; padding: 6px 0 0; outline: none; font-variant-numeric: tabular-nums; -moz-appearance: textfield; }
-.staj-val span { font-size: 12px; color: var(--muted); padding-bottom: 6px; }
-input[type=number]::-webkit-outer-spin-button, input[type=number]::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
-input[type=number] { -moz-appearance: textfield; }
-.staj-total { margin: 8px 0 0; font-size: 14px; font-weight: 700; }
-input[type="range"] { width: 100%; margin: 10px 0 0; accent-color: var(--accent); height: 28px; }
-
-.chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
-.chip { border: 1.5px solid var(--line); background: var(--surface); color: var(--ink); border-radius: 999px; padding: 6px 12px; font: inherit; font-size: 14px; cursor: pointer; }
-.chip:hover { border-color: var(--accent); }
-.chip:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
-
-.yhead, .yrow { display: grid; grid-template-columns: 92px 70px minmax(0, 1fr); gap: 8px; }
-.yhead { font-size: 12px; color: var(--muted); font-weight: 600; }
-.yrows { display: flex; flex-direction: column; gap: 8px; margin-top: 4px; }
-.yrow select, .yrow input { width: 100%; min-width: 0; border: 1.5px solid var(--line); border-radius: 10px; background: var(--surface-2); color: var(--ink); font: inherit; font-size: 16px; font-weight: 600; padding: 9px 8px; font-variant-numeric: tabular-nums; }
-.yrow select:focus-visible, .yrow input:focus-visible { outline: 3px solid var(--accent); outline-offset: 1px; }
-.ylist { list-style: none; margin: 14px 0 0; padding: 0; border-top: 1px solid var(--line); }
-.ylist li { padding: 9px 0; border-bottom: 1px solid var(--line); }
-.yl-top { display: flex; justify-content: space-between; gap: 10px; font-size: 14px; font-variant-numeric: tabular-nums; }
-.yl-top b { white-space: nowrap; }
-.yl-calc { font-size: 12px; color: var(--muted); margin-top: 2px; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
-.ylist .yl-sum { border-bottom: 0; }
-.ylist .yl-sum .yl-top { font-size: 15px; font-weight: 700; color: var(--accent); }
-
-.check { display: flex; gap: 12px; align-items: flex-start; cursor: pointer; padding: 12px 14px; border: 1.5px solid var(--line); border-radius: 12px; background: var(--surface-2); }
-.check input { width: 22px; height: 22px; margin: 1px 0 0; accent-color: var(--accent); flex: none; }
-.check b { display: block; font-weight: 600; font-size: 15px; }
-.check small { color: var(--muted); font-size: 13px; }
-
-/* Natija */
-.result { background: var(--hero); color: var(--hero-ink); border-radius: 20px; padding: 22px 20px; border: 1px solid color-mix(in srgb, var(--hero-ink) 10%, transparent); }
-.rhead { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
-.rhead .mark { font-family: var(--font-display); font-size: 14px; font-weight: 700; color: var(--hero-soft); white-space: nowrap; }
-
-/* Brend qatori va pastki blok */
-.brandbar { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding-bottom: 14px; margin-bottom: 18px; border-bottom: 1px solid var(--line); flex-wrap: wrap; }
-.brand { font-family: var(--font-display); font-weight: 700; font-size: 22px; color: var(--navy); text-decoration: none; letter-spacing: -0.005em; }
+/* Yuqori qator */
+.appbar { position: absolute; inset: 0 0 auto; z-index: 50; display: flex; align-items: center; gap: 10px; padding: 14px 20px; color: #fff; }
+.appbar .brand { border: 0; background: none; padding: 8px 0; margin-right: auto; font-weight: 800; font-size: 21px; letter-spacing: -.02em; line-height: 1.2; color: inherit; white-space: nowrap; }
 .brand span { color: var(--gold); }
-.brand:focus-visible, .social a:focus-visible, .bf-links a:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; border-radius: 4px; }
-.social { display: flex; gap: 8px; flex-wrap: wrap; }
-.social a { font-size: 13px; font-weight: 600; color: var(--navy); text-decoration: none; padding: 6px 12px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); }
-.social a:hover { border-color: var(--navy); }
-.brandfoot { margin-top: 24px; background: var(--hero); color: var(--hero-ink); border-radius: 20px; padding: 24px 20px; display: grid; gap: 16px; grid-template-columns: minmax(0, 1fr); border: 0; }
-@media (min-width: 760px) { .brandfoot { grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); align-items: center; padding: 28px; } }
-.brandfoot .brand { color: var(--hero-ink); font-size: 26px; }
-.brandfoot .brand span { color: var(--hero-gold); }
-.brandfoot p { margin: 8px 0 0; color: var(--hero-soft); font-size: 14px; max-width: 52ch; }
-.bf-links { display: flex; flex-direction: column; gap: 8px; }
-.bf-links a { display: flex; justify-content: space-between; gap: 12px; align-items: center; padding: 12px 14px; border-radius: 12px; border: 1px solid color-mix(in srgb, var(--hero-ink) 18%, transparent); color: var(--hero-ink); text-decoration: none; font-size: 14px; font-weight: 600; }
-.bf-links a:hover { border-color: var(--hero-gold); }
-.bf-links a small { color: var(--hero-soft); font-weight: 500; font-size: 13px; }
-.copy { color: var(--muted); font-size: 12.5px; text-align: center; margin: 14px 0 0; }
-.pill { display: inline-block; font-size: 13px; font-weight: 700; padding: 4px 11px; border-radius: 999px; background: color-mix(in srgb, var(--hero-ink) 16%, transparent); }
-.pill.ok { background: #2F4F3E; color: #F4EFE6; }
-.pill.mid { background: #CFAE78; color: #1F2A44; }
-.pill.no { background: #8C3B33; color: #F4EFE6; }
-.big { font-family: var(--font-display); font-size: clamp(40px, 9.5vw, 58px); font-weight: 700; line-height: 1.05; margin: 16px 0 6px; letter-spacing: -0.01em; font-variant-numeric: lining-nums tabular-nums; color: var(--hero-gold); }
-.big small { font-family: var(--font-body); font-size: 0.3em; font-weight: 600; margin-left: 8px; color: var(--hero-soft); letter-spacing: 0; }
-.subline { color: var(--hero-soft); font-size: 14px; margin: 0; }
-.rtitle { font-size: 12px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: var(--hero-soft); margin: 20px 0 8px; }
-.checks { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
-.checks li { display: grid; grid-template-columns: 22px minmax(0, 1fr); gap: 10px; font-size: 14px; align-items: start; }
-.checks .ci { width: 20px; height: 20px; border-radius: 50%; display: grid; place-items: center; font-size: 12px; font-weight: 800; margin-top: 1px; }
-.checks .ok .ci { background: var(--ok); color: #1F2A44; }
-.checks .warn .ci { background: var(--warnc); color: #1F2A44; }
-.checks .no .ci { background: var(--noc); color: #1F2A44; }
-.bar { display: flex; height: 14px; border-radius: 999px; overflow: hidden; background: color-mix(in srgb, var(--hero-ink) 12%, transparent); gap: 2px; }
-.bar span { display: block; height: 100%; min-width: 4px; }
-.rows { margin: 10px 0 0; padding: 0; display: flex; flex-direction: column; }
-.rows div { display: grid; grid-template-columns: 12px minmax(0, 1fr) auto; gap: 10px; align-items: baseline; padding: 8px 0; border-bottom: 1px solid color-mix(in srgb, var(--hero-ink) 14%, transparent); font-size: 14.5px; }
-.rows i { width: 10px; height: 10px; border-radius: 3px; display: inline-block; }
-.rows dt { color: var(--hero-soft); }
-.rows dt small { display: block; font-size: 12px; opacity: .85; }
-.rows dd { margin: 0; font-weight: 600; text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
-.rows div.total { border-bottom: 0; font-size: 16px; }
-.rows div.total dt { color: var(--hero-ink); font-weight: 700; }
-.rows div.total dd { font-weight: 800; }
-.msg { margin: 12px 0 0; font-size: 14px; }
-.msg p { margin: 0 0 8px; }
-.tipbox { margin: 14px 0 0; padding: 12px 14px; border-radius: 12px; background: color-mix(in srgb, var(--hero-ink) 11%, transparent); font-size: 14px; }
-.tipbox p { margin: 0; }
-.tipbox p + p { margin-top: 6px; }
-.payer { margin: 12px 0 0; padding: 10px 12px; border-radius: 10px; font-size: 13.5px; background: color-mix(in srgb, var(--hero-ink) 10%, transparent); }
-.payer:empty { display: none; }
-.payer b { font-weight: 700; }
-.retire { margin-top: 14px; padding: 12px 14px; border-radius: 12px; border: 1px solid color-mix(in srgb, var(--hero-ink) 22%, transparent); font-size: 14px; }
-.retire b { font-size: 16px; }
-.retire small { display: block; color: var(--hero-soft); font-size: 12.5px; margin-top: 4px; }
-
-/* Pastki bo'limlar */
-.more { display: grid; gap: 16px; margin-top: 16px; grid-template-columns: minmax(0, 1fr); align-items: start; }
-@media (min-width: 860px) { .more { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px; margin-top: 24px; } .more .span2 { grid-column: 1 / -1; } }
-.card h2 { font-size: 19px; margin-bottom: 4px; }
-.lead { margin: 0 0 12px; font-size: 13px; color: var(--muted); }
-.tgroup { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; color: var(--green); margin: 14px 0 4px; }
-.tlist { list-style: none; margin: 0; padding: 0; }
-.tlist li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 12px; padding: 8px 0; border-bottom: 1px solid var(--line); }
-.tlist li:last-child { border-bottom: 0; }
-.tlist .n { font-size: 14px; }
-.tlist .v { font-weight: 700; font-size: 15px; text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
-.tlist .d { grid-column: 1 / -1; font-size: 12px; color: var(--muted); }
-
-.guide { display: grid; gap: 12px; grid-template-columns: minmax(0, 1fr); }
-@media (min-width: 700px) { .guide { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }
-.gitem { border: 1px solid var(--line); border-radius: 14px; padding: 14px; background: var(--surface-2); }
-.gitem h3 { font-size: 16px; margin-bottom: 8px; display: flex; gap: 8px; align-items: center; }
-.gitem ul { margin: 0; padding-left: 18px; font-size: 13.5px; color: var(--ink); }
-.gitem li { margin-bottom: 4px; }
-.gitem li b { font-weight: 600; }
-
-.disclaimer { background: var(--warn-bg); border: 1px solid var(--warn-line); }
-.disclaimer h2 { font-size: 17px; color: var(--warn); display: flex; gap: 8px; align-items: center; margin-bottom: 8px; }
-.disclaimer p { margin: 0 0 8px; font-size: 14px; }
-.disclaimer p:last-child { margin: 0; }
-
-details { border-top: 1px solid var(--line); padding: 12px 0; }
-details:first-of-type { border-top: 0; padding-top: 0; }
-summary { cursor: pointer; font-weight: 600; font-size: 15px; list-style: none; display: flex; justify-content: space-between; gap: 10px; }
-summary::-webkit-details-marker { display: none; }
-summary::after { content: "+"; color: var(--muted); font-weight: 400; font-size: 20px; line-height: 1; }
-details[open] summary::after { content: "–"; }
-summary:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
-details .body { margin-top: 10px; font-size: 14px; color: var(--muted); }
-details .body p { margin: 0 0 8px; }
-.param { width: 100%; border-collapse: collapse; font-size: 14px; }
-.param td { padding: 6px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
-.param td:last-child { text-align: right; font-weight: 600; color: var(--ink); font-variant-numeric: tabular-nums; padding-left: 12px; }
-.srclist { margin: 0; padding-left: 18px; }
-.srclist li { margin-bottom: 4px; }
-.srclist a { color: var(--accent); }
-.stamp { color: var(--muted); font-size: 13px; margin-top: 12px; }
-
-#dock { position: fixed; left: 0; right: 0; bottom: 0; z-index: 10; background: var(--hero); color: var(--hero-ink); display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 16px calc(12px + env(safe-area-inset-bottom, 0px)); border: 0; width: 100%; font: inherit; text-align: left; cursor: pointer; box-shadow: 0 -6px 20px rgba(0,0,0,.18); }
-#dock .d-l { display: flex; flex-direction: column; min-width: 0; }
-#dock .d-l span { font-size: 12px; color: var(--hero-soft); }
-#dock .d-l b { font-family: var(--font-display); font-size: 22px; font-variant-numeric: lining-nums tabular-nums; color: var(--hero-gold); }
-#dock .d-r { font-size: 13px; color: var(--hero-soft); white-space: nowrap; }
-#dock:focus-visible { outline: 3px solid var(--accent); outline-offset: -3px; }
-/* ===== Mix: boshlash, qadamlar, natija ===== */
-.gold { color: var(--gold); }
-.startv { display: flex; flex-direction: column; gap: 12px; max-width: 640px; }
-.modes { display: grid; gap: 12px; }
-.mcard { position: relative; display: block; cursor: pointer; }
-.mcard input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
-.mcard .mc { display: grid; grid-template-columns: 1fr auto; gap: 4px 10px; padding: 16px 18px; border: 1.5px solid var(--line); border-radius: 18px; background: var(--surface); }
-.mcard b { font-size: 17px; }
-.mcard em { font-style: normal; font-size: 11.5px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); background: var(--accent-soft); padding: 4px 9px; border-radius: 999px; align-self: center; }
-.mcard small { grid-column: 1 / -1; color: var(--muted); font-size: 14px; line-height: 1.45; }
-.mcard input:checked + .mc { border-color: var(--accent); background: var(--accent-soft); box-shadow: 0 0 0 1.5px var(--accent) inset; }
-.mcard input:focus-visible + .mc { outline: 3px solid var(--accent); outline-offset: 2px; }
-.btn-p, .btn-s { font: inherit; font-weight: 700; font-size: 16px; border-radius: 14px; padding: 14px 18px; cursor: pointer; text-align: center; }
-.btn-p { background: var(--ink); color: var(--surface); border: 0; }
-.btn-s { background: transparent; color: var(--ink); border: 1.5px solid var(--ink); }
-.btn-p:focus-visible, .btn-s:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
-.fine { margin: 0; font-size: 13px; color: var(--muted); text-align: center; }
-.wz-head { display: flex; align-items: center; gap: 12px; }
-.prog { display: flex; gap: 6px; flex: 1; }
-.prog i { flex: 1; height: 5px; border-radius: 3px; background: var(--line); }
-.prog i.on { background: var(--gold); }
-#wzCount { font-size: 13px; font-weight: 700; color: var(--muted); white-space: nowrap; }
-.wz-nav { display: grid; grid-template-columns: auto 1fr; gap: 10px; position: sticky; bottom: 0; background: var(--surface); padding: 12px 0 calc(4px + env(safe-area-inset-bottom, 0px)); margin-top: 4px; z-index: 5; }
-.ractions { display: grid; gap: 12px; margin-top: 14px; }
-.ractions .two-b { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-.upsell { border: 1.5px solid var(--gold); }
-.upsell b { display: block; font-size: 16px; margin-bottom: 4px; }
-.upsell p { margin: 0 0 12px; color: var(--muted); font-size: 14px; }
-.howto { border: 1px solid var(--line); border-radius: 14px; background: var(--surface-2); padding: 0; }
-.howto summary { cursor: pointer; padding: 12px 14px; font-weight: 700; font-size: 15px; list-style: none; display: flex; justify-content: space-between; gap: 10px; }
-.howto summary::-webkit-details-marker { display: none; }
-.howto summary::after { content: '▾'; color: var(--muted); }
-.howto[open] summary::after { content: '▴'; }
-.howto .hb { padding: 0 14px 14px; font-size: 14px; line-height: 1.55; }
-.howto ol { margin: 6px 0 10px; padding-left: 20px; }
-.howto li { margin-bottom: 4px; }
-.howto .ex { background: var(--accent-soft); border-radius: 10px; padding: 10px 12px; margin: 10px 0; }
-.hsteps { list-style: none; margin: 4px 0 14px; padding: 0; display: grid; gap: 10px; }
-.hsteps li { display: grid; grid-template-columns: 28px 1fr; gap: 10px; align-items: start; }
-.hsteps .hn { width: 28px; height: 28px; border-radius: 50%; background: var(--gold); color: #fff; display: grid; place-items: center; font-weight: 700; font-size: 14px; }
-.hsteps b { display: block; font-size: 15px; }
-.hsteps small { display: block; color: var(--muted); font-size: 13.5px; line-height: 1.45; margin-top: 2px; }
-.myear { margin-bottom: 10px; }
-.mgrid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
-@media (min-width: 560px) { .mgrid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-.mcell { display: grid; gap: 3px; }
-.mcell span { font-size: 12.5px; font-weight: 600; color: var(--muted); }
-.mcell input { width: 100%; min-width: 0; border: 1.5px solid var(--line); border-radius: 10px; background: var(--surface); color: var(--ink); font: inherit; font-size: 16px; font-weight: 600; padding: 9px 10px; font-variant-numeric: tabular-nums; }
-.mcell input:focus-visible { outline: 3px solid var(--accent); outline-offset: 1px; }
-.mcell input.has { border-color: var(--gold); }
-.mres { margin: 12px 0; background: var(--accent-soft); border-radius: 12px; padding: 12px 14px; display: grid; gap: 4px; font-size: 14px; }
-.mres .r { display: flex; justify-content: space-between; gap: 10px; }
-.mres .avg { border-top: 1px solid var(--line); padding-top: 8px; margin-top: 4px; font-weight: 700; align-items: baseline; }
-.mres .avg b { font-family: var(--font-display); font-size: 22px; color: var(--gold); }
-.mres .f { color: var(--muted); font-size: 12.5px; text-align: right; }
-.mbtns { display: grid; grid-template-columns: 1fr auto; gap: 8px; }
-.mbtns .btn-p:disabled { opacity: .45; cursor: default; }
-.mnote { margin: 10px 0 0; color: var(--muted); font-size: 13px; }
-.mini { display: grid; gap: 8px; margin-top: 8px; }
-.mini .two { gap: 8px; }
-.mini .res { font-weight: 700; }
-.mini .res b { font-family: var(--font-display); font-size: 20px; color: var(--gold); }
-/* Ko'rinishlar */
-body[data-view="start"] .grid, body[data-view="start"] .more, body[data-view="start"] #dock { display: none !important; }
-body[data-view="wizard"] #startView, body[data-view="wizard"] .hero, body[data-view="wizard"] .notice,
-body[data-view="wizard"] .side, body[data-view="wizard"] .more, body[data-view="wizard"] #dock,
-body[data-view="wizard"] .brandfoot { display: none !important; }
-body[data-view="wizard"] .grid, body[data-view="result"] .grid { grid-template-columns: minmax(0, 1fr); max-width: 680px; margin: 0 auto; }
-body[data-view="wizard"] .step { border-bottom: 0; padding-bottom: 4px; }
-body[data-view="wizard"] .step:not(.cur) { display: none; }
-body[data-view="result"] #startView, body[data-view="result"] .hero, body[data-view="result"] .notice,
-body[data-view="result"] main.form, body[data-view="result"] #dock { display: none !important; }
-body[data-view="result"] .side { position: static; }
-body[data-view] { padding-bottom: 24px; }
-body:not([data-view="wizard"]) .wz-head, body:not([data-view="wizard"]) .wz-nav { display: none; }
-body:not([data-view="result"]) .ractions { display: none; }
-.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-/* Kelajakdagi pensiya */
-.future { margin-top: 14px; display: grid; gap: 12px; }
-.future h2 { margin: 0; }
-.fwhen { margin: -4px 0 0; color: var(--muted); font-size: 14px; }
-.fgrid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-.fbox { border: 1px solid var(--line); border-radius: 14px; padding: 12px; display: grid; gap: 4px; align-content: start; background: var(--surface-2); }
-.fbox.main { border-color: var(--gold); background: var(--accent-soft); }
-.fbox span { font-size: 12.5px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: .04em; }
-.fbox b { font-family: var(--font-display); font-size: 20px; white-space: nowrap; line-height: 1.15; color: var(--ink); }
-.fbox.main b { color: var(--gold); }
-#fAgeBox .seg label > span { display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
-#fAgeBox .seg small { display: block; font-size: 12.5px; font-weight: 600; opacity: .8; margin-top: 2px; }
-.fbox small { font-size: 12px; color: var(--muted); line-height: 1.4; }
-@media (max-width: 520px) { .fgrid { grid-template-columns: 1fr; } }
-/* Bosib ochiladigan bloklar */
-.tog { cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 12px; user-select: none; }
-.tog::after { content: '▾'; font-family: var(--font-body); font-size: 15px; color: var(--muted); flex: none; transition: transform .15s; }
-.tog[aria-expanded="true"]::after { transform: rotate(180deg); }
-.tog:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
-.tw { display: grid; grid-template-rows: 0fr; opacity: 0; transition: grid-template-rows .25s ease, opacity .25s ease; }
-.tw.open { grid-template-rows: 1fr; opacity: 1; }
-.tw > .ti { overflow: hidden; min-height: 0; }
-.gitem { transition: background-color .25s ease, box-shadow .25s ease; }
-.gitem.isopen { box-shadow: inset 3px 0 0 var(--gold); background: var(--accent-soft) !important; }
-.gitem:not(.isopen) h3 { margin-bottom: 0; }
-.tgroup.tog { margin-bottom: 0; padding: 12px 0; border-top: 1px solid var(--line); transition: color .25s ease; }
-.tgroup.tog[aria-expanded="true"] { color: var(--gold); }
-.tw.tl { transition: grid-template-rows .25s ease, opacity .25s ease, box-shadow .25s ease; }
-.tw.tl.open { box-shadow: inset 3px 0 0 var(--gold); }
-.tw.tl > .ti { padding-left: 12px; }
-.more details { transition: box-shadow .25s ease; }
-.more details.isopen { box-shadow: inset 3px 0 0 var(--gold); padding-left: 12px; }
-.more details > .tw > .ti { padding-top: 4px; }
-
-/* ===================== QAYTA DIZAYN (2026-11): FinTahlil brendi, "shisha" uslub ===================== */
-:root {
-  --bg: #F6F2EA; --surface: rgba(255,255,255,.80); --surface-2: rgba(255,255,255,.62);
-  --line: rgba(31,42,68,.11); --accent-soft: #EFE6D6; --muted: #6A6458;
-  --glass-b: rgba(255,255,255,.75); --sh: 0 10px 30px rgba(31,42,68,.08);
-  --r: 24px;
-}
-body { background: #F6F2EA linear-gradient(180deg, #1F2A44 0px, #2C3958 240px, #6A6F7E 400px, #E9E2D4 560px, #F6F2EA 760px) no-repeat; background-size: 100% 900px; }
-.wrap { max-width: 1180px; padding-top: 14px; }
-/* Yuqori qator va sarlavha — to'q fonda */
-.brandbar { border-bottom: 1px solid rgba(255,255,255,.14); }
-.brandbar .brand { color: #fff; }
-.brandbar .brand span { color: #CFAE78; }
-.social a { color: #fff; background: rgba(255,255,255,.10); border-color: rgba(255,255,255,.22); }
-.social a:hover { border-color: #CFAE78; }
-.hero h1 { color: #fff; }
-.hero h1 .gold { color: #CFAE78; }
-.hero p { color: #C9CFDA; }
-.badge { background: rgba(255,255,255,.12); color: #F1E6CF; }
-.notice { background: rgba(255,255,255,.10); border-color: rgba(255,255,255,.22); color: #F1E6CF; backdrop-filter: blur(10px); }
-/* Kartalar — shisha */
-.card, .mcard .mc, .tcard .tc, .cat .cc, .howto, .dtab, .fbox {
-  background: var(--surface); border-color: var(--glass-b);
-  -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
-}
-.card { border-radius: var(--r); box-shadow: var(--sh); padding: 20px; }
-.mcard .mc { border-radius: 22px; box-shadow: var(--sh); }
-.mcard input:checked + .mc { background: #fff; border-color: #CFAE78; box-shadow: 0 0 0 2px #CFAE78 inset, var(--sh); }
-.mcard em { background: #EFE6D6; }
-.tcard .tc { border-radius: 20px; box-shadow: var(--sh); }
-.tcard input:checked + .tc { background: #fff; border-color: #1F2A44; box-shadow: 0 0 0 1.5px #1F2A44 inset, var(--sh); }
-.tcard .ic { border-radius: 50%; background: #EFE6D6; }
-.tcard input:checked + .tc .ic { background: #1F2A44; color: #CFAE78; }
-/* Tugmalar — yumaloq */
-.btn-p, .btn-s { border-radius: 999px; }
-.btn-p { background: #1F2A44; box-shadow: 0 8px 20px rgba(31,42,68,.18); }
-.btn-s { background: rgba(255,255,255,.7); border-color: rgba(31,42,68,.25); }
-.seg span { border-radius: 16px; background: rgba(255,255,255,.7); border-color: rgba(31,42,68,.12); }
-.seg input:checked + span { background: #1F2A44; border-color: #1F2A44; color: #fff; }
-.input-row { border-radius: 16px; }
-/* Qadamlar */
-.step-h { font-size: 22px; }
-.step-h .sn { background: #1F2A44; color: #CFAE78; width: 30px; height: 30px; }
-.prog i { height: 6px; border-radius: 3px; background: rgba(31,42,68,.12); }
-.prog i.on { background: #B08D57; }
-.wz-nav { background: linear-gradient(180deg, rgba(255,255,255,0), rgba(255,255,255,.92) 30%); border-radius: 0 0 var(--r) var(--r); }
-/* Natija kartasi */
-.result { border-radius: 28px; background: linear-gradient(160deg, #1F2A44 0%, #26345A 100%); box-shadow: 0 18px 40px rgba(31,42,68,.25); }
-/* Kelajak: ikki rangli lenta va grafik */
-.future { border-radius: var(--r); }
-.fgrid { gap: 0; grid-template-columns: 1fr 1fr !important; border-radius: 18px; overflow: hidden; }
-.fgrid .fbox { border: 0; border-radius: 0; backdrop-filter: none; }
-.fgrid .fbox.main { background: #1F2A44; }
-.fgrid .fbox.main span, .fgrid .fbox.main small { color: #C9CFDA; }
-.fgrid .fbox.main b { color: #E0C08A; }
-.fgrid .fbox:not(.main) { background: #CFAE78; clip-path: polygon(14px 0, 100% 0, 100% 100%, 0 100%); margin-left: -14px; padding-left: 26px; }
-.fgrid .fbox:not(.main) span, .fgrid .fbox:not(.main) small { color: #3B2E16; }
-.fgrid .fbox:not(.main) b { color: #1F2A44; }
-.fgrid .fbox b { font-size: clamp(18px, 5.2vw, 23px); font-variant-numeric: tabular-nums; }
-.fbars { display: flex; align-items: flex-end; gap: 6px; height: 110px; padding: 4px 2px 0; }
-.fbars i { flex: 1; border-radius: 8px 8px 4px 4px; background: #E6DAC4; min-height: 8px; transition: height .3s ease; }
-.fbars i.hi { background: #B08D57; }
-.fbl { display: flex; gap: 6px; font-size: 12px; color: var(--muted); padding: 0 2px; }
-.fbl span { flex: 1; text-align: center; }
-/* Mobil pastki menyu (natija ekranida) */
-.mdock { position: fixed; left: 50%; bottom: calc(14px + env(safe-area-inset-bottom, 0px)); transform: translateX(-50%); display: none; gap: 6px; padding: 6px; border-radius: 999px; background: rgba(255,255,255,.82); border: 1px solid rgba(255,255,255,.9); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); box-shadow: 0 12px 30px rgba(31,42,68,.18); z-index: 30; }
-.mdock button { font: inherit; font-size: 14px; font-weight: 700; color: #1F2A44; border: 0; background: transparent; border-radius: 999px; padding: 11px 16px; display: inline-flex; flex-direction: row; align-items: center; gap: 6px; cursor: pointer; white-space: nowrap; line-height: 1; }
-.mdock button.on { background: #1F2A44; color: #fff; }
-.mdock button:focus-visible { outline: 3px solid #CFAE78; outline-offset: 2px; }
-body[data-view="result"] .mdock { display: flex; }
-body[data-view="result"] { padding-bottom: 96px; }
-/* Kompyuter: ikki ustun, natija darhol yangilanadi */
-@media (min-width: 1024px) {
-  body[data-view="wizard"] .grid { grid-template-columns: minmax(0, 1fr) minmax(0, 470px); max-width: none; gap: 26px; }
-  body[data-view="wizard"] .side { display: block !important; position: sticky; top: 16px; }
-  body[data-view="wizard"] .step:not(.cur) { display: none; }
-  body[data-view="wizard"] .step { border-bottom: 1px solid var(--line); padding-bottom: 20px; }
-  body[data-view="wizard"] .wz-head, body[data-view="wizard"] .wz-nav { display: none !important; }
-  body[data-view="wizard"] .ractions { display: grid !important; }
-  body[data-view="wizard"] #editBtn { display: none; }
-  body[data-view="wizard"] .more { display: block !important; }
-  body[data-view="wizard"] .hero { display: flex !important; margin-bottom: 18px; }
-  body[data-view="wizard"] .hero .badges, body[data-view="wizard"] .hero p { display: none; }
-  body[data-view="wizard"] .hero h1 { font-size: 34px; }
-  body { background-size: 100% 1000px; }
-  .mdock { display: none !important; }
-}
-
-/* ===== Namuna bo'yicha to'liq qayta qurish (2026-11-26) ===== */
-:root { --font-display: "Manrope", "Segoe UI", system-ui, sans-serif; }
-h1, h2, h3, .step-h { font-family: var(--font-body); font-weight: 800; letter-spacing: -0.02em; }
-.hero, .notice, .types-h { display: none !important; }
-.wrap { max-width: 1180px; padding: 10px 16px 32px; }
-/* App bar */
-.appbar { position: relative; display: grid; grid-template-columns: 44px 1fr 44px; align-items: center; gap: 10px; padding: 6px 0 16px; }
-.appbar .brand { justify-self: center; font-family: var(--font-body); font-weight: 800; font-size: 20px; color: #fff; text-decoration: none; letter-spacing: -.01em; }
-.appbar .brand span { color: #CFAE78; }
-.rb { width: 44px; height: 44px; border-radius: 50%; border: 1px solid rgba(255,255,255,.28); background: rgba(255,255,255,.12); color: #fff; font: inherit; font-size: 18px; display: grid; place-items: center; cursor: pointer; -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
-.rb:focus-visible { outline: 3px solid #CFAE78; outline-offset: 2px; }
-body[data-view="start"] #abBack { visibility: hidden; }
-.abbox { position: absolute; right: 0; top: 56px; z-index: 40; display: grid; min-width: 220px; padding: 6px; border-radius: 18px; background: rgba(255,255,255,.96); box-shadow: 0 14px 34px rgba(31,42,68,.22); }
-.abbox a, .abbox button { font: inherit; font-size: 15px; font-weight: 600; color: #1F2A44; text-decoration: none; text-align: left; padding: 12px 14px; border-radius: 12px; border: 0; background: transparent; cursor: pointer; }
-.abbox a:hover, .abbox button:hover { background: #F3EDE2; }
-/* Start */
-.startv { max-width: 560px; margin: 0 auto; gap: 14px; }
-.modes { display: grid; grid-template-columns: 1fr 1fr; gap: 0; padding: 4px; border-radius: 999px; background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.25); }
-.modes .mcard .mc { display: flex; justify-content: center; align-items: center; padding: 12px 10px; border: 0 !important; border-radius: 999px; background: transparent !important; box-shadow: none !important; -webkit-backdrop-filter: none; backdrop-filter: none; }
-.modes .mcard b { font-size: clamp(14px, 4.2vw, 16px); color: #fff; font-weight: 700; white-space: nowrap; }
-.modes .mcard em, .modes .mcard small { display: none; }
-.modes .mcard input:checked + .mc { background: #CFAE78 !important; }
-.modes .mcard input:checked + .mc b { color: #1F2A44; }
-.hl { display: flex; gap: 12px; align-items: center; }
-.hl b { display: block; font-size: 17px; font-weight: 700; color: #1F2A44; }
-.hl small { display: block; font-size: 13px; color: var(--muted); }
-.dotic { width: 40px; height: 40px; border-radius: 50%; background: #fff; display: grid; place-items: center; font-size: 18px; flex: none; box-shadow: 0 2px 8px rgba(31,42,68,.08); }
-.ribbon { display: flex; height: 58px; border-radius: 16px; overflow: hidden; }
-.ribbon > div { flex: 1; display: flex; flex-direction: column; justify-content: center; padding: 0 clamp(10px, 3.5vw, 16px); min-width: 0; }
-.ribbon small { font-size: 12px; opacity: .85; white-space: nowrap; }
-.ribbon b { font-size: clamp(14px, 4.4vw, 17px); font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.ribbon .ra { background: #1F2A44; color: #fff; clip-path: polygon(0 0, 100% 0, calc(100% - 18px) 100%, 0 100%); }
-.ribbon .rbn { background: #CFAE78; color: #1F2A44; margin-left: -14px; padding-left: 26px; text-align: right; align-items: flex-end; clip-path: polygon(18px 0, 100% 0, 100% 100%, 0 100%); }
-.btn-p { padding: 17px 18px; font-size: 17px; }
-.startv .fine { color: var(--muted); }
-/* Wizard */
-.step-h { font-size: 22px; color: #1F2A44; }
-.wz-head { margin-bottom: 4px; }
-.prog i { height: 6px; }
-/* Natija: tepada katta summa, pastda och kartalar */
-.result { background: transparent !important; border: 0 !important; box-shadow: none !important; padding: 0 !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; display: grid; gap: 14px; }
-.rtop { padding: 2px 4px 6px; }
-.rtop .rhead { justify-content: space-between; }
-.rlabel { font-size: 14px; color: #C9CFDA; font-weight: 600; }
-.rtop .big { font-family: var(--font-body); font-weight: 800; letter-spacing: -0.03em; font-size: clamp(46px, 13vw, 64px); color: #E0C08A; margin: 8px 0 4px; }
-.rtop .big small { color: #fff; font-size: .28em; white-space: nowrap; }
-.rtop .subline { color: #C9CFDA; }
-.rcard { --hero-ink: #1F2A44; --hero-soft: #6A6458; --hero-gold: #B08D57; color: #1F2A44; background: var(--surface); border: 1px solid var(--glass-b); border-radius: 26px; padding: 18px; box-shadow: var(--sh); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); }
-.rcard:empty, .rcard:has(> #retire:empty):has(> .payer:empty) { display: none; }
-.rcard .rtitle { margin-top: 0; color: #6A6458; }
-.rcard .payer { margin: 0; font-size: 14px; color: #1F2A44; background: #F3EDE2; border-radius: 14px; padding: 12px 14px; }
-.rcard .retire { border-color: rgba(31,42,68,.12); background: #fff; border-radius: 16px; }
-.rcard .bar { background: #EFE6D6; }
-.rcard .rows div { border-bottom-color: rgba(31,42,68,.08); }
-.rcard .rows dt { color: #3A4256; }
-.result .msg:not(:empty), .result .tipbox { --hero-ink: #1F2A44; color: #1F2A44; background: var(--surface); border: 1px solid var(--glass-b); border-radius: 22px; padding: 14px 16px; box-shadow: var(--sh); margin: 0; }
-.result .msg:empty { display: none; }
-.result .pill { background: rgba(255,255,255,.16); color: #fff; }
-.result .pill.ok { background: #2F4F3E; } .result .pill.mid { background: #CFAE78; color: #1F2A44; }
-/* Kelajak kartasi */
-.future { border-radius: 26px; padding: 18px; gap: 14px; }
-.fhead { display: grid; gap: 14px; }
-.fmain { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
-.fcount { font-size: 44px; font-weight: 800; letter-spacing: -0.03em; color: #1F2A44; line-height: 1; }
-.fcount small { font-size: 16px; font-weight: 600; color: var(--muted); margin: 0 6px 0 2px; letter-spacing: 0; }
-.fwhen { margin: 8px 0 0; font-size: 14px; color: var(--muted); }
-.ring { width: 112px; height: 112px; flex: none; border-radius: 50%; background: conic-gradient(#B08D57 0 var(--p), #EFE6D6 0); display: grid; place-items: center; }
-.ring > div { width: 90px; height: 90px; border-radius: 50%; background: #FBF8F2; display: grid; place-content: center; text-align: center; }
-.ring b { font-size: 26px; font-weight: 800; color: #1F2A44; line-height: 1; }
-.ring small { font-size: 11px; color: var(--muted); margin-top: 4px; }
-.fkel { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-top: 4px; }
-.fkel > b { font-size: 18px; font-weight: 800; color: #1F2A44; }
-.fchips { display: flex; gap: 6px; }
-.fchips button { font: inherit; font-size: 14px; font-weight: 700; border-radius: 999px; padding: 9px 14px; border: 1px solid rgba(31,42,68,.14); background: rgba(255,255,255,.75); color: #1F2A44; cursor: pointer; }
-.fchips button.on { background: #1F2A44; color: #fff; border-color: #1F2A44; }
-.fscen legend, .fscen .seg { display: none; }
-.fscen .hint { margin-top: 0; }
-.fgrid { height: auto; }
-.fgrid .fbox { padding: 12px 16px; gap: 2px; }
-.fgrid .fbox small { display: none; }
-.fgrid .fbox span { font-size: 12px; text-transform: none; letter-spacing: 0; font-weight: 600; }
-.fbars { height: 120px; gap: 8px; }
-.fbars i { border-radius: 10px 10px 6px 6px; }
-#fAgeBox .seg span { border-radius: 16px; }
-/* Nogironlik sababi: tugmalar ustma-ust, to‘liq matn bir qatorda (2026-12-05) */
-.seg.seg-col { display: grid; grid-template-columns: 1fr; gap: 8px; }
-.seg.seg-col label { min-width: 0; }
-.wz-nav .btn-p, .wz-nav .btn-s { white-space: nowrap; padding: 15px 18px; font-size: 16px; }
-.rtop .rhead { flex-wrap: wrap; gap: 8px; }
-.rlabel { white-space: nowrap; }
-.rtop .pill { font-size: 12px; padding: 4px 10px; }
-.rcard { --seg1: #1F2A44; --seg2: #B08D57; --seg3: #2F4F3E; --seg4: #CFAE78; --seg5: #6F7E99; }
-body[data-view="start"] .brandfoot { display: none; }
-.fproj { display: grid; gap: 14px; }
-.fproj[hidden] { display: none; }
-.fnowork { margin: 0; padding: 12px 14px; border-radius: 16px; background: #F3EDE2; font-size: 14px; color: #1F2A44; line-height: 1.45; }
-@media (min-width: 1024px) and (max-width: 1279px) { .types { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; } }
-/* Dock */
-.mdock { gap: 8px; padding: 7px; }
-.mdock button { width: 52px; height: 52px; padding: 0; justify-content: center; font-size: 22px; background: rgba(246,242,234,.95); }
-.mdock button.on { background: #1F2A44; }
-body[data-view="result"] { padding-bottom: 120px; }
-@media (min-width: 1024px) {
-  .appbar { padding-bottom: 22px; }
-  .rtop .big { font-size: 60px; }
-}
-/* Kichik telefonlar (≤359px): Kelajakda kartasi siqilmasin */
-@media (max-width: 359px) {
-  .fkel { flex-wrap: wrap; row-gap: 8px; }
-  .fchips button { padding: 8px 12px; font-size: 13px; }
-  .fgrid .fbox { padding: 10px 12px; }
-  .fgrid .fbox:not(.main) { padding-left: 22px; }
-  .fgrid .fbox b { font-size: 17px; }
-  .fcount { font-size: 38px; }
-  .ring { width: 94px; height: 94px; }
-  .ring > div { width: 76px; height: 76px; }
-  .ring b { font-size: 22px; }
-  .rtop .big { font-size: 40px; }
-  .wz-nav { gap: 8px; }
-  .wz-nav .btn-p, .wz-nav .btn-s { padding: 13px 12px; font-size: 15px; }
-}
-/* ===== Ikonkalar va sarlavha (2026-12-01) ===== */
-.ic { width: 1.15em; height: 1.15em; flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; vertical-align: -0.2em; }
-.rb .ic { width: 22px; height: 22px; display: block; }
-.rb { padding: 0; line-height: 0; }
-.appbar .brand { font-size: clamp(24px, 6.6vw, 30px); line-height: 1; }
-.appbar { z-index: 50; }
-.abbox { min-width: 240px; gap: 2px; background: #FFFDF9; border: 1px solid #ECE4D6; }
-.abbox a, .abbox button { display: flex; align-items: center; gap: 12px; width: 100%; padding: 10px 12px; line-height: 1.2; }
-.mi { width: 32px; height: 32px; border-radius: 10px; display: grid; place-items: center; flex: none; background: #F3EDE2; color: #1F2A44; }
-.mi svg { width: 18px; height: 18px; display: block; }
-.mi .ic { width: 18px; height: 18px; }
+.rb, .ab-l { height: 44px; border: 1px solid rgba(255,255,255,.28); background: rgba(20,28,51,.34); color: inherit; border-radius: 22px; transition: background-color .2s; }
+.rb { width: 44px; padding: 0; display: grid; place-items: center; flex: none; }
+.rb:hover, .ab-l:hover { background: rgba(20,28,51,.6); }
+.ab-l { display: none; padding: 0 18px; font-weight: 700; font-size: 15px; }
+body[data-view="start"] #abBack, body[data-view="start"] #abHome { display: none; }
+.abbox { position: absolute; right: 20px; top: 66px; display: grid; min-width: 250px; padding: 8px; border-radius: 22px; background: var(--paper); color: var(--ink); box-shadow: 0 24px 50px -18px rgba(20,28,51,.55); animation: rise .3s var(--ease) both; }
+.abbox a, .abbox button { display: flex; align-items: center; gap: 12px; min-height: 50px; padding: 8px 12px; border: 0; border-radius: 15px; background: none; font-weight: 700; font-size: 15.5px; text-decoration: none; text-align: left; color: inherit; }
+.abbox a:hover, .abbox button:hover { background: var(--cream); }
+.mi { width: 34px; height: 34px; border-radius: 11px; display: grid; place-items: center; flex: none; background: var(--sand); }
+.mi svg { width: 19px; height: 19px; }
 .mi.ig { background: radial-gradient(circle at 30% 107%, #fdf497 0%, #fd5949 45%, #d6249f 60%, #285AEB 90%); }
-.mi.tg { background: #2AABEE; border-radius: 50%; }
-.mi.tg svg { width: 22px; height: 22px; }
-.dotic .ic { width: 20px; height: 20px; color: #1F2A44; }
-.sum-l { display: inline-flex; align-items: center; gap: 8px; }
-.sum-l .ic { color: var(--gold); }
-#editBtn, #rulesBtn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; }
-.mdock button .ic { width: 22px; height: 22px; }
-@media (prefers-reduced-motion: reduce) { * { transition: none !important; scroll-behavior: auto !important; } }
+.mi.tg { background: #2AABEE; }
 
-/* Xorijda ishlangan staj (Nizom 41-band) */
-.xs .tag { display: inline-block; font-size: 11px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--gold); margin-bottom: 6px; }
-.xs h2 { display: flex; gap: 10px; align-items: center; }
-.xs .status { display: flex; gap: 10px; align-items: flex-start; border: 1px solid var(--warn-line); background: var(--warn-bg); color: var(--warn); border-radius: 12px; padding: 10px 12px; font-size: 13.5px; margin: 4px 0 14px; }
-.xs .status .ic { margin-top: 2px; }
-.xs h3 { font-size: 16px; margin: 0 0 10px; }
-.xs .xgrid { display: grid; gap: 16px; grid-template-columns: minmax(0, 1fr); }
-@media (min-width: 860px) { .xs .xgrid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }
-.xs .xcalc { background: var(--hero); color: #F4EFE6; border-radius: 18px; padding: 16px; align-self: start; }
-.xs .xcalc h3 { color: #F4EFE6; }
-.xs .xrow { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 10px; margin: 0 0 14px; }
-.xs .xrow label { display: block; font-size: 12.5px; color: #C9C2B3; margin-bottom: 4px; }
-.xs .xrow input { width: 100%; min-width: 0; border: 1.5px solid transparent; border-radius: 12px; background: #F4EFE6; color: #1F2A44; font: inherit; font-size: 18px; font-weight: 700; padding: 10px 12px; font-variant-numeric: lining-nums tabular-nums; outline: none; }
-.xs .xrow input:focus-visible { border-color: #CFAE78; box-shadow: 0 0 0 3px rgba(207,174,120,.35); }
-.xs .xrow input[aria-invalid="true"] { border-color: #D9907F; }
-.xs .xbrk { font-size: 13.5px; border-top: 1px solid rgba(244,239,230,.18); }
-.xs .xbrk div { display: flex; justify-content: space-between; gap: 12px; padding: 8px 0; border-bottom: 1px solid rgba(244,239,230,.12); font-variant-numeric: lining-nums tabular-nums; }
-.xs .xbrk span:last-child { font-weight: 600; white-space: nowrap; }
-.xs .xtot { font-size: clamp(28px, 8vw, 34px); font-weight: 700; color: #CFAE78; margin: 12px 0 2px; font-variant-numeric: lining-nums tabular-nums; letter-spacing: -.01em; line-height: 1.15; }
-.xs .xsub { font-size: 12.5px; color: #C9C2B3; }
-.xs .xmsg { margin-top: 12px; font-size: 12.5px; background: rgba(207,174,120,.14); border-radius: 10px; padding: 9px 11px; color: #E0C08A; }
-.xs .xmsg.bad { background: rgba(217,144,127,.16); color: #F0B7A9; }
-.xs .xsteps { list-style: none; padding: 0; margin: 0; font-size: 13.5px; counter-reset: xs; }
-.xs .xsteps li { display: flex; gap: 10px; padding: 8px 0; border-bottom: 1px solid var(--line); }
-.xs .xsteps li::before { counter-increment: xs; content: counter(xs); flex: none; width: 24px; height: 24px; border-radius: 50%; border: 1.5px solid var(--gold); color: var(--gold); display: grid; place-items: center; font-weight: 700; font-size: 12px; }
-.xs .xsteps b { color: var(--navy); font-weight: 700; }
-.xs .xwhere { display: grid; gap: 8px; font-size: 13.5px; }
-.xs .xwhere div { display: flex; gap: 10px; align-items: center; background: var(--surface-2); border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; }
-.xs .xwhere .ic { color: var(--gold); }
-.xs .xask { margin-top: 14px; border: 1px dashed var(--gold); border-radius: 14px; padding: 12px 14px; background: var(--surface-2); }
-.xs .xask ul { margin: 0; padding-left: 18px; font-size: 13.5px; }
-.xs .xask li { margin-bottom: 3px; }
-.xs .xnote { font-size: 12.5px; color: var(--muted); margin: 12px 0 0; }
-/* ===== Kirish ekrani (2026-12-22): mahalla ustida tong, umr yo'li bo'ylab yosh va pensiya ===== */
-body[data-view="start"] { background: #141C33; padding: 0; }
-body[data-view="start"] .wrap { max-width: none; padding: 0; position: relative; }
-body[data-view="start"] .appbar { position: absolute; inset: 0 0 auto; grid-template-columns: 1fr 44px; padding: 14px 20px; }
-body[data-view="start"] #abBack { display: none; }
-body[data-view="start"] .appbar .brand { justify-self: start; font-size: 21px; }
-body[data-view="start"] .abbox { right: 20px; top: 64px; }
-.startv { display: block; max-width: none; margin: 0; }
-.pm { position: relative; height: 100vh; height: 100svh; min-height: 560px; overflow: hidden; color: #F6F2EA; display: flex; flex-direction: column; gap: 10px; padding: 74px 20px calc(12px + env(safe-area-inset-bottom, 0px)); }
-.pm > *:not(.pm-st) { position: relative; z-index: 5; }
-.pm h1 { font-size: min(33px, 9.2vw); line-height: 1.06; letter-spacing: -.035em; color: inherit; }
-.pm h1 em { font-style: normal; color: #E0C08A; }
-.pm .modes { position: absolute; top: 14px; right: 72px; z-index: 51; height: 44px; padding: 3px; border-color: rgba(255,255,255,.22); }
-.pm .modes .mcard .mc { padding: 0 11px; height: 36px; }
-.pm .modes .mcard b { font-size: 13.5px; }
-.pm .modes b span { display: none; }
-.pm-sum small { display: block; min-height: 1.5em; font-size: 14px; font-weight: 600; color: #D5D9E4; }
-.pm-roll { display: flex; min-height: 1.15em; font-size: 35px; font-weight: 800; letter-spacing: -.03em; line-height: 1.15; font-variant-numeric: tabular-nums; white-space: nowrap; }
-.pm-roll i { font-style: normal; display: block; height: 1.15em; overflow: hidden; }
-.pm-roll s { text-decoration: none; display: block; transition: transform .38s cubic-bezier(.2,.9,.2,1); }
-.pm-roll u { text-decoration: none; display: block; height: 1.15em; }
-.pm-roll .sp { width: .24em; }
-.pm-roll .un { font-size: .5em; align-self: flex-end; margin: 0 0 .22em .35em; letter-spacing: 0; }
-.pm-rng { display: grid; gap: 2px; margin-top: auto; font-weight: 700; font-size: 15px; }
-.pm-rng > span { display: flex; justify-content: space-between; }
-.pm-rng input { -webkit-appearance: none; appearance: none; width: 100%; height: 44px; margin: 0; padding: 0; border: 0; background: none; cursor: pointer; touch-action: pan-y; }
-.pm-rng input::-webkit-slider-runnable-track { height: 8px; border-radius: 9px; background: linear-gradient(90deg, #CFAE78 var(--v, 100%), rgba(246,242,234,.24) 0); }
-.pm-rng input::-moz-range-track { height: 8px; border-radius: 9px; background: linear-gradient(90deg, #CFAE78 var(--v, 100%), rgba(246,242,234,.24) 0); }
-.pm-rng input::-webkit-slider-thumb { -webkit-appearance: none; width: 30px; height: 30px; margin-top: -11px; border-radius: 50%; background: #CFAE78; border: 5px solid #fff; box-shadow: 0 3px 10px rgba(31,42,68,.33); }
-.pm-rng input::-moz-range-thumb { width: 22px; height: 22px; border-radius: 50%; background: #CFAE78; border: 5px solid #fff; }
-.pm-rng input:focus-visible { outline: 3px solid #E0C08A; outline-offset: 2px; border-radius: 10px; }
-.pm #startBtn { width: 100%; min-height: 58px; padding: 8px 30px; border: 0; border-radius: 18px; background: #E0C08A; color: #1F2A44; font: inherit; font-weight: 800; font-size: 17px; line-height: 1.25; cursor: pointer; transition: transform .25s; box-shadow: none; }
-.pm #startBtn small { display: block; font-size: 13px; font-weight: 600; color: #3B465F; }
-.pm #startBtn:active { transform: scale(.97); }
-.pm #startBtn:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
-.pm .fine { margin: 0; font-size: 12px; line-height: 1.4; color: #C3C8D6; }
-.pm-st { position: absolute; inset: 0; z-index: 0; }
-.pm-st > svg { position: relative; display: block; width: 100%; height: 100%; }
-.pm-sky { position: absolute; inset: 0; opacity: .1; background: linear-gradient(#26345A, #5D6384 34%, #C79F7C 62%, #F4DCAE 82%); }
-.pm-pin { position: absolute; translate: -50% calc(-100% - 26px); padding: 6px 10px; border-radius: 14px; background: #fff; color: #1F2A44; font-weight: 700; font-size: 13px; line-height: 1.25; white-space: nowrap; text-align: center; opacity: 0; transform: translateY(14px) scale(.8); transition: opacity .5s, transform .5s cubic-bezier(.2,1.5,.4,1); }
-.pm-pin.on { opacity: 1; transform: none; }
-.pm-pin small { display: block; font-weight: 600; font-size: 11.5px; color: #5B6375; }
-.pm-pin::after { content: ""; position: absolute; left: 50%; top: 100%; width: 2px; height: 10px; background: #F0D9AA; }
-.pm-pin.end { background: #E0C08A; }
-.pm-pin.end small { color: #3B465F; }
-.pm-me { position: absolute; left: 0; top: 0; width: 46px; height: 46px; margin: -23px; border-radius: 50%; background: #CFAE78; border: 4px solid #fff; color: #1F2A44; display: grid; place-items: center; font-weight: 800; font-size: 16px; box-shadow: 0 8px 20px -6px rgba(31,42,68,.47); }
-.pm-in { animation: pmin .9s both cubic-bezier(.2,.8,.2,1); }
-@keyframes pmin { from { opacity: 0; transform: translateY(22px); } }
+/* Manzara */
+.sc { position: relative; overflow: hidden; background: var(--night); color: var(--cream); isolation: isolate; }
+.sc-a { position: absolute; inset: 0; z-index: -1; }
+.sc-a > svg { position: relative; display: block; width: 100%; height: 100%; }
+.sc-sky { position: absolute; inset: 0; opacity: .1; background: linear-gradient(#26345A, #5D6384 34%, #C79F7C 62%, #F4DCAE 82%); }
+.sc-me { position: absolute; left: 0; top: 0; min-width: 38px; height: 38px; margin: -19px; border-radius: 19px; background: var(--gold-2); border: 4px solid #fff; color: var(--navy); display: grid; place-items: center; font-weight: 800; font-size: 14px; line-height: 1; box-shadow: 0 8px 20px -6px rgba(31,42,68,.5); }
+.sc-t { padding: 74px 20px 0; position: relative; }
+.sc-t::before { content: ""; position: absolute; inset: 0 0 -40px; z-index: -1; background: linear-gradient(97deg, rgba(20,28,51,.78) 30%, rgba(20,28,51,0) 82%); -webkit-mask: linear-gradient(#000 70%, transparent); mask: linear-gradient(#000 70%, transparent); }
+.roll { display: flex; align-items: baseline; font-weight: 800; letter-spacing: -.03em; line-height: 1.15; font-variant-numeric: lining-nums tabular-nums; white-space: nowrap; }
+.roll i { font-style: normal; display: block; height: 1.15em; overflow: hidden; }
+.roll s { text-decoration: none; display: block; transition: transform .5s cubic-bezier(.2,.9,.2,1); }
+.roll u { text-decoration: none; display: block; height: 1.15em; }
+.roll .sp { width: .24em; }
+.roll .un { font-size: .45em; align-self: flex-end; margin: 0 0 .28em .4em; letter-spacing: 0; height: auto; overflow: visible; }
 .pm-dr { stroke-dasharray: 1; animation: pmdr var(--d, 1.4s) var(--w, 0s) both cubic-bezier(.5,0,.3,1); }
 @keyframes pmdr { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
 .pm-fi { animation: pmfi .9s var(--w, 0s) both; }
 @keyframes pmfi { from { opacity: 0; } }
-.pm-st.still * { animation: none !important; }
-.pm-b { background: #F6F2EA; color: #1F2A44; padding: 26px 20px calc(30px + env(safe-area-inset-bottom, 0px)); }
-.pm-b > * { max-width: 1180px; margin-left: auto; margin-right: auto; }
-.pm-b #modeDesc { margin-top: 0; margin-bottom: 18px; font-size: 16px; line-height: 1.5; text-wrap: pretty; }
-.pm-f { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 20px; border-top: 1px solid rgba(31,42,68,.16); padding-top: 16px; }
-.pm-f span { display: block; font-size: 13.5px; font-weight: 600; color: #6A6458; }
+.still * { animation: none !important; }
+@keyframes rise { from { opacity: 0; transform: translateY(18px); } }
+
+/* Kirish ekrani */
+.pm { height: 100vh; height: 100svh; min-height: 590px; display: flex; flex-direction: column; gap: 9px; padding: 70px 20px calc(14px + env(safe-area-inset-bottom, 0px)); }
+.pm-c { display: contents; }
+.pm h1 { font-size: min(32px, 8.8vw); letter-spacing: -.035em; }
+.pm h1 em { font-style: normal; color: var(--gold); }
+.pm-sum small { display: block; min-height: 1.45em; font-size: 14px; line-height: 1.45; font-weight: 600; color: #DDE0E8; }
+.pm-sum .roll { font-size: 35px; min-height: 1.15em; }
+.pm-in { animation: rise .9s both var(--ease); }
+.pm-q { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 8px; }
+.pm-sex { display: flex; height: 50px; padding: 4px; border-radius: 17px; background: rgba(20,28,51,.62); border: 1px solid rgba(255,255,255,.24); }
+.pm-sex label { position: relative; display: block; }
+.pm-sex input, .modes input { position: absolute; inset: 0; opacity: 0; margin: 0; width: 100%; height: 100%; cursor: pointer; }
+.pm-sex span { height: 100%; display: grid; place-items: center; padding: 0 13px; border-radius: 13px; font-weight: 700; font-size: 15px; transition: background-color .25s, color .25s; }
+.pm-sex input:checked + span { background: var(--gold); color: var(--navy); }
+.pm-sex input:focus-visible + span, .modes input:focus-visible + .mc { outline: 3px solid #fff; outline-offset: 1px; }
+.pm-sal { position: relative; display: block; height: 50px; border-radius: 17px; background: var(--paper); color: var(--ink); }
+.pm-sal span { position: absolute; left: 14px; top: 5px; font-size: 12px; font-weight: 700; color: var(--soft); pointer-events: none; }
+.pm-sal input { width: 100%; height: 100%; border: 0; border-radius: inherit; background: none; padding: 19px 48px 2px 14px; font-size: 18px; font-weight: 800; letter-spacing: -.02em; outline: 0; }
+.pm-sal:focus-within { box-shadow: 0 0 0 3px var(--gold); }
+.pm-sal i { position: absolute; right: 13px; bottom: 7px; font-style: normal; font-size: 13.5px; font-weight: 700; color: var(--soft); pointer-events: none; }
+.pm-rng { margin-top: auto; }
+.pm-rng .lbs { display: flex; justify-content: space-between; gap: 10px; font-size: 14px; font-weight: 600; line-height: 1.3; }
+.pm-rng .lbs b { display: block; font-size: 17px; font-weight: 800; }
+.pm-rng .lbs span:last-child { text-align: right; }
+.dual { position: relative; height: 44px; touch-action: pan-y; cursor: pointer; }
+.dual::before, .dual::after { content: ""; position: absolute; top: 17px; height: 10px; border-radius: 9px; }
+.dual::before { inset-inline: 0; background: rgba(246,242,234,.3); }
+.dual::after { left: calc(15px + (100% - 30px) * var(--a)); width: calc((100% - 30px) * (var(--b) - var(--a))); background: var(--gold-2); }
+.dual input { -webkit-appearance: none; appearance: none; position: absolute; inset: 0; z-index: 1; width: 100%; height: 44px; margin: 0; background: none; pointer-events: none; outline: 0; }
+.dual input::-webkit-slider-runnable-track { background: none; }
+.dual input::-moz-range-track { background: none; }
+.dual input::-webkit-slider-thumb { -webkit-appearance: none; width: 30px; height: 30px; border-radius: 50%; background: var(--gold-2); border: 5px solid #fff; box-shadow: 0 3px 10px rgba(20,28,51,.4); }
+.dual input::-moz-range-thumb { width: 30px; height: 30px; box-sizing: border-box; border-radius: 50%; background: var(--gold-2); border: 5px solid #fff; }
+.dual input:focus-visible::-webkit-slider-thumb { outline: 3px solid var(--gold); outline-offset: 2px; }
+.dual input:focus-visible::-moz-range-thumb { outline: 3px solid var(--gold); outline-offset: 2px; }
+#startBtn { width: 100%; min-height: 56px; padding: 7px 30px; border: 0; border-radius: 18px; background: var(--gold); color: var(--navy); font-weight: 800; font-size: 17px; line-height: 1.25; transition: transform .25s; }
+#startBtn small { display: block; font-size: 13px; font-weight: 600; color: #3B465F; }
+#startBtn:active { transform: scale(.97); }
+.pm-x { display: flex; gap: 7px; margin: 0 -20px; padding: 0 20px; overflow-x: auto; scrollbar-width: none; }
+.pm-x::-webkit-scrollbar { display: none; }
+.pm-x button { flex: 1 0 auto; min-height: 44px; padding: 0 14px; border-radius: 15px; border: 1px solid rgba(255,255,255,.26); background: rgba(20,28,51,.62); color: #fff; font-weight: 700; font-size: 14px; white-space: nowrap; }
+.pm-x button:hover { background: var(--navy); border-color: var(--gold); }
+.modes { position: absolute; top: 14px; right: 74px; z-index: 51; height: 44px; padding: 3px; display: flex; border-radius: 22px; background: rgba(20,28,51,.34); border: 1px solid rgba(255,255,255,.28); }
+.mcard { position: relative; }
+.mcard .mc { height: 36px; display: grid; place-items: center; padding: 0 12px; border-radius: 18px; font-size: 13.5px; white-space: nowrap; transition: background-color .25s, color .25s; }
+.mcard .mc span { display: none; }
+.mcard input:checked + .mc { background: var(--gold); color: var(--navy); }
+.pm-pin { position: absolute; translate: -50% calc(-100% - 26px); padding: 6px 11px; border-radius: 14px; background: #fff; color: var(--navy); font-weight: 700; font-size: 13px; line-height: 1.25; white-space: nowrap; text-align: center; opacity: 0; transform: translateY(14px) scale(.8); transition: opacity .5s, transform .5s var(--spring); }
+.pm-pin.on { opacity: 1; transform: none; }
+.pm-pin small { display: block; font-weight: 600; font-size: 12px; color: #5B6375; }
+.pm-pin::after { content: ""; position: absolute; left: 50%; top: 100%; width: 2px; height: 10px; background: #F0D9AA; }
+.pm-pin.end { background: var(--gold); }
+.pm-pin.end small { color: #3B465F; }
+.pm .sc-me { min-width: 46px; height: 46px; margin: -23px; border-radius: 23px; font-size: 16px; }
+.pm-b { padding: 30px 20px 34px; }
+.pm-b > * { max-width: 1184px; margin-inline: auto; }
+.pm-b h2 { font-size: min(30px, 8vw); margin-bottom: 6px; }
+.pm-b > p { color: var(--soft); font-size: 15px; text-wrap: pretty; }
+.pm-note { display: grid; gap: 14px; margin-top: 30px !important; padding: 20px; border-radius: 22px; background: var(--sand); font-size: 14.5px; }
+.pm-f { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 20px; }
+.pm-f span { display: block; font-size: 13.5px; font-weight: 600; color: var(--soft); }
 .pm-f b { display: block; font-size: 16px; font-weight: 800; line-height: 1.3; }
-.pm-b .fine { margin-top: 18px; margin-bottom: 0; text-align: left; }
-body[data-view="start"] .copy { margin: 0; padding: 14px 20px; color: #C3C8D6; }
-@media (max-width: 899px) and (max-height: 620px) { .pm-pin { display: none; } }
-@media (max-width: 349px) { .pm { padding-left: 14px; padding-right: 14px; } body[data-view="start"] .appbar { padding-left: 14px; padding-right: 14px; } body[data-view="start"] .appbar .brand { font-size: 18px; } .pm .modes { right: 64px; } .pm .modes .mcard .mc { padding: 0 9px; } .pm-roll { font-size: 31px; } }
-@media (min-width: 900px) {
-  body[data-view="start"] .appbar { padding: 18px 48px; }
-  body[data-view="start"] .abbox { right: 48px; top: 70px; }
-  .pm { display: block; min-height: 600px; padding: 0; }
-  .pm .modes { top: 18px; right: 108px; }
-  .pm .modes .mcard .mc { padding: 0 18px; }
-  .pm .modes .mcard b { font-size: 15px; }
-  .pm .modes b span { display: inline; }
-  .pm-c { position: absolute !important; left: 48px; top: 88px; width: 560px; display: grid; gap: 13px; justify-items: start; }
-  .pm h1 { font-size: min(58px, 4.6vw); }
-  .pm-sum small { font-size: 16px; }
-  .pm-roll { font-size: 46px; }
-  .pm-rng { width: 100%; max-width: 380px; margin: 0; }
-  .pm #startBtn { width: auto; }
-  .pm #startBtn:hover { transform: translateY(-2px); }
-  .pm .pm-n { position: absolute; left: 48px; bottom: 14px; font-size: 13px; color: #D5D9E4; }
-  .pm-pin { translate: -50% calc(-100% - 30px); padding: 8px 14px; font-size: 15px; }
-  .pm-pin small { font-size: 13px; }
-  .pm-pin::after { height: 14px; }
-  .pm-me { width: 58px; height: 58px; margin: -29px; border-width: 5px; font-size: 19px; }
-  .pm-b { padding: 34px 48px 40px; }
-  .pm-f { grid-template-columns: repeat(4, 1fr); }
+
+/* Qonun va izohlar ro'yxati: yo'l bo'ylab bekatlar */
+.stops { list-style: none; position: relative; margin-top: 18px; }
+.stops::before { content: ""; position: absolute; left: 7px; top: 26px; bottom: 26px; width: 14px; border-radius: 9px; background: linear-gradient(#F0D9AA 50%, transparent 0) 50% 0/2px 12px repeat-y, var(--road); }
+.stops button { position: relative; width: 100%; min-height: 60px; padding: 9px 34px 9px 44px; border: 0; background: none; text-align: left; font-weight: 700; font-size: 16.5px; line-height: 1.3; }
+.stops small { display: block; font-size: 13.5px; font-weight: 500; color: var(--soft); }
+.stops button::before { content: ""; position: absolute; left: 0; top: 50%; width: 28px; height: 28px; margin-top: -14px; border-radius: 50%; background: var(--gold-2); border: 5px solid #fff; box-shadow: 0 3px 9px rgba(31,42,68,.3); transition: transform .3s var(--spring); }
+.stops button::after { content: ""; position: absolute; right: 12px; top: 50%; width: 9px; height: 9px; border: solid var(--soft); border-width: 2.4px 2.4px 0 0; transform: translateY(-50%) rotate(45deg); transition: translate .25s; }
+.stops button:hover::before { transform: scale(1.18); }
+.stops button:hover::after { translate: 5px; }
+
+/* Savollar */
+.wz-top { height: 284px; }
+.wz-top small { display: block; font-size: 14px; font-weight: 600; color: #DDE0E8; }
+.wz-top .roll { font-size: 33px; color: var(--gold); }
+.form { padding: 0 0 8px; }
+.steps { padding: 26px 20px 20px; }
+.step { display: none; }
+.step.cur { display: grid; gap: 20px; }
+.step h2 { font-size: min(29px, 7.7vw); }
+.step h2 .sn { display: none; }
+#wzCount { font-size: 14px; font-weight: 700; color: var(--bronze); display: block; margin-bottom: 4px; }
+body.go .step.cur { animation: stepin .5s var(--ease) both; }
+@keyframes stepin { from { opacity: 0; transform: translateX(calc(46px * var(--dir, 1))); } }
+.step fieldset, .field, .sub-box, #s1 { min-width: 0; }
+.sub-box { display: grid; gap: 22px; }
+legend, .lbl { display: block; margin-bottom: 9px; font-weight: 700; font-size: 15px; line-height: 1.35; }
+.lbl span { color: var(--soft) !important; }
+.hint { margin-top: 9px; font-size: 14px; line-height: 1.5; color: var(--soft); text-wrap: pretty; }
+.hint:empty { display: none; }
+.hint.warn { color: var(--brick); font-weight: 600; }
+.two { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 10px; }
+/* Pensiya turi: rasmli tugmalar */
+.types { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 10px; }
+.tcard, .cat, .seg label { position: relative; display: block; min-width: 0; }
+.tcard input, .cat input, .seg input { position: absolute; inset: 0; opacity: 0; width: 100%; height: 100%; margin: 0; cursor: pointer; z-index: 1; }
+.tcard .tc { display: block; height: 100%; padding: 8px 8px 15px; border-radius: 24px; background: var(--paper); transition: background-color .3s, color .3s, transform .35s var(--spring); }
+.tcard .art { display: block; width: 100%; height: 88px; border-radius: 17px; background: var(--sand); overflow: hidden; }
+.tcard b { display: block; margin: 11px 8px 3px; font-weight: 800; font-size: 16px; line-height: 1.2; letter-spacing: -.02em; overflow-wrap: anywhere; }
+.tcard small { display: block; margin: 0 8px; font-size: 13.5px; line-height: 1.35; opacity: .8; }
+.tcard input:checked + .tc { background: var(--navy); color: #fff; }
+.tcard input:checked + .tc .art { background: #F4DCAE; }
+.tcard input:active + .tc { transform: scale(.97); }
+.tcard input:checked + .tc .mv { animation: hop .7s var(--spring); }
+@keyframes hop { 0% { transform: translateY(16px); } }
+.tcard input:focus-visible + .tc, .cat input:focus-visible + .cb, .seg input:focus-visible + span { outline: 3px solid var(--gold-2); outline-offset: 2px; }
+/* Tanlov tugmalari */
+.seg { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0,1fr); gap: 5px; padding: 5px; border-radius: 21px; background: var(--sand); }
+.seg span { min-height: 48px; height: 100%; display: grid; place-content: center; text-align: center; padding: 7px 8px; border-radius: 16px; font-weight: 700; font-size: 15px; line-height: 1.25; transition: background-color .25s, color .25s; }
+.seg small { display: block; font-size: 13px; font-weight: 600; opacity: .85; }
+.seg input:checked + span { background: var(--navy); color: #fff; }
+.seg.seg-col { grid-auto-flow: row; }
+.cats { display: grid; gap: 8px; }
+.cat .cb { display: grid; grid-template-columns: 24px minmax(0,1fr); gap: 12px; padding: 14px 16px; border-radius: 18px; background: var(--paper); transition: background-color .25s, color .25s; }
+.cat b { display: block; font-size: 15.5px; line-height: 1.35; }
+.cat small { display: block; margin-top: 3px; font-size: 13.5px; line-height: 1.45; opacity: .8; }
+.cat .dot { width: 24px; height: 24px; border-radius: 50%; border: 2px solid #A9A08F; }
+.cat input:checked + .cb { background: var(--navy); color: #fff; }
+.cat input:checked + .cb .dot { background: var(--gold-2); border: 5px solid #fff; }
+.cat.off { display: none; }
+.check { display: grid; grid-template-columns: 30px minmax(0,1fr); gap: 13px; align-items: start; cursor: pointer; }
+.check b { display: block; font-size: 15.5px; line-height: 1.35; }
+.check small { display: block; margin-top: 3px; font-size: 13.5px; line-height: 1.45; color: var(--soft); }
+.check input { -webkit-appearance: none; appearance: none; width: 30px; height: 30px; margin: 0; border-radius: 10px; border: 2px solid #A9A08F; background: var(--paper); transition: background-color .2s; cursor: pointer; }
+.check input:checked { border-color: var(--road); background: var(--road) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12.5l4 4 8-9'/%3E%3C/svg%3E") center/22px no-repeat; }
+.check input:focus-visible { outline: 3px solid var(--gold-2); outline-offset: 2px; }
+/* Maydonlar */
+.input-row { position: relative; display: flex; align-items: center; height: 60px; border-radius: 18px; background: var(--paper); box-shadow: inset 0 0 0 1.5px var(--line); }
+.input-row:focus-within { box-shadow: inset 0 0 0 3px var(--gold-2); }
+.input-row input, .input-row select { flex: 1; width: 100%; min-width: 0; height: 100%; border: 0; border-radius: inherit; background: none; padding: 0 16px; font-weight: 700; font-size: 18px; outline: 0; }
+#salary { font-size: 26px; font-weight: 800; letter-spacing: -.03em; }
+.input-row input::placeholder { color: #7D776B; font-weight: 500; font-size: 15px; }
+.unit { padding-right: 18px; font-weight: 700; color: var(--soft); }
+select { -webkit-appearance: none; appearance: none; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231F2A44' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") right 12px center/18px no-repeat !important; padding-right: 34px !important; }
+input[type=number] { -moz-appearance: textfield; appearance: textfield; }
+input::-webkit-outer-spin-button, input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+.chips, .fchips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+.chip, .fchips button { min-height: 44px; padding: 0 16px; border-radius: 15px; border: 0; background: var(--sand); font-weight: 700; font-size: 14.5px; }
+.chip:hover { background: #E0D3BB; }
+.staj-box { display: grid; grid-template-columns: 46px minmax(0,1fr) 46px; align-items: center; height: 84px; padding: 0 5px; border-radius: 24px; background: var(--paper); box-shadow: inset 0 0 0 1.5px var(--line); }
+.stp { width: 46px; height: 60px; border: 0; border-radius: 16px; background: var(--sand); font-weight: 700; font-size: 24px; line-height: 1; transition: transform .2s; }
+.stp:active { transform: scale(.9); }
+.staj-val { text-align: center; line-height: 1.1; }
+.staj-val input { width: 100%; border: 0; background: none; padding: 0; text-align: center; font-weight: 800; font-size: 32px; letter-spacing: -.03em; outline: 0; }
+.staj-val input:focus-visible { box-shadow: 0 3px 0 var(--gold-2); }
+.staj-val span { font-size: 13.5px; font-weight: 600; color: var(--soft); }
+.staj-total { margin-top: 16px; font-weight: 800; font-size: 18px; }
+#stajRange { -webkit-appearance: none; appearance: none; width: 100%; height: 52px; margin: 0; background: none; outline: 0; cursor: pointer; touch-action: pan-y; }
+#stajRange::-webkit-slider-runnable-track { height: 24px; border-radius: 12px; background: repeating-linear-gradient(90deg, #F0D9AA 0 9px, transparent 9px 21px) 0 50%/100% 2.5px no-repeat, linear-gradient(90deg, var(--road) var(--v, 60%), #B9B09F 0); }
+#stajRange::-moz-range-track { height: 24px; border-radius: 12px; background: repeating-linear-gradient(90deg, #F0D9AA 0 9px, transparent 9px 21px) 0 50%/100% 2.5px no-repeat, linear-gradient(90deg, var(--road) var(--v, 60%), #B9B09F 0); }
+#stajRange::-webkit-slider-thumb { -webkit-appearance: none; width: 42px; height: 42px; margin-top: -9px; border-radius: 50%; background: var(--gold-2); border: 5px solid #fff; box-shadow: 0 5px 14px rgba(31,42,68,.35); }
+#stajRange::-moz-range-thumb { width: 42px; height: 42px; box-sizing: border-box; border-radius: 50%; background: var(--gold-2); border: 5px solid #fff; }
+#stajRange:focus-visible::-webkit-slider-thumb { outline: 3px solid var(--navy); outline-offset: 2px; }
+/* Pastdagi tugmalar */
+.wz-nav { position: sticky; bottom: 0; z-index: 20; display: grid; grid-template-columns: 60px minmax(0,1fr); gap: 10px; padding: 18px 20px calc(14px + env(safe-area-inset-bottom, 0px)); background: linear-gradient(rgba(246,242,234,0), var(--cream) 30%); }
+.btn-p, .btn-s { min-height: 56px; padding: 0 22px; border: 0; border-radius: 18px; font-weight: 800; font-size: 16.5px; line-height: 1.2; display: inline-flex; align-items: center; justify-content: center; gap: 9px; transition: transform .25s, background-color .2s; }
+.btn-p { background: var(--navy); color: #fff; }
+.btn-s { background: var(--sand); color: var(--ink); }
+.btn-s:hover { background: #E0D3BB; }
+.btn-p:active, .btn-s:active { transform: scale(.97); }
+.btn-p:disabled { background: #CFC7B7; color: #5E594F; cursor: default; }
+#nextBtn { background: var(--gold); color: var(--navy); box-shadow: 0 12px 24px -12px rgba(122,90,40,.8); }
+#backBtn { padding: 0; }
+/* Oylikni hisoblab beruvchi */
+.howto { border-radius: 22px; background: var(--sand); }
+.howto summary, .tog, .more summary { list-style: none; display: flex; align-items: center; justify-content: space-between; gap: 14px; cursor: pointer; user-select: none; }
+summary::-webkit-details-marker { display: none; }
+.howto summary { min-height: 60px; padding: 10px 18px; font-weight: 700; font-size: 15.5px; border-radius: 22px; }
+.sum-l { display: flex; align-items: center; gap: 11px; }
+.howto summary::after, .tog::after, .more summary::after { content: ""; flex: none; width: 10px; height: 10px; margin: -5px 5px 0 0; border: solid currentColor; border-width: 0 2.6px 2.6px 0; transform: rotate(45deg); transition: transform .3s var(--ease); }
+.howto[open] summary::after, .tog[aria-expanded="true"]::after, .more details.isopen summary::after { transform: translateY(5px) rotate(-135deg); }
+.hb { padding: 4px 18px 20px; display: grid; gap: 16px; }
+.hsteps { list-style: none; display: grid; gap: 14px; }
+.hsteps li { display: grid; grid-template-columns: 30px minmax(0,1fr); gap: 12px; }
+.hsteps b { font-size: 15px; }
+.hsteps small { display: block; font-size: 13.5px; line-height: 1.5; color: #4F4A41; }
+.hn { width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; background: var(--gold-2); border: 4px solid #fff; font-weight: 800; font-size: 13px; }
+.mgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(132px, 1fr)); gap: 10px; }
+.mcell span, .yhead { font-size: 13px; font-weight: 700; color: #4F4A41; }
+.mcell input, .yrow input, .yrow select { width: 100%; min-width: 0; height: 48px; border: 0; border-radius: 14px; background-color: var(--paper) !important; box-shadow: inset 0 0 0 1.5px var(--line); padding: 0 11px; font-weight: 700; font-size: 16px; font-variant-numeric: tabular-nums; outline: 0; }
+.mcell input:focus-visible, .yrow :focus-visible { box-shadow: inset 0 0 0 3px var(--gold-2); }
+.mcell input.has { box-shadow: inset 0 0 0 2px var(--road); }
+.mres { padding: 14px 16px; border-radius: 18px; background: var(--navy); color: #fff; }
+.mres .r { display: flex; justify-content: space-between; gap: 12px; padding: 4px 0; font-size: 14.5px; }
+.mres .avg { font-size: 16px; }
+.mres .avg b { color: var(--gold); font-weight: 800; }
+.mres .f { font-size: 13px; color: #C9CFDA; margin-top: 4px; font-variant-numeric: tabular-nums; }
+.mbtns { display: grid; grid-template-columns: minmax(0,1fr) auto; gap: 8px; }
+.mbtns .btn-s { background: var(--cream); }
+.mnote { font-size: 13.5px; color: #4F4A41; }
+.yhead, .yrow { display: grid; grid-template-columns: 88px 56px minmax(0,1fr); gap: 8px; }
+.yhead { margin-bottom: 7px; }
+.yrows { display: grid; gap: 8px; }
+.yrow select { padding-left: 10px; background-position: right 9px center !important; padding-right: 24px !important; }
+.ylist { list-style: none; margin-top: 16px; }
+.ylist li { padding: 10px 0; border-bottom: 1px solid var(--line); }
+.yl-top { display: flex; justify-content: space-between; gap: 12px; font-size: 15px; font-variant-numeric: tabular-nums; }
+.yl-calc { font-size: 13px; color: var(--soft); font-variant-numeric: tabular-nums; }
+.yl-sum { border: 0 !important; font-size: 17px; }
+.yl-sum b { font-weight: 800; }
+.dtab { margin-top: 14px; padding: 14px 16px; border-radius: 20px; background: var(--sand); font-size: 14px; }
+.dt-h { font-weight: 700; margin-bottom: 6px; }
+.dt-r { display: flex; justify-content: space-between; gap: 12px; padding: 5px 10px; margin: 0 -10px; border-radius: 10px; }
+.dt-r.on { background: var(--navy); color: #fff; font-weight: 700; }
+.dt-n { margin-top: 8px; font-size: 13px; color: #4F4A41; }
+
+/* Natija */
+.rtop { min-height: 396px; }
+.rtop .sc-t { padding-bottom: 10px; }
+.rhead { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; }
+.rlabel { font-size: 15px; font-weight: 600; color: #DDE0E8; }
+.pill { padding: 5px 12px; border-radius: 12px; font-size: 13.5px; font-weight: 700; line-height: 1.3; background: rgba(255,255,255,.18); color: #fff; }
+.pill.ok { background: var(--road); } .pill.mid { background: var(--gold); color: var(--navy); } .pill.no { background: #F3D3C9; color: #6E2616; }
+.pill.ok { background: #3B6A53; }
+.rtop .roll { margin: 4px 0 2px; font-size: min(50px, 13vw); color: var(--gold); }
+.rtop .roll .un { color: #fff; font-size: 18px; margin-bottom: 9px; }
+.subline { font-size: 14.5px; line-height: 1.45; color: #E3E5EC; text-wrap: pretty; }
+.rb-l { display: grid; gap: 30px; padding: 28px 20px 10px; }
+.rtitle { font-weight: 800; font-size: 22px; letter-spacing: -.03em; line-height: 1.2; margin-bottom: 14px; }
+#breakdown { order: -1; }
+.bar { position: relative; display: flex; height: 40px; border-radius: 20px; overflow: hidden; }
+.bar span { min-width: 6px; transform-origin: 0 50%; transition: flex .5s var(--ease); }
+.bar::after { content: ""; position: absolute; inset: 50% 16px auto; height: 2.5px; margin-top: -1px; background: repeating-linear-gradient(90deg, #F0D9AA 0 14px, transparent 14px 30px); }
+body.go .bar { animation: road 1.1s .25s var(--ease) both; }
+@keyframes road { from { clip-path: inset(0 100% 0 0 round 20px); } to { clip-path: inset(0 0 0 0 round 20px); } }
+.rows { margin-top: 10px; }
+.rows > div { display: grid; grid-template-columns: 14px minmax(0,1fr) auto; gap: 12px; align-items: baseline; padding: 11px 0; border-bottom: 1px solid var(--line); }
+.rows i { width: 14px; height: 14px; border-radius: 5px; translate: 0 2px; }
+.rows dt { line-height: 1.35; }
+.rows dt small { display: block; font-size: 13.5px; color: var(--soft); }
+.rows dd { font-weight: 700; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.rows .total { border: 0; font-weight: 800; font-size: 18px; }
+.rows .total dd { font-weight: 800; }
+.checks { list-style: none; display: grid; gap: 12px; }
+.checks li { display: grid; grid-template-columns: 28px minmax(0,1fr); gap: 12px; line-height: 1.4; }
+.ci { width: 28px; height: 28px; margin-top: -2px; border-radius: 50%; display: grid; place-items: center; font-weight: 800; font-size: 14px; color: #fff; background: var(--road); }
+.warn .ci { background: var(--gold-2); color: var(--navy); } .no .ci { background: var(--brick); }
+.retire b { display: block; font-weight: 800; font-size: 22px; letter-spacing: -.03em; line-height: 1.2; }
+.retire small { display: block; margin-top: 5px; font-size: 15px; line-height: 1.5; color: var(--soft); }
+.payer { font-size: 15px; line-height: 1.5; }
+.payer:not(:empty) + #retire:not(:empty) { margin-top: 18px; }
+.rcard:has(> .payer:empty):has(> #retire:empty), .msg:empty { display: none; }
+.tipbox { padding: 18px 20px; border-radius: 22px; background: var(--leaf); color: #fff; font-weight: 600; }
+.tipbox b { color: var(--gold); font-weight: 800; white-space: nowrap; }
+.tipbox p + p, .msg p + p { margin-top: 8px; }
+.msg { font-size: 14.5px; color: var(--soft); }
+.ractions { display: grid; gap: 10px; padding: 20px 20px 34px; }
+.two-b { display: grid; grid-template-columns: 1fr 1.3fr; gap: 10px; }
+.two-b .btn-s { padding: 0 8px; font-size: 15px; }
+.upsell { padding: 22px 20px 20px; margin-bottom: 10px; border-radius: 26px; background: var(--gold); }
+.upsell > b { font-weight: 800; font-size: 21px; letter-spacing: -.03em; line-height: 1.2; }
+.upsell p { margin: 8px 0 16px; font-size: 15px; line-height: 1.5; }
+#shareBtn { background: var(--navy); }
+.fine { font-size: 13.5px; line-height: 1.5; color: var(--soft); }
+/* Kelajakdagi pensiya */
+.future { display: grid; gap: 22px; margin: 18px 0 0; padding: 30px 20px; background: var(--navy); color: #fff; }
+.future .hl { display: block; }
+.future .dotic { display: none; }
+#fTitle { font-weight: 800; font-size: 22px; letter-spacing: -.03em; }
+.future small, .future .hint, .future .fine, .fwhen { color: #CBD0DC; }
+.hl small { display: block; font-size: 14px; }
+.fmain { display: flex; justify-content: space-between; align-items: center; gap: 14px; margin-top: 12px; }
+.fcount { font-weight: 800; font-size: 46px; letter-spacing: -.04em; line-height: 1; color: var(--gold); white-space: nowrap; }
+.fcount small { font-size: 17px; letter-spacing: 0; margin: 0 9px 0 4px; color: #fff; }
+.fwhen { margin-top: 10px; font-size: 14.5px; line-height: 1.5; }
+.ring { width: 104px; height: 104px; flex: none; border-radius: 50%; display: grid; place-items: center; background: conic-gradient(var(--gold-2) var(--p), rgba(255,255,255,.18) 0); }
+.ring > div { width: 84px; height: 84px; border-radius: 50%; background: var(--navy); display: grid; place-content: center; text-align: center; line-height: 1.15; }
+.ring b { font-weight: 800; font-size: 25px; }
+.ring small { font-size: 12px; }
+.ribbon { display: grid; grid-template-columns: 1fr 1fr; margin-top: 18px; border-radius: 18px; overflow: hidden; background: linear-gradient(90deg, var(--road), var(--gold)); color: var(--navy); }
+.ribbon div { padding: 11px 16px; }
+.ribbon .ra { color: #fff; }
+.ribbon .rbn { text-align: right; }
+.ribbon small { display: block; font-size: 13px; color: inherit !important; }
+.ribbon b { font-weight: 800; font-size: 17px; }
+.future .check input { background-color: transparent; border-color: rgba(255,255,255,.55); }
+.future .check input:checked { background-color: var(--road); border-color: var(--road); }
+.future .seg { background: rgba(255,255,255,.12); }
+.future .seg input:checked + span { background: var(--gold); color: var(--navy); }
+.future .seg input:checked + span small { color: inherit; }
+.fproj { display: grid; gap: 16px; }
+.fkel { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
+.fkel > b { font-weight: 800; font-size: 20px; letter-spacing: -.02em; }
+.fchips { margin: 0; gap: 6px; }
+.fchips button { background: rgba(255,255,255,.12); color: #fff; }
+.fchips button.on { background: var(--gold); color: var(--navy); }
+.fbars { display: flex; align-items: flex-end; gap: 7px; height: 130px; }
+.fbars i { flex: 1; border-radius: 10px 10px 4px 4px; background: #56658F; transition: height .5s var(--ease); }
+.fbars i.hi { background: var(--gold); }
+.fbl { display: flex; gap: 7px; margin-top: 6px; font-size: 12px; color: #CBD0DC; }
+.fbl span { flex: 1; text-align: center; min-width: 0; }
+.fgrid { display: grid; gap: 14px; }
+.fbox span { display: block; font-size: 14px; font-weight: 600; color: #CBD0DC; }
+.fbox b { display: block; font-weight: 800; font-size: 25px; letter-spacing: -.03em; line-height: 1.2; white-space: nowrap; }
+.fbox.main b { color: var(--gold); font-size: 34px; }
+.fbox small { display: block; font-size: 13.5px; }
+.fscen legend, .fscen .seg { display: none; }
+.fscen .hint { margin: 0; }
+.fnowork { font-size: 15px; }
+
+/* Qonun va izohlar */
+.rl-top { height: 296px; }
+.rl-top h1 { font-size: min(40px, 10.4vw); }
+.rl-top p { margin-top: 6px; font-size: 14.5px; line-height: 1.45; color: #E3E5EC; max-width: 52ch; }
+.rl { padding: 0 20px 30px; }
+.toc { position: sticky; top: 0; z-index: 30; display: flex; gap: 7px; margin: 0 -20px; padding: 12px 20px; overflow-x: auto; background: var(--cream); scrollbar-width: none; }
+.toc::-webkit-scrollbar { display: none; }
+.toc button { flex: none; min-height: 44px; padding: 0 16px; border: 0; border-radius: 15px; background: var(--sand); font-weight: 700; font-size: 14.5px; white-space: nowrap; }
+.toc button.on { background: var(--navy); color: #fff; }
+.rs { padding: 26px 0 34px; }
+.rs + .rs { border-top: 1px solid var(--line); }
+.rs h2 { font-size: min(29px, 7.6vw); }
+.rs h2 .ic, .rs h2 svg { display: none; }
+.lead { margin-top: 8px; color: var(--soft); text-wrap: pretty; }
+.guide { margin-top: 14px; }
+.gitem { border-bottom: 1px solid var(--line); }
+.gitem h3, .tgroup, .more summary { min-height: 60px; padding: 12px 0; font-weight: 700; font-size: 17px; letter-spacing: -.01em; line-height: 1.3; }
+.gitem.isopen h3, .more details.isopen summary, .tgroup[aria-expanded="true"] { color: var(--bronze); }
+.more details { border-bottom: 1px solid var(--line); }
+.tw { display: grid; grid-template-rows: 0fr; opacity: 0; visibility: hidden; transition: grid-template-rows .35s var(--ease), opacity .3s, visibility .35s; }
+.tw.open { grid-template-rows: 1fr; opacity: 1; visibility: visible; }
+.ti { overflow: hidden; min-height: 0; }
+.gitem ul, .rs .body ul, .xask ul { padding-left: 20px !important; }
+.gitem li, .body p, .body li { font-size: 15.5px; line-height: 1.6; max-width: 72ch; }
+.gitem li + li { margin-top: 8px; }
+.gitem li:last-child, .body > :last-child { margin-bottom: 20px !important; }
+.gitem li::marker, .body li::marker, .xask li::marker { color: var(--gold-2); }
+.body p + p { margin-top: 11px; }
+.srclist li { margin-bottom: 9px; overflow-wrap: anywhere; }
+.srclist a, .body a { text-decoration-color: var(--gold-2); text-underline-offset: 3px; }
+.param { width: 100%; border-collapse: collapse; margin-top: 10px; font-variant-numeric: tabular-nums; }
+.param td { padding: 9px 0; border-bottom: 1px solid var(--line); }
+.param td:last-child { text-align: right; font-weight: 700; }
+.tgroup { border-top: 1px solid var(--line); }
+.rs .tgroup:first-child { border: 0; margin-top: 10px; }
+.tlist { list-style: none; padding-bottom: 14px; }
+.tlist li { display: grid; grid-template-columns: minmax(0,1fr) auto; gap: 2px 14px; padding: 11px 0; border-top: 1px dashed var(--line); }
+.tlist .n { line-height: 1.4; }
+.tlist .v { font-weight: 800; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.tlist .d { grid-column: 1/-1; font-size: 13.5px; line-height: 1.45; color: var(--soft); }
+.disclaimer p { margin-top: 10px; max-width: 72ch; }
+.stamp { margin-top: 18px; font-size: 13.5px; color: var(--soft); }
+/* Xorijdagi staj */
+.xs .tag { font-weight: 700; font-size: 14px; color: var(--bronze); }
+.xs h3 { font-size: 20px; margin: 0 0 12px; }
+.status { display: flex; gap: 12px; margin: 18px 0; padding: 16px 18px; border-radius: 20px; background: var(--sand); font-size: 14.5px; line-height: 1.5; }
+.xgrid { display: grid; gap: 28px; }
+.xcalc { padding: 22px 20px; border-radius: 26px; background: var(--navy); color: #fff; align-self: start; }
+.xrow { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 14px; }
+.xrow label { display: block; margin-bottom: 6px; font-size: 14px; font-weight: 600; color: #CBD0DC; }
+.xrow input { width: 100%; height: 56px; border: 0; border-radius: 16px; background: #fff; color: var(--ink); padding: 0 16px; font-weight: 800; font-size: 21px; outline: 0; }
+.xrow input:focus-visible { box-shadow: 0 0 0 3px var(--gold); }
+.xrow input[aria-invalid="true"] { box-shadow: 0 0 0 3px #E39A86; }
+.xbrk div { display: flex; justify-content: space-between; gap: 14px; padding: 9px 0; border-bottom: 1px solid rgba(255,255,255,.16); font-size: 14.5px; line-height: 1.4; }
+.xbrk span:last-child { font-weight: 700; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.xtot { margin-top: 14px; font-weight: 800; font-size: min(35px, 9vw); letter-spacing: -.03em; line-height: 1.15; color: var(--gold); }
+.xsub { font-size: 14px; color: #CBD0DC; }
+.xmsg { margin-top: 14px; font-size: 14px; line-height: 1.5; color: var(--gold); }
+.xmsg.bad { color: #F3BDAF; font-weight: 600; }
+.xsteps { list-style: none; counter-reset: x; position: relative; }
+.xsteps::before { content: ""; position: absolute; left: 8px; top: 14px; bottom: 40px; width: 14px; border-radius: 9px; background: linear-gradient(#F0D9AA 50%, transparent 0) 50% 0/2px 12px repeat-y, var(--road); }
+.xsteps li { position: relative; padding: 2px 0 18px 44px; font-size: 15px; }
+.xsteps li::before { counter-increment: x; content: counter(x); position: absolute; left: 0; top: 0; width: 30px; height: 30px; border-radius: 50%; background: var(--gold-2); border: 4px solid #fff; display: grid; place-items: center; font-weight: 800; font-size: 13px; }
+.xwhere { display: grid; gap: 12px; font-size: 15px; }
+.xwhere div { display: flex; gap: 12px; align-items: flex-start; line-height: 1.45; }
+.xwhere .ic { margin-top: 1px; color: var(--bronze); }
+.xask { margin-top: 28px; }
+.xask li { font-size: 15px; margin-bottom: 5px; }
+.xnote { margin-top: 18px; font-size: 14px; line-height: 1.6; color: var(--soft); max-width: 78ch; }
+
+/* Pastki qism */
+.brandfoot { padding: 34px 20px; background: var(--night); color: var(--cream); display: grid; gap: 20px; }
+.brandfoot .brand { font-weight: 800; font-size: 26px; letter-spacing: -.02em; color: #fff; text-decoration: none; }
+.brandfoot p { margin-top: 6px; font-size: 14.5px; color: #CBD0DC; max-width: 52ch; }
+.bf-links { display: flex; flex-wrap: wrap; gap: 8px; }
+.bf-links a { flex: 1 1 150px; padding: 11px 16px; border-radius: 17px; background: rgba(255,255,255,.1); color: #fff; text-decoration: none; font-weight: 700; line-height: 1.3; }
+.bf-links a:hover { background: rgba(255,255,255,.18); }
+.bf-links small { display: block; font-size: 13.5px; font-weight: 500; color: #CBD0DC; }
+.copy { padding: 14px 20px calc(18px + env(safe-area-inset-bottom, 0px)); background: var(--night); color: #C3C8D6; font-size: 13px; }
+.mdock { position: fixed; z-index: 40; inset: auto 12px calc(12px + env(safe-area-inset-bottom, 0px)); max-width: 440px; margin-inline: auto; display: none; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 4px; padding: 6px; border-radius: 24px; background: var(--navy); box-shadow: 0 18px 40px -14px rgba(20,28,51,.7); }
+.mdock button { min-height: 54px; padding: 5px 2px; border: 0; border-radius: 18px; background: none; color: #E3E5EC; font-weight: 700; font-size: 12.5px; line-height: 1.2; display: grid; justify-items: center; align-content: center; gap: 3px; }
+.mdock button.on { background: var(--gold); color: var(--navy); }
+body[data-view="result"] .mdock, body[data-view="rules"] .mdock { display: grid; }
+body[data-view="result"], body[data-view="rules"] { padding-bottom: calc(90px + env(safe-area-inset-bottom, 0px)); }
+body[data-view="rules"], body[data-view="result"] { background: linear-gradient(var(--cream) 50%, var(--night) 0); }
+body[data-view="rules"] .wrap, body[data-view="result"] .wrap { background: var(--cream); }
+
+@media (max-width: 359px) {
+  .appbar, .sc-t { padding-left: 14px; padding-right: 14px; } .appbar .brand { font-size: 18px; } .modes { right: 66px; } .mcard .mc { padding: 0 9px; }
+  .pm { padding-left: 14px; padding-right: 14px; } .pm-x { margin: 0 -14px; padding: 0 14px; } .pm-sum .roll { font-size: 31px; }
+  .pm-sex span { padding: 0 10px; font-size: 14px; } .pm-sal input { font-size: 16px; padding-right: 42px; }
+  .steps { padding-left: 14px; padding-right: 14px; } .wz-nav { padding-left: 14px; padding-right: 14px; }
+  .fcount { font-size: 38px; } .staj-box { grid-template-columns: 38px minmax(0,1fr) 38px; } .stp { width: 38px; } .fbox.main b { font-size: 29px; }
+  .rtop .roll .un { font-size: 15px; }
 }
-@media (max-width: 899px) { .pm-c { display: contents; } .pm-c > * { position: relative; z-index: 5; } }
-@media (min-width: 900px) and (max-height: 700px) { .pm-c { top: 76px; gap: 10px; } .pm h1 { font-size: min(50px, 4.2vw); } }
-@media (prefers-reduced-motion: reduce) { .pm *, .pm *::after { animation: none !important; } }
+@media (max-width: 899px) and (max-height: 700px) { .pm .pm-pin { display: none; } }
+@media (min-width: 600px) and (max-width: 1023px) {
+  .steps, .wz-nav, .rb-l, .ractions, .rl { padding-left: max(28px, calc(50% - 320px)); padding-right: max(28px, calc(50% - 320px)); }
+  .toc { margin-inline: 0; padding-inline: 0; } .future { padding-inline: max(28px, calc(50% - 320px)); }
+  .types { grid-template-columns: repeat(4, minmax(0,1fr)); }
+}
+@media (min-width: 900px) {
+  .appbar { padding: 18px 48px; } .abbox { right: 48px; top: 72px; }
+  .ab-l { display: block; }
+  .pm { display: block; min-height: 640px; padding: 0; }
+  .pm-c { position: absolute; left: 48px; top: 84px; width: 540px; display: grid; gap: 14px; }
+  .pm h1 { font-size: min(54px, 4.5vw); }
+  .pm-sum small { font-size: 16px; } .pm-sum .roll { font-size: 46px; }
+  .pm-rng { margin: 0; } .pm-rng .lbs { font-size: 15px; }
+  .pm-x { margin: 0; padding: 0; } .pm-x button { flex: 1 1 auto; padding: 0 10px; }
+  #startBtn:hover { transform: translateY(-2px); }
+  .modes { position: absolute; top: 18px; right: 272px; } .mcard .mc { padding: 0 16px; font-size: 15px; } .mcard .mc span { display: inline; }
+  .pm-pin { translate: -50% calc(-100% - 32px); padding: 8px 14px; font-size: 15px; } .pm-pin small { font-size: 13px; } .pm-pin::after { height: 14px; }
+  .pm .sc-me { min-width: 58px; height: 58px; margin: -29px; border-radius: 29px; border-width: 5px; font-size: 19px; }
+  .pm-b { padding: 56px 48px; } .pm-b h2 { font-size: 42px; }
+  .stops { columns: 2; column-gap: 48px; } .stops::before { display: none; } .stops li { break-inside: avoid; border-bottom: 1px solid var(--line); }
+  .pm-note { grid-template-columns: 1fr 1fr; gap: 30px; padding: 26px 30px; }
+  .rl-top { height: 330px; } .rl-top .sc-t { padding: 92px 48px 0; } .rl-top h1 { font-size: 54px; } .rl-top p { font-size: 16px; max-width: none; }
+  .rl { display: grid; grid-template-columns: 250px minmax(0,1fr); gap: 0 64px; max-width: 1280px; margin: 0 auto; padding: 20px 48px 60px; }
+  .toc { flex-direction: column; align-self: start; top: 18px; margin: 26px 0 0; padding: 0; gap: 3px; overflow: visible; }
+  .toc button { background: none; text-align: left; white-space: normal; line-height: 1.3; font-size: 15.5px; } .toc button:hover { background: var(--sand); } .toc button.on:hover { background: var(--navy); }
+  .rs h2 { font-size: 36px; } .xgrid { grid-template-columns: minmax(0,1fr) minmax(0,1fr); }
+  .brandfoot { grid-template-columns: 1fr auto; align-items: center; padding: 40px 48px; } .copy { padding: 14px 48px; } .bf-links a { flex: 0 0 170px; }
+}
+/* Kompyuterda savollar chapda, manzarali natija o'ngda doim ko'rinadi */
+@media (min-width: 1024px) {
+  html { scroll-padding-top: 24px; }
+  body[data-view="wizard"] .wrap { padding-right: var(--side); }
+  body[data-view="wizard"] .appbar { position: static; color: var(--navy); padding: 18px 48px 0; }
+  body[data-view="wizard"] .appbar .brand span { color: var(--bronze); }
+  body[data-view="wizard"] :is(.rb, .ab-l) { border-color: var(--line); background: var(--sand); }
+  body[data-view="wizard"] :is(.rb, .ab-l):hover { background: #E0D3BB; }
+  body[data-view="wizard"] .abbox { right: calc(var(--side) + 48px); }
+  .wz-top, .wz-nav, #wzCount { display: none; }
+  .steps { max-width: 860px; padding: 26px 48px 60px; margin: 0 auto; }
+  .step.cur { padding: 34px 0; animation: none !important; }
+  .step.cur + .step.cur, .step.cur ~ .step.cur { border-top: 1px solid var(--line); }
+  .step h2 { font-size: 32px; display: flex; gap: 14px; align-items: center; }
+  .step h2 .sn { width: 40px; height: 40px; flex: none; border-radius: 50%; display: grid; place-items: center; background: var(--gold-2); border: 5px solid #fff; font-size: 15px; letter-spacing: 0; }
+  body[data-view="wizard"] .side { display: block; position: fixed; inset: 0 0 0 auto; width: var(--side); overflow-y: auto; overscroll-behavior: contain; background: var(--paper); }
+  .side .sc-t { padding: 34px 32px 10px; } .rtop { min-height: 350px; } .rtop .roll { font-size: clamp(42px, 4.3vw, 58px); }
+  .rb-l { padding: 30px 32px 14px; } .future { padding: 32px; } .ractions { padding: 24px 32px 40px; }
+  #editBtn { display: none; } .two-b { grid-template-columns: 1fr; }
+  .mdock { display: none !important; }
+  body[data-view="rules"] { padding-bottom: 0; background: var(--cream); }
+}
+@media (min-width: 1200px) { .steps .types { grid-template-columns: repeat(4, minmax(0,1fr)); } .steps .cats { grid-template-columns: 1fr 1fr; } }
+@media (min-width: 1024px) and (max-width: 1199px) { .ab-l#abHome { display: none; } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+@media print { .appbar, .mdock, .ractions, .wz-nav { display: none !important; } }
 </style>
 </head>
 <body data-view="start">
 <div class="wrap">
   <div class="appbar">
     <button type="button" class="rb" id="abBack" aria-label="Orqaga"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6"/></svg></button>
-    <a class="brand" href="https://instagram.com/fintahlil.uz" target="_blank" rel="noopener" aria-label="FinTahlil.uz Instagram sahifasi">FinTahlil<span>.uz</span></a>
+    <button type="button" class="brand" id="abBrand" aria-label="FinTahlil.uz: bosh sahifa">FinTahlil<span>.uz</span></button>
+    <button type="button" class="ab-l" id="abHome">Bosh sahifa</button>
+    <button type="button" class="ab-l" id="abLaw">Qonun va izohlar</button>
     <button type="button" class="rb" id="abMenu" aria-label="Menyu" aria-expanded="false" aria-controls="abBox"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
     <div class="abbox" id="abBox" hidden>
+      <button type="button" id="abStart"><span class="mi" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v9h-5.5v-5.5h-5V20H4z"/></svg></span><span>Bosh sahifa</span></button>
       <a href="https://instagram.com/fintahlil.uz" target="_blank" rel="noopener"><span class="mi ig" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="1.1" fill="#fff" stroke="none"/></svg></span><span>Instagram</span></a>
       <a href="https://t.me/fintahlil_uz" target="_blank" rel="noopener"><span class="mi tg" aria-hidden="true"><svg viewBox="0 0 24 24"><path fill="#fff" d="M5.2 11.6 17.6 6.8c.6-.2 1.1.1.9 1l-2.1 9.9c-.2.7-.6.9-1.2.6l-3.2-2.4-1.6 1.5c-.2.2-.3.3-.7.3l.2-3.3 6-5.4c.3-.2-.1-.4-.4-.2l-7.4 4.7-3.2-1c-.7-.2-.7-.7.2-1z"/></svg></span><span>Telegram</span></a>
-      <button type="button" id="abRules"><span class="mi" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 4h6a4 4 0 0 1 4 4v13a3 3 0 0 0-3-3H2z"/><path d="M22 4h-6a4 4 0 0 0-4 4v13a3 3 0 0 1 3-3h7z"/></svg></span><span>Qoidalar va manbalar</span></button>
+      <button type="button" id="abRules"><span class="mi" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 4h6a4 4 0 0 1 4 4v13a3 3 0 0 0-3-3H2z"/><path d="M22 4h-6a4 4 0 0 0-4 4v13a3 3 0 0 1 3-3h7z"/></svg></span><span>Qonun va izohlar</span></button>
       <button type="button" id="abShare"><span class="mi" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12v7a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7"/><path d="M16 6l-4-4-4 4"/><path d="M12 2v13"/></svg></span><span>Ulashish</span></button>
     </div>
   </div>
-  <header class="hero">
-    <div class="badges"><span class="badge">Ma’lumotlar: 2026-yil noyabr</span><span class="badge">Pensiya jamg‘armasi usuli bo‘yicha</span></div>
-    <h1>Pensiyangiz <span class="gold">qancha</span> bo‘lishini bilib oling</h1>
-    <p>Rasmiy qoidalar va 2026-yil miqdorlari asosida taxminiy hisob. Qadam-baqadam savollarga javob bering, oxirida natija va u qanday hisoblangani ko‘rinadi.</p>
-  </header>
-
-  <div class="notice" role="note">
-    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 8v5"/><circle cx="12" cy="16.5" r="0.6" fill="currentColor"/></svg>
-    <span><strong>Taxminiy hisob.</strong> Natija siz kiritgan ma’lumotlar va ochiq manbalardagi qoidalar asosida chiqariladi. Haqiqiy pensiya rasmiy yozuvlaringizga qarab farq qilishi mumkin.</span>
-  </div>
-
-  <section class="startv" id="startView" aria-label="Hisoblash turini tanlang">
-    <div class="pm" id="pm">
-      <div class="pm-st" id="pmSt" aria-hidden="true"><div class="pm-sky" id="pmSky"></div><svg id="pmSvg"></svg><div id="pmPins"></div><div class="pm-me" id="pmMe"></div></div>
+  <section id="startView" aria-label="Pensiyani hisoblash">
+    <div class="pm sc" id="pm">
+      <div class="sc-a" id="pmSc" aria-hidden="true"></div>
       <div class="modes" role="radiogroup" aria-label="Hisoblash turi">
         <label class="mcard"><input type="radio" name="mode" value="quick" checked><span class="mc"><b>Qisqa<span> hisob</span></b></span></label>
         <label class="mcard"><input type="radio" name="mode" value="full"><span class="mc"><b>Batafsil<span> hisob</span></b></span></label>
       </div>
       <div class="pm-c">
         <h1 class="pm-in">Pensiyangiz <em>qancha</em> bo‘ladi?</h1>
-        <div class="pm-sum pm-in"><small id="pmCap">35 yil staj bilan, oyiga</small><div class="pm-roll" id="pmRoll" aria-hidden="true"></div></div>
-        <label class="pm-rng pm-in"><span>Yoshingiz<b id="pmAge">60 yosh</b></span><input type="range" id="pmR" min="25" max="60" value="60"></label>
+        <div class="pm-sum pm-in"><small id="pmCap"></small><div class="roll" id="pmRoll" aria-hidden="true"></div></div>
+        <div class="pm-q pm-in">
+          <div class="pm-sex" role="radiogroup" aria-label="Jins"><label><input type="radio" name="pmsex" value="m" checked><span>Erkak</span></label><label><input type="radio" name="pmsex" value="f"><span>Ayol</span></label></div>
+          <label class="pm-sal"><span>O‘rtacha oyligingiz</span><input type="text" id="pmSal" inputmode="numeric" autocomplete="off" maxlength="16" value="4 000 000"><i>so‘m</i></label>
+        </div>
+        <div class="pm-rng pm-in">
+          <div class="lbs"><span>Ish boshlaganman<b id="pmAv">20 yosh</b></span><span>Ishlayman<b id="pmBv">60 yoshgacha</b></span></div>
+          <div class="dual" id="pmDual"><input type="range" id="pmA" min="16" max="60" value="20" aria-label="Ish boshlagan yosh"><input type="range" id="pmB" min="16" max="60" value="60" aria-label="Necha yoshgacha ishlaysiz"></div>
+        </div>
         <button type="button" class="pm-in" id="startBtn">Hisoblashni boshlash<small id="goMode"></small></button>
+        <div class="pm-x pm-in" role="group" aria-label="Boshqa holatlar"><button type="button" data-go="priv">Imtiyoz</button><button type="button" data-go="dis">Nogironlik</button><button type="button" data-go="surv">Boquvchi</button><button type="button" data-go="unvon">Unvon</button><button type="button" data-go="xorij">Xorijdagi staj</button></div>
       </div>
-      <p class="fine pm-n">Misol: erkak kishi, o‘rtacha oylik 4 000 000 so‘m, 25 yoshdan uzluksiz ish. Natija taxminiy.</p>
     </div>
     <div class="pm-b">
-      <p id="modeDesc"></p>
-      <div class="pm-f">
-        <div><span>Turlari</span><b>4 ta pensiya</b></div>
-        <div><span>Natija</span><b id="rbnRes">bugun + kelajak</b></div>
-        <div><span>Ma’lumotlar</span><b>2026-yil noyabr</b></div>
-        <div><span>Usul</span><b>Pensiya jamg‘armasi</b></div>
+      <h2>Qonun va izohlar</h2>
+      <p>Hisob qaysi qoidaga asoslangani va rasmiy manbalar shu yerda.</p>
+      <ul class="stops">
+        <li><button type="button" data-rule="r-turlar">Pensiya turlari va shartlari<small>Yoshga doir, imtiyozli, nogironlik, boquvchisini yo‘qotganlik</small></button></li>
+        <li><button type="button" data-rule="g-staj">Stajga nimalar kiradi<small>Qonunning 37-moddasi</small></button></li>
+        <li><button type="button" data-rule="xorij">Xorijdagi stajni qo‘shish<small>Qancha to‘lash kerakligi hisoblagichi bilan</small></button></li>
+        <li><button type="button" data-rule="r-miqdor">Bugungi hisoblash miqdorlari<small>2026-yil noyabr holati</small></button></li>
+        <li><button type="button" data-rule="r-ogoh">Muhim ogohlantirish<small>Natija nima uchun taxminiy</small></button></li>
+        <li><button type="button" data-rule="d-hisob">Hisob qanday ishlaydi<small>Formula qadamma-qadam</small></button></li>
+        <li><button type="button" data-rule="d-islohot">Pensiya islohoti<small>Loyiha va qabul qilingan hujjatlar</small></button></li>
+        <li><button type="button" data-rule="d-manba">Manbalar<small>Qonun, farmon va qarorlarga havolalar</small></button></li>
+      </ul>
+      <div class="pm-note">
+        <div>
+          <p id="modeDesc"></p>
+          <p style="margin-top:12px"><strong>Taxminiy hisob.</strong> Natija siz kiritgan ma’lumotlar va ochiq manbalardagi qoidalar asosida chiqariladi. Haqiqiy pensiya rasmiy yozuvlaringizga qarab farq qilishi mumkin. Rasmiy miqdorni Pensiya jamg‘armasi staj va ish haqi yozuvlaringiz bo‘yicha belgilaydi. Birinchi ekranda ish uzluksiz deb olinadi, uzilish bo‘lsa, stajni keyingi savolda aniq yozasiz.</p>
+        </div>
+        <div class="pm-f">
+          <div><span>Turlari</span><b>4 ta pensiya</b></div>
+          <div><span>Natija</span><b id="rbnRes">bugun + kelajak</b></div>
+          <div><span>Ma’lumotlar</span><b>2026-yil noyabr</b></div>
+          <div><span>Usul</span><b>Pensiya jamg‘armasi</b></div>
+        </div>
       </div>
-      <p class="fine">Ikkala hisob ham taxminiy. Rasmiy miqdorni Pensiya jamg‘armasi staj va ish haqi yozuvlaringiz bo‘yicha belgilaydi.</p>
     </div>
   </section>
-  <div id="typesHold">
-  <p class="types-h" id="typesLabel">Qaysi pensiyani hisoblaymiz?</p>
-  <div class="types" role="radiogroup" aria-labelledby="typesLabel">
-    <label class="tcard"><input type="radio" name="ptype" value="age" checked><span class="tc">
-      <span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>
-      <b>Yoshga doir</b><small>Erkaklar 60, ayollar 55 yoshda</small></span></label>
-    <label class="tcard"><input type="radio" name="ptype" value="priv"><span class="tc">
-      <span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></span>
-      <b>Imtiyozli (erta)</b><small>Og‘ir mehnat, ishdan bo‘shatilganlar va boshqalar</small></span></label>
-    <label class="tcard"><input type="radio" name="ptype" value="dis"><span class="tc">
-      <span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="5" r="2"/><path d="M12 8v6h5l2 5"/><path d="M8.5 11a5 5 0 1 0 6 7"/></svg></span>
-      <b>Nogironlik</b><small>I va II guruh</small></span></label>
-    <label class="tcard"><input type="radio" name="ptype" value="surv"><span class="tc">
-      <span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="7" r="3"/><circle cx="17" cy="9" r="2.3"/><path d="M2.5 20a5.5 5.5 0 0 1 11 0"/><path d="M14 20a4 4 0 0 1 7 0"/></svg></span>
-      <b>Boquvchisini yo‘qotganlik</b><small>Vafot etgan boquvchining oilasiga</small></span></label>
-  </div>
-
-  </div>
   <div class="grid">
-    <main class="card form" aria-label="Ma’lumotlarni kiritish">
-      <div class="wz-head"><div class="prog" id="prog" aria-hidden="true"></div><span id="wzCount"></span></div>
+    <main class="form" aria-label="Ma’lumotlarni kiritish">
+      <header class="sc wz-top"><div class="sc-a" id="wzSc" aria-hidden="true"></div><div class="sc-t" aria-hidden="true"><small>Hozirgi javoblar bo‘yicha, oyiga</small><div class="roll" id="wzRoll"></div></div></header>
+      <div class="steps"><span id="wzCount" aria-live="polite"></span>
       <section class="step" id="s0" aria-labelledby="s0h">
-        <h2 class="step-h" id="s0h"><span class="sn">1</span><span>Qaysi pensiyani hisoblaymiz?</span></h2>
-        <div id="typesSlot"></div>
+        <h2 id="s0h"><span class="sn">1</span><span>Qaysi pensiyani hisoblaymiz?</span></h2>
+        <div class="types" role="radiogroup" aria-labelledby="s0h">
+          <label class="tcard"><input type="radio" name="ptype" value="age" checked><span class="tc"><svg class="art" viewBox="0 0 160 88" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><g class="mv"><circle cx="80" cy="54" r="27" fill="#E0A94F"/><path d="M80 14V6M46 25l-6-6M114 25l6-6M34 54h-9M126 54h9" stroke="#E0A94F" stroke-width="5" stroke-linecap="round"/></g><path d="M0 72Q80 48 160 72v16H0z" fill="#4F8067"/></svg><b>Yoshga doir</b><small>Erkaklar 60, ayollar 55 yoshda</small></span></label>
+          <label class="tcard"><input type="radio" name="ptype" value="priv"><span class="tc"><svg class="art" viewBox="0 0 160 88" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><path d="M0 66h160v22H0z" fill="#4F8067"/><path d="M0 77h160" stroke="#F0D9AA" stroke-width="2.5" stroke-dasharray="8 9"/><g class="mv"><path d="M46 60a34 34 0 0 1 68 0z" fill="#CFAE78"/><path d="M70 28q10-6 20 0v32H70z" fill="#B08D57"/><rect x="38" y="57" width="84" height="10" rx="5" fill="#1F2A44"/></g></svg><b>Imtiyozli (erta)</b><small>Og‘ir mehnat, ishdan bo‘shatilganlar va boshqalar</small></span></label>
+          <label class="tcard"><input type="radio" name="ptype" value="dis"><span class="tc"><svg class="art" viewBox="0 0 160 88" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><path d="M0 66h160v22H0z" fill="#4F8067"/><g class="mv" fill="none" stroke="#1F2A44" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"><circle cx="72" cy="13" r="7" fill="#1F2A44" stroke="none"/><path d="M72 28v24h24l10 20h8M73 38h18"/><path d="M62 42a20 20 0 1 0 28 27" stroke="#B08D57"/></g></svg><b>Nogironlik</b><small>I va II guruh</small></span></label>
+          <label class="tcard"><input type="radio" name="ptype" value="surv"><span class="tc"><svg class="art" viewBox="0 0 160 88" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><path d="M0 66h160v22H0z" fill="#4F8067"/><g class="mv"><path d="M42 40L80 12l38 28v30H42z" fill="#fff"/><path d="M34 44L80 9l46 35" fill="none" stroke="#1F2A44" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><circle cx="68" cy="44" r="7" fill="#1F2A44"/><path d="M55 70c0-22 26-22 26 0z" fill="#1F2A44"/><circle cx="92" cy="52" r="5.5" fill="#B08D57"/><path d="M82 70c0-16 20-16 20 0z" fill="#B08D57"/></g></svg><b>Boquvchisini yo‘qotganlik</b><small>Vafot etgan boquvchining oilasiga</small></span></label>
+        </div>
       </section>
 
       <section class="step" id="s1" aria-labelledby="s1h">
-        <h2 class="step-h" id="s1h"><span class="sn">1</span><span id="s1t">Siz haqingizda</span></h2>
+        <h2 id="s1h"><span class="sn">1</span><span id="s1t">Siz haqingizda</span></h2>
 
         <fieldset id="sexBox">
           <legend>Jins</legend>
@@ -856,7 +639,7 @@ body[data-view="start"] .copy { margin: 0; padding: 14px 20px; color: #C3C8D6; }
         </fieldset>
 
         <div class="field" id="birthBox">
-          <span class="lbl">Tug‘ilgan sana <span style="color:var(--muted);font-weight:500">(ixtiyoriy)</span></span>
+          <span class="lbl">Tug‘ilgan sana <span>(ixtiyoriy)</span></span>
           <div class="two">
             <div class="input-row"><input type="number" id="birthY" inputmode="numeric" min="1930" max="2015" placeholder="Yil, masalan 1990" aria-label="Tug‘ilgan yil"></div>
             <div class="input-row"><select id="birthM" aria-label="Tug‘ilgan oy"></select></div>
@@ -902,7 +685,7 @@ body[data-view="start"] .copy { margin: 0; padding: 14px 20px; color: #C3C8D6; }
         <div id="survBox" class="sub-box" hidden>
           <div class="field">
             <span class="lbl">Pensiya oladigan mehnatga layoqatsiz oila a’zolari soni</span>
-            <div class="staj-box" style="max-width:260px">
+            <div class="staj-box" style="max-width:280px">
               <button type="button" class="stp" id="memMinus" aria-label="Bittaga kamaytirish">−</button>
               <div class="staj-val"><input type="number" id="members" inputmode="numeric" min="1" max="10" value="2" aria-label="Oila a’zolari soni"><span>kishi</span></div>
               <button type="button" class="stp" id="memPlus" aria-label="Bittaga ko‘paytirish">+</button>
@@ -930,7 +713,7 @@ body[data-view="start"] .copy { margin: 0; padding: 14px 20px; color: #C3C8D6; }
       </section>
 
       <section class="step" id="s1b" aria-labelledby="s1bh">
-        <h2 class="step-h" id="s1bh"><span class="sn">3</span><span>Imtiyoz toifasi</span></h2>
+        <h2 id="s1bh"><span class="sn">3</span><span>Imtiyoz toifasi</span></h2>
         <fieldset id="privBox">
           <legend class="sr-only">Imtiyoz toifasi</legend>
           <div class="cats" id="cats"></div>
@@ -950,7 +733,7 @@ body[data-view="start"] .copy { margin: 0; padding: 14px 20px; color: #C3C8D6; }
 
       </section>
       <section class="step" id="s2" aria-labelledby="s2h">
-        <h2 class="step-h" id="s2h"><span class="sn">2</span><span id="s2t">Mehnat staji</span></h2>
+        <h2 id="s2h"><span class="sn">2</span><span id="s2t">Mehnat staji</span></h2>
         <div class="field">
           <div class="two">
             <div class="staj-box">
@@ -967,11 +750,12 @@ body[data-view="start"] .copy { margin: 0; padding: 14px 20px; color: #C3C8D6; }
           <p class="staj-total" id="stajTotal"></p>
           <input type="range" id="stajRange" min="0" max="50" value="30" aria-label="Mehnat staji, yil">
           <p class="hint" id="stajHint"></p>
+          <p class="hint" id="stajFrom" aria-live="polite"></p>
         </div>
       </section>
 
       <section class="step" id="s3" aria-labelledby="s3h">
-        <h2 class="step-h" id="s3h"><span class="sn">3</span><span id="s3t">Ish haqi</span></h2>
+        <h2 id="s3h"><span class="sn">3</span><span id="s3t">Ish haqi</span></h2>
         <details class="howto" id="howto">
           <summary><span class="sum-l"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M8 6h8M8 11h.01M12 11h.01M16 11h.01M8 15h.01M12 15h.01M16 15h.01M8 18h8"/></svg>O‘rtacha oylikni hisoblab beramiz</span></summary>
           <div class="hb">
@@ -1010,7 +794,7 @@ body[data-view="start"] .copy { margin: 0; padding: 14px 20px; color: #C3C8D6; }
       </section>
 
       <section class="step" id="s4" aria-labelledby="s4h">
-        <h2 class="step-h" id="s4h"><span class="sn">4</span><span>Qo‘shimcha</span></h2>
+        <h2 id="s4h"><span class="sn">4</span><span>Qo‘shimcha</span></h2>
         <fieldset id="titleBox">
           <legend>Faxriy unvon</legend>
           <div class="cats" id="titles"></div>
@@ -1021,16 +805,18 @@ body[data-view="start"] .copy { margin: 0; padding: 14px 20px; color: #C3C8D6; }
           <span><b>Pensiyani bank kartasiga olaman</b><small>Pensiyani bank kartasiga oluvchilarga har oylik to‘lovning 1 foizi miqdorida qo‘shimcha to‘lanadi (2022-yil 1-maydan). Hisoblagich bu qo‘shimchani faqat pensiyaga qo‘shadi.</small></span>
         </label>
       </section>
-      <div class="wz-nav"><button type="button" class="btn-s" id="backBtn">← Orqaga</button><button type="button" class="btn-p" id="nextBtn">Davom etish →</button></div>
+      </div>
+      <div class="wz-nav"><button type="button" class="btn-s" id="backBtn" aria-label="Orqaga"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6"/></svg></button><button type="button" class="btn-p" id="nextBtn">Davom etish</button></div>
     </main>
 
     <aside class="side">
-      <section class="card result" id="result" aria-live="polite" aria-label="Natija">
-        <div class="rtop">
+      <section class="result" id="result" aria-live="polite" aria-label="Natija">
+        <div class="rtop sc"><div class="sc-a" id="rsSc" aria-hidden="true"></div><div class="sc-t">
           <div class="rhead"><span class="rlabel">Taxminiy oylik pensiya</span><span class="pill" id="pill"></span></div>
-          <div class="big" id="big"></div>
+          <div class="sr-only" id="big"></div><div class="roll" id="bigRoll" aria-hidden="true"></div>
           <p class="subline" id="sub"></p>
-        </div>
+        </div></div>
+        <div class="rb-l">
         <div class="rcard"><p class="payer" id="payer"></p><div id="retire"></div></div>
         <div class="rcard"><p class="rtitle">Shartlar</p>
         <ul class="checks" id="checks"></ul></div>
@@ -1041,8 +827,9 @@ body[data-view="start"] .copy { margin: 0; padding: 14px 20px; color: #C3C8D6; }
         </div>
         <div class="msg" id="msg"></div>
         <div class="tipbox" id="tip" hidden></div>
+        </div>
       </section>
-      <section class="card future" id="future" hidden aria-labelledby="fTitle">
+      <section class="future" id="future" hidden aria-labelledby="fTitle">
         <div class="fhead">
           <div class="hl"><span class="dotic"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><div><b id="fTitle">Pensiyagacha</b><small id="fWhoS"></small></div></div>
           <div class="fmain"><div class="fleft"><div class="fcount" id="fCount">—</div><p class="fwhen" id="fWhen"></p></div>
@@ -1081,8 +868,8 @@ body[data-view="start"] .copy { margin: 0; padding: 14px 20px; color: #C3C8D6; }
         <p class="fine" id="fFine" style="text-align:left">“Bugungi pulda” — oylik va narxlar bir xil sur’atda oshsa, pensiyangizning xarid quvvati. Prognoz kafolat emas. Pensiya qoidalari, miqdorlar va pensiya yoshi o‘zgarishi mumkin. Oylik inflyatsiyadan tezroq oshsa, pensiya yuqoriroq, sekinroq oshsa, pastroq chiqadi.</p>
       </section>
       <div class="ractions" id="resActions">
-        <div class="card upsell" id="upsell"><b>Ko‘proq ma’lumot kiritasizmi?</b><p>“Batafsil hisob”da tug‘ilgan sanangizni kiritsangiz, pensiyaga chiqish sanasi va <b>kelajakdagi pensiyangiz</b> ham hisoblanadi. Yillar bo‘yicha oylik va faxriy unvon ham shu yerda.</p><button type="button" class="btn-p" id="toFull" style="width:100%">Batafsil hisobga o‘tish</button></div>
-        <div class="two-b"><button type="button" class="btn-s" id="editBtn"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4z"/></svg>Tahrirlash</button><button type="button" class="btn-s" id="rulesBtn"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 4h6a4 4 0 0 1 4 4v13a3 3 0 0 0-3-3H2z"/><path d="M22 4h-6a4 4 0 0 0-4 4v13a3 3 0 0 1 3-3h7z"/></svg>Qoidalar</button></div>
+        <div class="upsell" id="upsell"><b>Ko‘proq ma’lumot kiritasizmi?</b><p>“Batafsil hisob”da tug‘ilgan sanangizni kiritsangiz, pensiyaga chiqish sanasi va <b>kelajakdagi pensiyangiz</b> ham hisoblanadi. Yillar bo‘yicha oylik va faxriy unvon ham shu yerda.</p><button type="button" class="btn-p" id="toFull" style="width:100%">Batafsil hisobga o‘tish</button></div>
+        <div class="two-b"><button type="button" class="btn-s" id="editBtn"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4z"/></svg>Tahrirlash</button><button type="button" class="btn-s" id="rulesBtn"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 4h6a4 4 0 0 1 4 4v13a3 3 0 0 0-3-3H2z"/><path d="M22 4h-6a4 4 0 0 0-4 4v13a3 3 0 0 1 3-3h7z"/></svg>Qonun va izohlar</button></div>
         <button type="button" class="btn-p" id="shareBtn">Hisoblagichni ulashish</button>
         <button type="button" class="btn-s" id="restartBtn">Boshidan boshlash</button>
         <p class="fine">Natija taxminiy. Rasmiy miqdorni Pensiya jamg‘armasi belgilaydi.</p>
@@ -1091,11 +878,15 @@ body[data-view="start"] .copy { margin: 0; padding: 14px 20px; color: #C3C8D6; }
   </div>
 
   <div class="more">
-    <section class="card span2" aria-labelledby="guideTitle">
+    <header class="sc rl-top"><div class="sc-a" id="rlSc" aria-hidden="true"></div><div class="sc-t"><h1>Qonun va izohlar</h1><p>Rasmiy qoidalar va 2026-yil miqdorlari. Hisoblagich shu asosda ishlaydi.</p></div></header>
+    <div class="rl">
+    <nav class="toc" aria-label="Bo‘limlar ro‘yxati"><button type="button" data-rule="r-turlar">Pensiya turlari va shartlari</button><button type="button" data-rule="g-staj">Stajga nimalar kiradi</button><button type="button" data-rule="xorij">Xorijdagi stajni qo‘shish</button><button type="button" data-rule="r-miqdor">Bugungi hisoblash miqdorlari</button><button type="button" data-rule="r-ogoh">Muhim ogohlantirish</button><button type="button" data-rule="d-hisob">Hisob qanday ishlaydi</button><button type="button" data-rule="d-islohot">Pensiya islohoti</button><button type="button" data-rule="d-manba">Manbalar</button></nav>
+    <div class="rl-c">
+    <section class="rs" id="r-turlar" aria-labelledby="guideTitle">
       <h2 id="guideTitle">Pensiya turlari va shartlari</h2>
       <p class="lead">Qaysi pensiyaga qanday shartlarda haqli ekaningizni shu yerdan tekshiring.</p>
       <div class="guide">
-        <div class="gitem" style="grid-column:1/-1;border-color:var(--accent);background:var(--accent-soft)">
+        <div class="gitem">
           <h3>Pensiya va ijtimoiy nafaqa: farqi nimada?</h3>
           <ul>
             <li><b>Pensiya</b> ish staji va ish haqiga qarab hisoblanadi. Uni <b>Pensiya jamg‘armasi</b> tayinlaydi va to‘laydi. Pensiyaning uch turi bor: yoshga doir, nogironlik va boquvchisini yo‘qotganlik.</li>
@@ -1144,7 +935,7 @@ body[data-view="start"] .copy { margin: 0; padding: 14px 20px; color: #C3C8D6; }
             <li>Ishdagi jarohatdan vafot etgan yoki pensioner bo‘lgan boquvchi uchun staj talab qilinmaydi. Staj kam bo‘lsa, pensiya mutanosib (21, 22-moddalar).</li>
           </ul>
         </div>
-        <div class="gitem" style="grid-column:1/-1">
+        <div class="gitem" id="g-staj">
           <h3>Stajga nimalar kiradi (37-modda)</h3>
           <ul>
             <li>Mehnat shartnomasi bo‘yicha ish, harbiy xizmat, ichki ishlar va Milliy gvardiyadagi xizmat; ijtimoiy soliq to‘langan yakka tartibdagi tadbirkorlik va o‘zini o‘zi band qilish. 2026-yil 1-oktyabrdan o‘zini o‘zi band qilganlar uchun belgilangan ijtimoiy soliqni to‘lagan shaxsga yiliga 1 yil staj avtomatik hisoblanadi (PQ-355).</li>
@@ -1155,7 +946,7 @@ body[data-view="start"] .copy { margin: 0; padding: 14px 20px; color: #C3C8D6; }
       </div>
     </section>
 
-    <section class="card span2 xs" id="xorij" aria-labelledby="xsTitle">
+    <section class="rs xs" id="xorij" aria-labelledby="xsTitle">
       <span class="tag">Xorijda ishlaganlar uchun</span>
       <h2 id="xsTitle"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/></svg>Xorijdagi stajni qo‘shish: qancha turadi?</h2>
       <p class="lead">Qaysi yillari xorijda ishlaganingizni kiriting: hisoblagich o‘sha yillarni stajga qo‘shish uchun to‘lanadigan ijtimoiy soliqni ko‘rsatadi.</p>
@@ -1201,22 +992,22 @@ body[data-view="start"] .copy { margin: 0; padding: 14px 20px; color: #C3C8D6; }
       <p class="xnote">Summalar eng kam miqdor: ko‘proq to‘lasangiz, pensiyangiz ham ko‘proq bo‘ladi. 2019-yilgacha har oy uchun 1 BHM, 2019-yil uchun 4,5 BHM, 2020-yildan har yil uchun 1 BHM; summa to‘lov kunidagi BHM bo‘yicha olinadi (BHM 2026-yil 1-sentyabrdan 440 000 so‘m). Yillar to‘liq ishlangan deb hisoblandi. 2027-yil 1-yanvardan Pensiya jamg‘armasi qog‘oz hujjat qabul qilmaydi (PQ-355). Asos: Qonun 40-modda; VM 592-son qarori bilan tasdiqlangan Nizom, 41-band.</p>
     </section>
 
-    <section class="card" aria-labelledby="todayTitle">
+    <section class="rs" id="r-miqdor" aria-labelledby="todayTitle">
       <h2 id="todayTitle">Bugungi kundagi hisoblash miqdorlari</h2>
       <p class="lead">Hisoblagich shu miqdorlar bilan ishlaydi. Holat: 2026-yil noyabr.</p>
       <div id="todayList"></div>
     </section>
 
-    <div style="display:flex;flex-direction:column;gap:16px">
-      <section class="card disclaimer" role="note">
+      <section class="rs disclaimer" id="r-ogoh" role="note">
         <h2><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4"/><circle cx="12" cy="17" r="0.6" fill="currentColor"/></svg>Muhim ogohlantirish</h2>
         <p>Bu hisob-kitob siz kiritgan ma’lumotlar va ochiq manbalardagi qoidalar (2026-yil noyabr holati) asosida bajarildi. U rasmiy hujjat yoki kafolat emas.</p>
         <p>Haqiqiy pensiyani Pensiya jamg‘armasi rasmiy staj va ish haqi yozuvlaringiz bo‘yicha, har oyni alohida hisoblab belgilaydi. Shu sababli u bu natijadan farq qilishi mumkin. Qoidalar va miqdorlar ham yil davomida o‘zgaradi.</p>
         <p>Aniq pensiya miqdorini Pensiya jamg‘armasining tuman (shahar) bo‘limida, my.gov.uz portalida yoki ishonch telefoni 12-71 orqali aniqlang. Ijtimoiy nafaqa bo‘yicha esa tumaningizdagi «Inson» ijtimoiy xizmatlar markaziga murojaat qiling.</p>
       </section>
 
-      <section class="card">
-        <details>
+      <section class="rs" id="r-hisob">
+        <h2>Hisob va manbalar</h2>
+        <details id="d-hisob">
           <summary>Hisob qanday ishlaydi</summary>
           <div class="body">
             <p><b>1. O‘rtacha oylik.</b> Har bir oylik o‘sha oydagi bazaviy miqdorga bo‘linadi (yakka tartibdagi koeffitsient). Koeffitsient oxirgi 12 oyning o‘rtacha bazaviy miqdoriga ko‘paytiriladi. Shu tariqa eski oyliklar bugungi qiymatga keltiriladi.</p>
@@ -1229,14 +1020,14 @@ body[data-view="start"] .copy { margin: 0; padding: 14px 20px; color: #C3C8D6; }
             <p>Nogironlik pensiyasi va boquvchisini yo‘qotganlik pensiyasi uchun talab qilingan staj (yoshga qarab): 23 yoshgacha 2 yil, 23–26: 3, 26–31: 5, 31–36: 7, 36–41: 9, 41–46: 11, 46–51: 14, 51–56: 17, 56 va undan katta: 20 yil.</p>
           </div>
         </details>
-        <details>
+        <details id="d-jadval">
           <summary>Bazaviy miqdorlar jadvali</summary>
           <div class="body">
             <p>Eski oyliklarni bugungi qiymatga keltirishda qo‘llanadigan pensiyani hisoblashning bazaviy miqdorlari. 2021-yil avgustgacha: Pensiya jamg‘armasining rasmiy jadvali (ish haqining yakka tartibdagi koeffitsienti nizomi, 1-ilova). 2021-yil sentyabrdan: Prezident farmonlari (PF-6279, PF-128, PF-45, PF-196, PF-108, PF-91, PF-115). Bu qiymatlar haqiqiy pensiya xabarnomasi bilan tekshirilgan.</p>
             <table class="param" id="baseTable"></table>
           </div>
         </details>
-        <details>
+        <details id="d-taxmin">
           <summary>Hisobga olinmagan va taxminiy joylar</summary>
           <div class="body">
             <p>Harbiy xizmatchilar pensiyasi (alohida qonun), urush qatnashchilari va boshqa toifalar ustamalari (28-modda), yoshga doir pensiya oluvchi I guruh va yolg‘iz II guruh nogironlariga 28-moddadagi ustama, uchuvchi, artist, sportchi, pedagog va tibbiyot xodimlarining maxsus toifalari, mintaqaviy koeffitsientlar (33-modda).</p>
@@ -1245,11 +1036,11 @@ body[data-view="start"] .copy { margin: 0; padding: 14px 20px; color: #C3C8D6; }
             <p>Ilgari ba’zi manbalarda 5 va undan ko‘p bola tuqqan onalar uchun erta pensiya ko‘rsatilgan. Amaldagi Qonun matnida bu band yo‘q, shuning uchun hisoblagichga kiritilmadi.</p>
           </div>
         </details>
-        <details>
+        <details id="d-islohot">
           <summary>Pensiya islohoti: loyiha va qabul qilingan hujjatlar</summary>
           <div class="body">
             <p><b>Hali qabul qilinmagan (loyiha).</b> “Aholi farovonligini ta’minlash va pensiya ta’minoti tizimini isloh qilish chora-tadbirlari to‘g‘risida”gi Prezident farmoni loyihasi (ID-10855) 2026-yil 15–30-sentyabrda jamoatchilik muhokamasida bo‘ldi. 2026-yil 26-noyabr holatiga ko‘ra imzolangani haqida ma’lumot topilmadi. Loyihadagi takliflar:</p>
-            <ul style="margin:0 0 8px;padding-left:18px">
+            <ul style="margin:8px 0 14px">
               <li>2028-yildan pensiya yoshini har yili 3 oyga oshirib, 2039-yilda erkaklar uchun 63, ayollar uchun 58 yoshga yetkazish;</li>
               <li>2027-yildan 20 yil stajli ayollarning 54 yoshdan chiqish huquqini bekor qilish;</li>
               <li>eng kam stajni 2027-yildan har yili 1 yilga oshirib, 2034-yilda 15 yilga yetkazish;</li>
@@ -1259,7 +1050,7 @@ body[data-view="start"] .copy { margin: 0; padding: 14px 20px; color: #C3C8D6; }
             </ul>
             <p>Hisoblagich amaldagi qoidalar bo‘yicha ishlaydi. Loyiha bo‘yicha pensiya yoshi natija kartasida alohida qatorda ko‘rsatiladi.</p>
             <p><b>2026-yilda qabul qilingan va hisobga olingan hujjatlar:</b></p>
-            <ul style="margin:0 0 8px;padding-left:18px">
+            <ul style="margin:8px 0 14px">
               <li>PF-115 farmoni (23.06.2026): 1-iyuldan pensiya va nafaqalar 7 foizga oshirildi. Hisoblagichdagi barcha miqdorlar shu farmondan olingan.</li>
               <li>Qonunga o‘zgartirishlar (Senat 7-avgustda ma’qulladi): nogironlik pensiyasi proaktiv tayinlanadi va avtomatik qayta hisoblanadi; ushlab qolishlar pensiyaning 50 foizidan oshmaydi, pensionerga kamida 715 000 so‘m qoladi.</li>
               <li>PQ-355 qarori (28.09.2026): 1-noyabrdan ishdan bo‘shatilganlarga 2 yil oldin pensiya proaktiv tayinlanadi; 1-oktyabrdan o‘zini o‘zi band qilganlar uchun belgilangan ijtimoiy soliqni to‘lagan shaxsga 1 yillik staj avtomatik hisoblanadi; 1-dekabrdan pensiyaning boshqa turiga onlayn o‘tish mumkin, yangi pensiya kichik bo‘lsa, avvalgisi saqlanadi.</li>
@@ -1268,7 +1059,7 @@ body[data-view="start"] .copy { margin: 0; padding: 14px 20px; color: #C3C8D6; }
             <p>Bu hujjatlar pensiyani hisoblash formulasini o‘zgartirmagan. Ular asosan tayinlash tartibi, staj va ushlab qolishlarga tegishli.</p>
           </div>
         </details>
-        <details>
+        <details id="d-manba">
           <summary>Manbalar</summary>
           <div class="body">
             <p><b>Qonun hujjatlari (lex.uz)</b></p>
@@ -1311,6 +1102,7 @@ body[data-view="start"] .copy { margin: 0; padding: 14px 20px; color: #C3C8D6; }
         <p class="stamp">Ma’lumotlar holati: 2026-yil 26-noyabr.</p>
       </section>
     </div>
+    </div>
   </div>
   <footer class="brandfoot" aria-label="FinTahlil.uz haqida">
     <div>
@@ -1325,16 +1117,12 @@ body[data-view="start"] .copy { margin: 0; padding: 14px 20px; color: #C3C8D6; }
   <p class="copy">© 2026 FinTahlil.uz · Hisob taxminiy, rasmiy hujjat emas.</p>
 </div>
 
-<button type="button" id="dock" aria-label="Natijaga o‘tish">
-  <span class="d-l"><span id="dockLabel">Taxminiy pensiya</span><b id="dockVal">—</b></span>
-  <span class="d-r">Batafsil ↑</span>
-</button>
 
 <nav class="mdock" aria-label="Bo‘limlar">
-  <button type="button" id="dkCalc" aria-label="Hisob"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M8 6h8M8 11h.01M12 11h.01M16 11h.01M8 15h.01M12 15h.01M16 15h.01M8 18h8"/></svg></button>
-  <button type="button" id="dkRes" class="on" aria-label="Natija"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v18h18"/><path d="M8 16v-4M13 16V8M18 16v-7"/></svg></button>
-  <button type="button" id="dkRules" aria-label="Qoidalar"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 4h6a4 4 0 0 1 4 4v13a3 3 0 0 0-3-3H2z"/><path d="M22 4h-6a4 4 0 0 0-4 4v13a3 3 0 0 1 3-3h7z"/></svg></button>
-  <button type="button" id="dkShare" aria-label="Ulashish"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12v7a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7"/><path d="M16 6l-4-4-4 4"/><path d="M12 2v13"/></svg></button>
+  <button type="button" id="dkCalc"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M8 6h8M8 11h.01M12 11h.01M16 11h.01M8 15h.01M12 15h.01M16 15h.01M8 18h8"/></svg>Hisob</button>
+  <button type="button" id="dkRes"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v18h18"/><path d="M8 16v-4M13 16V8M18 16v-7"/></svg>Natija</button>
+  <button type="button" id="dkRules"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 4h6a4 4 0 0 1 4 4v13a3 3 0 0 0-3-3H2z"/><path d="M22 4h-6a4 4 0 0 0-4 4v13a3 3 0 0 1 3-3h7z"/></svg>Qonun</button>
+  <button type="button" id="dkShare"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12v7a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7"/><path d="M16 6l-4-4-4 4"/><path d="M12 2v13"/></svg>Ulashish</button>
 </nav>
 <script>
 /*CALC-START*/
@@ -1798,6 +1586,7 @@ function render() {
   else if (r.kind === 'pension' || r.kind === 'partial') sub = 'Taxminan, 2026-yil narxlarida.' + (r.eff > 0 && T !== 'surv' ? ' Hisobga olingan oylikning ' + pct((r.total / r.eff) * 100) + 'i.' : '') + (T === 'surv' && s.members > 1 ? ' Har bir a’zoga taxminan ' + som(r.total / s.members) + '.' : '');
   else if (r.kind === 'allowance') sub = 'Bu pensiya emas. Ijtimoiy nafaqa miqdori ish haqi va stajga bog‘liq emas.';
   $('sub').textContent = sub;
+  live(shown, s);
   const isPension = r.kind === 'pension' || r.kind === 'partial';
   $('payer').innerHTML = r.kind === 'allowance'
     ? 'Tayinlaydi va to‘laydi: <b>Ijtimoiy himoya milliy agentligi</b>, tumandagi «Inson» ijtimoiy xizmatlar markazi orqali. Murojaat: Davlat xizmatlari markazi yoki my.gov.uz.'
@@ -1835,8 +1624,6 @@ function render() {
   $('tip').hidden = !tips.length;
   $('tip').innerHTML = tips.map((t) => '<p>' + t + '</p>').join('');
 
-  $('dockVal').textContent = shown > 0 ? som(shown) : '—';
-  $('dockLabel').textContent = r.kind === 'allowance' ? 'Ijtimoiy nafaqa (pensiya emas)' : (r.kind === 'ineligible' || r.kind === 'none' ? r.pill : 'Taxminiy oylik pensiya');
 }
 
 function renderYears(s) {
@@ -1893,7 +1680,6 @@ memEl.addEventListener('blur', () => setMem(parseInt(memEl.value, 10) || 1));
 document.querySelectorAll('input[type=radio]').forEach((el) => el.addEventListener('change', render));
 ['onset', 'curAge', 'deathAge', 'special', 'birthY'].forEach((id) => $(id).addEventListener('input', render));
 ['card', 'orphan', 'birthM', 'underground', 'lone'].forEach((id) => $(id).addEventListener('change', render));
-$('dock').addEventListener('click', () => { $('result').scrollIntoView({ behavior: 'smooth', block: 'start' }); });
 
 // Bugungi miqdorlar
 (function () {
@@ -1936,112 +1722,208 @@ $('dock').addEventListener('click', () => { $('result').scrollIntoView({ behavio
   $('baseTable').innerHTML = BASES.filter((b) => b[0] >= 2000).slice().reverse().map((b) => '<tr><td>' + String(b[1]).padStart(2, '0') + '.' + b[0] + ' dan</td><td>' + som(b[2]) + '</td></tr>').join('');
 })();
 
-// ===== Kirish ekrani: yosh surilsa belgi umr yo'lidan yuradi, quyosh ko'tariladi, misol pensiya o'sadi =====
-const PM = (() => {
-  const box = $('pm'), st = $('pmSt'), svg = $('pmSvg'), rng = $('pmR'), me = $('pmMe'), sky = $('pmSky'), roll = $('pmRoll');
-  const calm = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
-  // Misol asosiy hisoblagichning o'zi bilan hisoblanadi: erkak, yoshga doir pensiya, 4 000 000 so'm
-  const sample = (years) => calc({ type: 'age', sex: 'm', stajM: years * 12, salary: 4000000, titleK: '0', card: false });
-  let key = '', put = null, cur = 0, aim = 0, raf = 0, auto = null, seen = false, t0 = 0;
-  function digitsTo(n) {
-    const s = String(Math.round(n)).replace(/\B(?=(\d{3})+$)/g, ' ');
-    if (roll.dataset.l !== String(s.length)) {
-      roll.dataset.l = s.length;
-      roll.innerHTML = [...s].map((c) => c === ' ' ? '<i class="sp"></i>' : '<i class="dg"><s>' + [...'0123456789'].map((d) => '<u>' + d + '</u>').join('') + '</s></i>').join('') + '<i class="un">so‘m</i>';
-    }
-    const ds = s.replace(/ /g, '');
-    roll.querySelectorAll('.dg > s').forEach((e, i) => { e.style.transform = 'translateY(' + -1.15 * ds[i] + 'em)'; });
+// ===== Manzara: mahalla ustida tong, umr yo'li. Kirish, savollar, natija va qoidalar ekranida bitta chizma =====
+const calm = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+// Raqam g'ildirakdek aylanib almashadi
+function roll(box, n, unit) {
+  const s = n > 0 ? String(Math.round(n)).replace(/\B(?=(\d{3})+$)/g, ' ') : (n === 0 ? '0' : '—');
+  const k = s.length + (n === null ? 'x' : '');
+  if (box.dataset.l !== k) {
+    box.dataset.l = k;
+    box.innerHTML = n === null ? '<span>—</span>' : [...s].map((c) => c === ' ' ? '<i class="sp"></i>' : '<i class="dg"><s>' + [...'0123456789'].map((d) => '<u>' + d + '</u>').join('') + '</s></i>').join('') + '<i class="un">' + unit + '</i>';
+    if (!calm()) void box.offsetWidth;
   }
-  function show(age) {
-    const y = age - 25, r = sample(y), pens = r.kind === 'pension' || r.kind === 'partial';
-    const cap = pens ? y + ' yil staj bilan, oyiga' : y + ' yil staj: pensiya uchun kamida ' + MIN_PARTIAL + ' yil kerak';
-    rng.value = age; rng.style.setProperty('--v', y / 35 * 100 + '%');
-    rng.setAttribute('aria-valuetext', age + ' yosh. ' + cap + (pens ? ' ' + som(r.total) : ''));
-    me.textContent = age; $('pmAge').textContent = age + ' yosh'; $('pmCap').textContent = cap;
-    digitsTo(pens ? r.total : 0);
-    st.querySelectorAll('.pm-pin').forEach((p) => p.classList.toggle('on', age >= +p.dataset.y));
-    aim = y / 35; if (calm()) { cur = aim; if (put) put(cur); } else run();
-  }
-  // Harakat tugagach sikl to'xtaydi: telefon batareyasi bekorga sarflanmaydi
-  function run() { if (!raf && document.body.dataset.view === 'start') raf = requestAnimationFrame(tick); }
-  function tick(now) {
-    raf = 0;
-    if (auto) {
-      const q = Math.min(1, Math.max(0, (now - auto) / 5200)), e = q < .5 ? 2 * q * q : 1 - ((-2 * q + 2) ** 2) / 2, a = Math.round(25 + 35 * e);
-      if (q === 1) auto = null;
-      if (a !== +rng.value) show(a);
-    }
-    cur += (aim - cur) * .08; if (Math.abs(aim - cur) < .0004) cur = aim;
-    if (put) put(cur);
-    if (auto || cur !== aim) run();
-  }
-  const curve = (p) => { let d = 'M' + p[0]; for (let i = 0; i < p.length - 1; i++) { const a = p[i - 1] || p[i], b = p[i], c = p[i + 1], e = p[i + 2] || c; d += 'C' + (b[0] + (c[0] - a[0]) / 6) + ' ' + (b[1] + (c[1] - a[1]) / 6) + ' ' + (c[0] - (e[0] - b[0]) / 6) + ' ' + (c[1] - (e[1] - b[1]) / 6) + ' ' + c[0] + ' ' + c[1]; } return d; };
-  // Tog'lar va mahalla chizmasi: B — yer chizig'i, k — bino kattaligi, x0 — birinchi bino o'rni, sr — quyosh radiusi
-  function town(W, H, m, k, B, x0, sr) {
-    const ridge = (y, amp, n, sd) => { let d = ''; for (let i = 0; i <= n; i++) { const q = (Math.sin(i * sd) * .5 + .5) * (i % 2 ? 1 : .35); d += (i ? 'L' : 'M') + (i / n * 1.1 - .05) * W + ' ' + (y - q * amp); } return d; };
-    const r1 = ridge(B - 70 * k, 190 * k, m ? 9 : 15, 2.3), r2 = ridge(B - 26 * k, 120 * k, m ? 11 : 19, 1.7), cl = 'V' + H + 'H' + -W * .05 + 'z';
-    const win = (x, y) => `<rect class="wn" x="${x}" y="${y}" width="16" height="22" rx="2" fill="#FFD98F" stroke="none"/>`;
-    const house = (w, h) => [w, `<path d="M0 0V${-h}H${w}V0" class="so"/><path d="M-8 ${-h}H${w + 8}"/>` + win(w * .22, -h + 22) + win(w * .62, -h + 22)];
-    const dome = (w, h) => [w, `<path d="M0 0V${-h}H${w}V0" class="so"/><path d="M8 ${-h}q-14-${w * .62} ${w / 2 - 8} -${w * .72} ${w / 2 + 6} ${w * .1} ${w / 2 - 8} ${w * .72}" class="so"/><path d="M${w / 2} ${-h - w * .72}v-20"/><path d="M${w * .3} 0v${-h * .5}q${w * .2}-${h * .36} ${w * .4} 0V0"/><path d="M${w * .32} ${-h - 4}q2-40 ${w * .16}-${w * .62}M${w * .68} ${-h - 4}q-2-40 -${w * .16}-${w * .62}"/>`];
-    const minar = (h) => [44, `<path d="M4 0l6-${h}h24l6 ${h}" class="so"/><path d="M4 ${-h}h36v-14H4zM10 ${-h - 14}q12-34 24 0M22 ${-h - 31}v-16M8 ${-h * .35}h28M9 ${-h * .62}h26"/>`];
-    const pop = (h) => [36, `<path d="M18 0V${-h}"/><path d="M18 ${-h}Q-6 ${-h * .4} 18 ${-h * .14}Q42 ${-h * .4} 18 ${-h}z" class="gr"/>`];
-    const seq = [house(120, 74), pop(130), house(96, 96), pop(160), pop(120), dome(150, 92), minar(210), house(130, 70), pop(150), house(100, 104), house(140, 66), pop(170), pop(140), dome(110, 70), house(120, 90), pop(120), house(150, 72)];
-    let x = x0, tw = '';
-    // Keng ekranda qator o'ng chetgacha yetsin
-    for (let i = 0; i < 60 && x * k < W; i++) { const [w, h] = seq[i % seq.length]; tw += `<g transform="translate(${x} 0)">${h}</g>`; x += w + (i % 3 ? 14 : 26); }
-    svg.innerHTML = `<defs><radialGradient id="pmGl"><stop offset="0" stop-color="#FFE9B8" stop-opacity=".95"/><stop offset=".35" stop-color="#FFD48A" stop-opacity=".5"/><stop offset="1" stop-color="#FFD48A" stop-opacity="0"/></radialGradient></defs>
-<g id="pmStars">${Array.from({ length: m ? 26 : 60 }, (_, i) => `<circle cx="${(i * 137.5) % W}" cy="${(i * 61.8) % (H * .5)}" r="${1 + i % 3 * .6}" fill="#fff" opacity="${.35 + i % 4 * .15}"/>`).join('')}</g>
-<g id="pmSun"><circle r="${m ? sr * 5.4 : 420}" fill="url(#pmGl)"/><circle r="${sr}" fill="#FFF1CF"/></g>
-<g fill="none" stroke-linejoin="round" stroke-linecap="round"><path d="${r1 + cl}" fill="#6D7391" class="pm-fi"/><path class="pm-dr" pathLength="1" style="--d:2.4s" d="${r1}" stroke="#F6E3BD" stroke-width="3"/><path d="${r2 + cl}" fill="#424C70" class="pm-fi"/><path class="pm-dr" pathLength="1" style="--d:2.4s;--w:.3s" d="${r2}" stroke="#D9C49B" stroke-width="3"/>
-<path d="M0 ${B - 1}H${W}V${H}H0z" fill="#1A2440"/><g transform="translate(0 ${B}) scale(${k})" stroke="#F0D9AA" stroke-width="${m ? 3.6 : 3}" id="pmTown">${tw}</g></g>`;
-    svg.querySelectorAll('#pmTown .so').forEach((e) => e.setAttribute('fill', '#26314F'));
-    svg.querySelectorAll('#pmTown .gr').forEach((e) => e.setAttribute('fill', '#2F4F3E'));
-    svg.querySelectorAll('#pmTown path').forEach((e, i) => { e.setAttribute('pathLength', 1); e.classList.add('pm-dr'); e.style.setProperty('--w', .5 + (i % 26) * .05 + 's'); });
-    svg.querySelectorAll('.wn').forEach((e, i) => { e.classList.add('pm-fi'); e.style.setProperty('--w', 1.6 + (i * 7 % 11) * .12 + 's'); });
-  }
-  function build(still) {
-    const W = st.clientWidth, H = st.clientHeight; if (!W || !H) return;
-    const m = window.innerWidth < 900, lbl = rng.parentNode, top = m ? lbl.offsetTop : 0, sum = $('pmCap').parentNode, sb = m ? sum.offsetTop + sum.offsetHeight : 0, k0 = [W, H, top, sb].join();
-    if (k0 === key) return; key = k0;
-    const R = m ? top - 8 : H - 44, Z = m ? Math.min(150, H * .17) : H * .2, B = R - Z, k = m ? Math.min(.6, H / 1400, (B - sb - 4) / 270) : Math.min(.74, H / 1080);
-    // Telefonda quyosh va tog'lar yozuv ostiga kirmaydi
-    const sr = m ? Math.min(42, (B - sb) * .27) : 72, rise = m ? Math.min(.33 * H, B - sb - sr - 4) / H : .56;
-    st.classList.toggle('still', !!still);
-    svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H); town(W, H, m, k, B, m ? -560 : -40, sr);
-    const P = (m ? [[-.05, .82], [.16, .8], [.42, .5], [.66, .72], [.86, .42]] : [[-.03, .72], [.12, .74], [.3, .5], [.46, .72], [.64, .42], [.78, .5], [.9, .24]]).map(([x, y]) => [x * W, B + y * Z]), d = curve(P), w = m ? 20 : 32;
-    svg.insertAdjacentHTML('beforeend', `<g fill="none" stroke-linecap="round"><path d="${d}" stroke="#3A466B" stroke-width="${w}"/><path id="pmWay" d="${d}" stroke="#4F8067" stroke-width="${w}"/><path d="${d}" stroke="#F0D9AA" stroke-width="2.5" stroke-dasharray="${m ? '8 10' : '14 16'}"/></g>`);
-    const way = $('pmWay'), len = way.getTotalLength(), at = (q) => len * (.14 + .86 * q), sun = $('pmSun'), stars = $('pmStars');
-    way.style.strokeDasharray = len;
-    $('pmPins').innerHTML = [[25, 'Birinchi ish', '25 yosh'], [50, '25 yil staj', 'oylikning 55%'], [60, '35 yil staj', 'oylikning 65%']].filter((q) => !m || q[0] === 60).map(([y, t, u]) => { const p = way.getPointAtLength(at((y - 25) / 35)); return `<div class="pm-pin${y === 60 ? ' end' : ''}${+rng.value >= y ? ' on' : ''}" data-y="${y}" style="left:${Math.max(80, Math.min(W - (m ? 70 : 100), p.x))}px;top:${p.y}px">${t}<small>${u}</small></div>`; }).join('');
+  const ds = s.replace(/ /g, '');
+  box.querySelectorAll('.dg > s').forEach((e, i) => { e.style.transform = 'translateY(' + -1.15 * ds[i] + 'em)'; });
+}
+// B — yer chizig'i, k — bino kattaligi, x0 — birinchi bino o'rni, sr — quyosh radiusi
+function town(svg, pf, W, H, m, k, B, x0, sr) {
+  const ridge = (y, amp, n, sd) => { let d = ''; for (let i = 0; i <= n; i++) { const q = (Math.sin(i * sd) * .5 + .5) * (i % 2 ? 1 : .35); d += (i ? 'L' : 'M') + (i / n * 1.1 - .05) * W + ' ' + (y - q * amp); } return d; };
+  const r1 = ridge(B - 70 * k, 190 * k, m ? 9 : 15, 2.3), r2 = ridge(B - 26 * k, 120 * k, m ? 11 : 19, 1.7), cl = 'V' + H + 'H' + -W * .05 + 'z';
+  const win = (x, y) => `<rect class="wn" x="${x}" y="${y}" width="16" height="22" rx="2" fill="#FFD98F" stroke="none"/>`;
+  const house = (w, h) => [w, `<path d="M0 0V${-h}H${w}V0" class="so"/><path d="M-8 ${-h}H${w + 8}"/>` + win(w * .22, -h + 22) + win(w * .62, -h + 22)];
+  const dome = (w, h) => [w, `<path d="M0 0V${-h}H${w}V0" class="so"/><path d="M8 ${-h}q-14-${w * .62} ${w / 2 - 8} -${w * .72} ${w / 2 + 6} ${w * .1} ${w / 2 - 8} ${w * .72}" class="so"/><path d="M${w / 2} ${-h - w * .72}v-20"/><path d="M${w * .3} 0v${-h * .5}q${w * .2}-${h * .36} ${w * .4} 0V0"/><path d="M${w * .32} ${-h - 4}q2-40 ${w * .16}-${w * .62}M${w * .68} ${-h - 4}q-2-40 -${w * .16}-${w * .62}"/>`];
+  const minar = (h) => [44, `<path d="M4 0l6-${h}h24l6 ${h}" class="so"/><path d="M4 ${-h}h36v-14H4zM10 ${-h - 14}q12-34 24 0M22 ${-h - 31}v-16M8 ${-h * .35}h28M9 ${-h * .62}h26"/>`];
+  const pop = (h) => [36, `<path d="M18 0V${-h}"/><path d="M18 ${-h}Q-6 ${-h * .4} 18 ${-h * .14}Q42 ${-h * .4} 18 ${-h}z" class="gr"/>`];
+  const seq = [house(120, 74), pop(130), house(96, 96), pop(160), pop(120), dome(150, 92), minar(210), house(130, 70), pop(150), house(100, 104), house(140, 66), pop(170), pop(140), dome(110, 70), house(120, 90), pop(120), house(150, 72)];
+  let x = x0, tw = '';
+  // Keng ekranda qator o'ng chetgacha yetsin
+  for (let i = 0; i < 80 && x * k < W; i++) { const [w, h] = seq[i % seq.length]; tw += `<g transform="translate(${x} 0)">${h}</g>`; x += w + (i % 3 ? 14 : 26); }
+  svg.innerHTML = `<defs><radialGradient id="${pf}Gl"><stop offset="0" stop-color="#FFE9B8" stop-opacity=".95"/><stop offset=".35" stop-color="#FFD48A" stop-opacity=".5"/><stop offset="1" stop-color="#FFD48A" stop-opacity="0"/></radialGradient></defs>
+<g class="stars">${Array.from({ length: m ? 26 : 60 }, (_, i) => `<circle cx="${(i * 137.5) % W}" cy="${(i * 61.8) % (H * .5)}" r="${1 + i % 3 * .6}" fill="#fff" opacity="${.35 + i % 4 * .15}"/>`).join('')}</g>
+<g class="sun"><circle r="${sr * 5.4}" fill="url(#${pf}Gl)"/><circle r="${sr}" fill="#FFF1CF"/></g>
+<g fill="none" stroke-linejoin="round" stroke-linecap="round"><path d="${r1 + cl}" fill="#6D7391" class="pm-fi"/><path class="pm-dr" pathLength="1" style="--d:2.4s" d="${r1}" stroke="#F6E3BD" stroke-width="${m ? 2 : 3}"/><path d="${r2 + cl}" fill="#424C70" class="pm-fi"/><path class="pm-dr" pathLength="1" style="--d:2.4s;--w:.3s" d="${r2}" stroke="#D9C49B" stroke-width="${m ? 2 : 3}"/>
+<path d="M0 ${B - 1}H${W}V${H}H0z" fill="#1A2440"/><g transform="translate(0 ${B}) scale(${k})" stroke="#F0D9AA" stroke-width="${m ? 3.6 : 3}" class="town">${tw}</g></g>`;
+  svg.querySelectorAll('.town .so').forEach((e) => e.setAttribute('fill', '#26314F'));
+  svg.querySelectorAll('.town .gr').forEach((e) => e.setAttribute('fill', '#2F4F3E'));
+  svg.querySelectorAll('.town path').forEach((e, i) => { e.setAttribute('pathLength', 1); e.classList.add('pm-dr'); e.style.setProperty('--w', .5 + (i % 26) * .05 + 's'); });
+  svg.querySelectorAll('.wn').forEach((e, i) => { e.classList.add('pm-fi'); e.style.setProperty('--w', 1.6 + (i * 7 % 11) * .12 + 's'); });
+}
+const curve = (p) => { let d = 'M' + p[0]; for (let i = 0; i < p.length - 1; i++) { const a = p[i - 1] || p[i], b = p[i], c = p[i + 1], e = p[i + 2] || c; d += 'C' + (b[0] + (c[0] - a[0]) / 6) + ' ' + (b[1] + (c[1] - a[1]) / 6) + ' ' + (c[0] - (e[0] - b[0]) / 6) + ' ' + (c[1] - (e[1] - b[1]) / 6) + ' ' + c[0] + ' ' + c[1]; } return d; };
+// geo(W, H) o'lchamlarni beradi; from — yo'lning bosib o'tilgan qismi qayerdan boshlanishi, aim — yo'lovchi qayergacha boradi (0..1)
+function makeScene(a, geo) {
+  a.innerHTML = '<div class="sc-sky"></div><svg></svg><div class="sc-pins"></div><div class="sc-me"></div>';
+  const [sky, svg, pins, me] = a.children;
+  let key = '', put = null, raf = 0;
+  const S = { me, pins, cur: 0, aim: 0, from: 0, step: null, onbuild: null, at: null, W: 0, m: true };
+  S.build = (still) => {
+    const W = a.clientWidth, H = a.clientHeight; if (!W || !H) return;
+    const g = geo(W, H), k0 = [W, H, g.B, g.k].map(Math.round).join(); if (k0 === key) return; key = k0;
+    a.classList.toggle('still', !!still); svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
+    town(svg, a.id, W, H, g.m, g.k, g.B, g.x0, g.sr);
+    const d = curve(g.P.map(([x, y]) => [x * W, g.B + y * g.Z]));
+    svg.insertAdjacentHTML('beforeend', `<g fill="none" stroke-linecap="round"><path d="${d}" stroke="#3A466B" stroke-width="${g.w}"/><path class="way" d="${d}" stroke="#4F8067" stroke-width="${g.w}"/><path d="${d}" stroke="#F0D9AA" stroke-width="2.5" stroke-dasharray="${g.m ? '8 10' : '14 16'}"/></g>`);
+    const way = svg.querySelector('.way'), len = way.getTotalLength(), at = (q) => len * (g.p0 + (1 - g.p0 - g.p1) * q), sun = svg.querySelector('.sun'), stars = svg.querySelector('.stars');
+    S.at = (q) => way.getPointAtLength(at(q)); S.W = W; S.m = g.m;
     put = (q) => {
-      const p = way.getPointAtLength(at(q)), e = .06 + .94 * q;
-      me.style.transform = 'translate(' + p.x + 'px,' + p.y + 'px)'; way.style.strokeDashoffset = len - at(q);
-      sun.setAttribute('transform', 'translate(' + W * (m ? .6 + .12 * q : .56 + .16 * q) + ' ' + (B - (-.08 * (1 - q) + e * rise) * H) + ')');
+      const p = S.at(q), e = .06 + .94 * q, f = at(S.from);
+      me.style.transform = 'translate(' + p.x + 'px,' + p.y + 'px)'; way.style.strokeDasharray = '0 ' + f + ' ' + Math.max(.1, at(q) - f) + ' ' + len * 2;
+      sun.setAttribute('transform', 'translate(' + W * (g.sx + .14 * q) + ' ' + (g.B - (-.08 * (1 - q) * H + e * g.rise)) + ')');
       sky.style.opacity = .1 + .9 * Math.min(1, e * 1.15); stars.style.opacity = 1 - Math.min(1, e * 1.6);
     };
-    put(cur);
+    if (S.onbuild) S.onbuild();
+    put(S.cur);
+  };
+  // Harakat tugagach sikl to'xtaydi: telefon batareyasi bekorga sarflanmaydi
+  S.run = () => { if (!raf && a.clientWidth) raf = requestAnimationFrame(tick); };
+  function tick(now) {
+    raf = 0; const more = S.step ? S.step(now) : false;
+    S.cur += (S.aim - S.cur) * .08; if (Math.abs(S.aim - S.cur) < .0004) S.cur = S.aim;
+    if (put) put(S.cur);
+    if (more || S.cur !== S.aim) S.run();
   }
-  rng.addEventListener('input', () => { auto = null; show(+rng.value); });
-  window.addEventListener('resize', () => { if (document.body.dataset.view === 'start') build(true); });
-  function stop() { if (auto) { auto = null; show(60); } if (raf) cancelAnimationFrame(raf); raf = 0; }
+  S.to = (q) => { S.aim = q; if (calm()) { S.cur = q; if (put) put(q); } else S.run(); };
+  S.stop = () => { if (raf) cancelAnimationFrame(raf); raf = 0; };
+  return S;
+}
+// Savollar, natija va qoidalar tepasidagi manzara
+const headGeo = (a) => (W, H) => {
+  const m = W < 900, t = a.parentNode.querySelector('.sc-t'), sb = t.offsetTop + t.offsetHeight, Z = m ? 62 : 84, B = H - Z, k = Math.max(.24, Math.min(m ? .44 : .56, (B - sb + 8) / 250)), sr = m ? 24 : 40;
+  return { m, k, B, Z, sr, x0: m ? -560 : -40, w: m ? 17 : 22, sx: .72, rise: B - parseFloat(getComputedStyle(t).paddingTop) - 42, p0: .09, p1: .1, P: [[-.05, .62], [.16, .6], [.42, .3], [.66, .62], [.88, .32], [1.06, .5]] };
+};
+const SCENES = { wizard: makeScene($('wzSc'), headGeo($('wzSc'))), result: makeScene($('rsSc'), headGeo($('rsSc'))), rules: makeScene($('rlSc'), headGeo($('rlSc'))) };
+SCENES.rules.me.hidden = true;
+// Hisob har yangilanganda tepadagi raqam va yo'lovchi ham yuradi
+function live(shown, s) {
+  const n = shown > 0 ? shown : null;
+  roll($('bigRoll'), n, 'so‘m / oy'); roll($('wzRoll'), n, 'so‘m');
+  SCENES.result.me.textContent = Math.floor(s.stajM / 12);
+  SCENES.result.to(Math.min(1, s.stajM / 480));
+  $('stajRange').style.setProperty('--v', 'calc(21px + (100% - 42px) * ' + $('stajRange').value / 50 + ')');
+}
+function showScene() {
+  const v = document.body.dataset.view, on = v === 'wizard' ? (isDesk() ? ['result'] : ['wizard']) : [v];
+  Object.keys(SCENES).forEach((k) => { if (on.includes(k)) { SCENES[k].build(SCENES[k].seen); SCENES[k].seen = true; if (k === 'rules') SCENES[k].to(.55); SCENES[k].run(); } else SCENES[k].stop(); });
+}
+window.addEventListener('resize', showScene);
+
+// ===== Kirish ekrani: ish boshlagan yosh, jins va oylik kiritilsa, pensiya shu zahoti hisoblanadi =====
+const PM = (() => {
+  const a = $('pmSc'), pm = $('pm'), A = $('pmA'), B = $('pmB'), dual = $('pmDual'), sal = $('pmSal'), MIN = 16, MAX = 60;
+  const pos = (y) => (y - MIN) / (MAX - MIN), sex = () => val('pmsex');
+  let auto = null, seen = false, dirty = true, t0 = 0;
+  const S = makeScene(a, (W, H) => {
+    const m = window.innerWidth < 900, q = pm.querySelector('.pm-q'), top = m ? pm.querySelector('.pm-rng').offsetTop : 0, sb = m ? q.offsetTop + q.offsetHeight : 0;
+    const R = m ? top - 8 : H - 40, Z = m ? Math.min(120, (R - sb) * .42) : H * .2, Y = R - Z, k = m ? Math.max(.2, Math.min(.6, (Y - sb + 8) / 270)) : Math.min(.74, H / 1080);
+    // Telefonda quyosh va tog'lar yozuv ostiga kirmaydi; kompyuterda binolar maydonlardan o'ngda boshlanadi
+    const sr = m ? Math.max(15, Math.min(42, (Y - sb) * .27)) : 72;
+    return { m, k, B: Y, Z, sr, x0: m ? -560 : 610 / k, w: m ? 20 : 32, sx: m ? .6 : .6, rise: m ? Math.max(sr, Y - sb - sr - 4) : (H < 820 ? .34 : .56) * H, p0: m ? .12 : .1, p1: m ? .06 : 0,
+      P: m ? [[-.05, .82], [.16, .8], [.42, .5], [.66, .72], [.86, .42]] : [[-.03, .94], [.12, .96], [.3, .9], [.46, .8], [.64, .46], [.78, .5], [.9, .24]] };
+  });
+  // Misol emas, asosiy hisoblagichning o'zi: yoshga doir pensiya
+  const res = (yrs, card) => calc({ type: 'age', sex: sex(), stajM: yrs * 12, salary: digits(sal.value), titleK: '0', card });
+  const ok = (r) => r.kind === 'pension' || r.kind === 'partial';
+  function pins() {
+    if (!S.at) return;
+    const x = +A.value, y = +B.value, n = y - x, r = res(n, false), rq = REQ[sex()], L = [];
+    const share = r.parts.some((p) => /eng kam/i.test(p.label)) ? 'eng kam miqdor' : 'oylikning ' + pct(r.total / r.eff * 100);
+    if (!S.m) { if (rq < n - 7 && S.at(pos(x + rq)).x > 660) L.push([x + rq, rq + ' yil staj', 'to‘liq pensiya', '']); }
+    if (!S.m || !auto) L.push([y, n + ' yil staj', ok(r) ? share : 'pensiyaga yetmaydi', ' end']);
+    const old = S.pins.children;
+    if (old.length !== L.length) S.pins.innerHTML = L.map((l) => '<div class="pm-pin' + l[3] + '"></div>').join('');
+    L.forEach((l, i) => {
+      const e = S.pins.children[i], p = S.at(pos(l[0])); e.innerHTML = l[1] + '<small>' + l[2] + '</small>';
+      e.style.left = Math.max(80, Math.min(S.W - (S.m ? 74 : 100), p.x)) + 'px'; e.style.top = p.y + 'px';
+      const on = !(auto && l[3]); requestAnimationFrame(() => e.classList.toggle('on', on));
+    });
+  }
+  S.onbuild = pins;
+  function show() {
+    const x = +A.value, y = +B.value, n = y - x, w = digits(sal.value), r = res(n, $('card').checked), good = ok(r);
+    dual.style.setProperty('--a', pos(x)); dual.style.setProperty('--b', pos(y));
+    $('pmAv').textContent = x + ' yosh'; $('pmBv').textContent = y + ' yoshgacha'; S.me.textContent = y;
+    $('pmCap').textContent = !w ? 'O‘rtacha oylik ish haqingizni yozing' : good ? n + ' yil staj bilan, oyiga' + (w > CAP ? ' (hisobga ko‘pi bilan ' + som(CAP) + ' olinadi)' : '') : n + ' yil staj: pensiya uchun kamida ' + MIN_PARTIAL + ' yil kerak';
+    A.setAttribute('aria-valuetext', x + ' yosh'); B.setAttribute('aria-valuetext', y + ' yosh. ' + $('pmCap').textContent + (good ? ' ' + som(r.total) : ''));
+    roll($('pmRoll'), good ? r.total : 0, 'so‘m');
+    S.from = pos(x); pins(); S.to(pos(y));
+  }
+  const touch = () => { auto = null; dirty = true; show(); };
+  A.addEventListener('input', () => { if (+A.value > +B.value) A.value = B.value; touch(); });
+  B.addEventListener('input', () => { if (+B.value < +A.value) B.value = A.value; touch(); });
+  // Barmoq yo'lakning istalgan joyiga tegsa, eng yaqin tugma suriladi
+  let grab = null;
+  const yearAt = (e) => { const b = dual.getBoundingClientRect(); return Math.max(MIN, Math.min(MAX, Math.round(MIN + (e.clientX - b.left - 15) / (b.width - 30) * (MAX - MIN)))); };
+  const drag = (e) => { const y = yearAt(e); if (grab === A) A.value = Math.min(y, +B.value); else B.value = Math.max(y, +A.value); touch(); };
+  dual.addEventListener('pointerdown', (e) => { if (e.button) return; const y = yearAt(e), da = Math.abs(y - A.value), db = Math.abs(y - B.value); grab = da < db || (da === db && y < +A.value) ? A : B; try { dual.setPointerCapture(e.pointerId); } catch (x) {} grab.focus({ preventScroll: true }); drag(e); });
+  dual.addEventListener('pointermove', (e) => { if (grab) drag(e); });
+  ['pointerup', 'pointercancel', 'lostpointercapture'].forEach((t) => dual.addEventListener(t, () => { grab = null; }));
+  sal.addEventListener('input', () => { const d = digits(sal.value); sal.value = d ? fmt(Math.min(d, 99999999999)) : ''; touch(); });
+  document.querySelectorAll('input[name=pmsex]').forEach((e) => e.addEventListener('change', () => { if (+B.value === 60 && sex() === 'f') B.value = Math.max(55, +A.value); else if (+B.value === 55 && sex() === 'm') B.value = 60; touch(); }));
+  S.step = (now) => {
+    if (!auto) return false;
+    const q = Math.min(1, Math.max(0, (now - auto) / 4600)), e = q < .5 ? 2 * q * q : 1 - ((-2 * q + 2) ** 2) / 2, y = Math.round(+A.value + (MAX - A.value) * e), end = q === 1;
+    if (end) auto = null;
+    if (y !== +B.value || end) { B.value = y; show(); }
+    return !end;
+  };
+  window.addEventListener('resize', () => { if (document.body.dataset.view === 'start') S.build(true); });
+  function stop() { if (auto) { auto = null; B.value = MAX; show(); } S.stop(); }
   function start() {
-    if (seen) { stop(); cur = aim; st.classList.add('still'); build(true); show(+rng.value); return; }
+    if (seen) { pull(); S.cur = pos(+B.value); S.build(true); show(); return; }
     seen = true; t0 = performance.now();
-    if (calm()) { build(true); show(60); return; }
-    show(25); cur = 0; build(false); auto = performance.now() + 1700; run();
+    if (calm()) { S.build(true); show(); return; }
+    B.value = A.value; S.from = S.cur = pos(+A.value); auto = performance.now() + 1500; S.build(false); show(); S.run();
     // Shrift yuklangach balandliklar o'zgarsa, chizma joyiga moslanadi
-    if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { if (document.body.dataset.view === 'start') build(performance.now() - t0 > 900); });
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { if (document.body.dataset.view === 'start') S.build(performance.now() - t0 > 900); });
   }
-  return { start, stop };
+  // Formadan qaytganda kirish ekrani o'sha raqamlarni ko'rsatadi
+  function pull() {
+    if (dirty) return;
+    const s = readState(), n = s.staj;
+    document.querySelector('input[name=pmsex][value=' + s.sex + ']').checked = true;
+    if (s.salary > 0) sal.value = fmt(s.salary);
+    if (n <= MAX - MIN) { B.value = Math.max(+B.value, MIN + n); A.value = +B.value - n; }
+  }
+  // Kiritilganlar asosiy savollarga o'tadi, qayta yozish shart emas
+  function carry() {
+    if (auto) stop();
+    if (!dirty) return; dirty = false;
+    document.querySelector('input[name=sex][value=' + sex() + ']').checked = true;
+    if (digits(sal.value)) $('salary').value = sal.value;
+    $('stajM').value = 0; plan = { x: +A.value, y: +B.value, n: +B.value - +A.value }; setStaj(plan.n); note();
+  }
+  // Tug'ilgan sana kiritilsa, staj bugungacha hisoblanadi: qolgan yillarni kelajak hisobi o'zi qo'shadi
+  let plan = null;
+  const mine = () => plan && (parseInt($('staj').value, 10) || 0) === plan.n && !(+$('stajM').value);
+  function note(t) { $('stajFrom').textContent = t || ''; }
+  function born() {
+    const s = readState(); if (!mine() || !s.birthY || !(s.type === 'age' || s.type === 'priv')) return;
+    const age = Math.floor((NOW_Y * 12 + NOW_M - s.birthY * 12 - s.birthM) / 12), y = Math.min(plan.y, age), n = Math.max(0, y - plan.x);
+    if (age < 14 || n === plan.n) return;
+    plan.n = n; setStaj(n); note('Birinchi ekrandagi javobingiz bo‘yicha: ' + plan.x + ' yoshdan ' + y + ' yoshgacha. Boshqacha bo‘lsa, o‘zgartiring.');
+  }
+  ['birthY', 'birthM'].forEach((id) => $(id).addEventListener('change', born));
+  ['staj', 'stajM', 'stajRange'].forEach((id) => $(id).addEventListener('input', () => note()));
+  ['stajMinus', 'stajPlus', 'moMinus', 'moPlus'].forEach((id) => $(id).addEventListener('click', () => note()));
+  return { start, stop, carry };
 })();
 
-// ===== Mix: qadam-baqadam =====
-$('typesSlot').appendChild(document.querySelector('.types'));
-$('typesLabel').hidden = true;
+// ===== Ekranlar va qadamlar =====
 const VIEW_STEPS = { quick: ['s0', 's1', 's2', 's3'], full: ['s0', 's1', 's2', 's3', 's4'] };
 const stepIds = () => { const b = VIEW_STEPS[getMode()].slice(); if (val('ptype') === 'priv') b.splice(2, 0, 's1b'); return b; };
-let wzStep = 0;
+let wzStep = 0, backTo = 'start';
 const getMode = () => document.querySelector('input[name=mode]:checked').value;
+const setMode = (m) => { document.querySelector('input[name=mode][value=' + m + ']').checked = true; applyMode(); modeDesc(); };
 function applyMode() {
   setTimeout(() => { if (document.body.dataset.view === 'wizard') showStep(Math.min(wzStep, stepIds().length - 1)); }, 0);
   const quick = getMode() === 'quick';
@@ -2053,50 +1935,100 @@ function applyMode() {
   render();
 }
 const isDesk = () => window.matchMedia('(min-width: 1024px)').matches;
-function setView(v) {
+// Telefonning "orqaga" tugmasi ham ekranlar bo'ylab qaytaradi
+let quiet = false;
+function mark(rep) {
+  if (quiet) return;
+  const v = document.body.dataset.view, st = { v, i: wzStep }, u = location.pathname + (v === 'start' ? '' : '#' + v), h = history.state;
+  try { if (rep || (h && h.v === v && h.i === wzStep)) history.replaceState(st, '', u); else history.pushState(st, '', u); } catch (e) {}
+}
+function setView(v, step) {
   if (v === 'result' && isDesk()) v = 'wizard';
+  const was = document.body.dataset.view;
+  if (v === 'rules' && was !== 'rules') backTo = was;
   document.body.dataset.view = v;
   if (v === 'start') PM.start(); else PM.stop();
-  try { history.replaceState(null, '', v === 'start' ? location.pathname : location.pathname + '#' + v); } catch (e) {}
+  if (step !== undefined) showStep(step);
+  showScene();
+  $('dkCalc').classList.toggle('on', v === 'wizard'); $('dkRes').classList.toggle('on', v === 'result'); $('dkRules').classList.toggle('on', v === 'rules');
+  mark();
   window.scrollTo({ top: 0, behavior: 'auto' });
 }
 function showStep(i) {
-  const ids = stepIds();
+  const ids = stepIds(), was = wzStep;
   wzStep = Math.max(0, Math.min(ids.length - 1, i));
   const desk = isDesk();
+  document.body.style.setProperty('--dir', wzStep < was ? -1 : 1);
   ['s0', 's1', 's1b', 's2', 's3', 's4'].forEach((id) => $(id).classList.toggle('cur', desk ? ids.includes(id) : id === ids[wzStep]));
   ids.forEach((id, k) => { const sn = $(id).querySelector('.sn'); if (sn) sn.textContent = k + 1; });
-  $('prog').innerHTML = ids.map((_, k) => '<i class="' + (k <= wzStep ? 'on' : '') + '"></i>').join('');
-  $('wzCount').textContent = (wzStep + 1) + ' / ' + ids.length;
-  $('backBtn').textContent = '← Orqaga';
-  $('nextBtn').textContent = wzStep === ids.length - 1 ? 'Natijani ko‘rish' : 'Davom etish →';
-  window.scrollTo({ top: 0, behavior: 'auto' });
+  $('wzCount').textContent = (wzStep + 1) + '-savol, jami ' + ids.length + ' ta';
+  $('nextBtn').textContent = wzStep === ids.length - 1 ? 'Natijani ko‘rish' : 'Davom etish';
+  SCENES.wizard.me.textContent = wzStep + 1;
+  SCENES.wizard.to(.06 + .86 * wzStep / (ids.length - 1));
 }
+const goStep = (i) => { showStep(i); mark(); window.scrollTo({ top: 0, behavior: 'auto' }); };
+const goForm = () => { document.body.classList.add('go'); PM.carry(); render(); };
 document.querySelectorAll('input[name=ptype]').forEach((el) => el.addEventListener('change', () => { if (document.body.dataset.view === 'wizard') showStep(Math.min(wzStep, stepIds().length - 1)); }));
-$('startBtn').addEventListener('click', () => { applyMode(); setView('wizard'); showStep(0); });
+$('startBtn').addEventListener('click', () => { goForm(); applyMode(); setView('wizard', 0); });
+// Kirish ekranidagi "Imtiyoz", "Nogironlik" va boshqa tugmalar tegishli savolni darhol ochadi
+document.querySelectorAll('.pm-x [data-go]').forEach((b) => b.addEventListener('click', () => {
+  const g = b.dataset.go;
+  if (g === 'xorij') { document.body.classList.add('go'); openRule('xorij'); return; }
+  goForm();
+  if (g === 'unvon') setMode('full'); else document.querySelector('input[name=ptype][value=' + g + ']').checked = true;
+  render(); applyMode();
+  const id = { priv: 's1b', dis: 's1', surv: 's1', unvon: 's4' }[g];
+  setView('wizard', stepIds().indexOf(id));
+  if (isDesk()) $(id).scrollIntoView({ block: 'start' });
+}));
 document.querySelectorAll('input[name=mode]').forEach((el) => el.addEventListener('change', applyMode));
-$('nextBtn').addEventListener('click', () => {
-  const ids = stepIds();
-  if (wzStep < ids.length - 1) showStep(wzStep + 1); else { render(); setView('result'); }
-});
-$('backBtn').addEventListener('click', () => { if (wzStep === 0) setView('start'); else showStep(wzStep - 1); });
-$('editBtn').addEventListener('click', () => { setView('wizard'); showStep(0); });
+$('nextBtn').addEventListener('click', () => { if (wzStep < stepIds().length - 1) goStep(wzStep + 1); else { render(); setView('result'); } });
+const stepBack = () => { if (isDesk() || wzStep === 0) setView('start'); else goStep(wzStep - 1); };
+$('backBtn').addEventListener('click', stepBack);
+$('editBtn').addEventListener('click', () => setView('wizard', 0));
 $('restartBtn').addEventListener('click', () => setView('start'));
-window.matchMedia('(min-width: 1024px)').addEventListener('change', () => { if (document.body.dataset.view !== 'start') { setView(isDesk() ? 'wizard' : document.body.dataset.view); showStep(wzStep); } });
-$('dkCalc').addEventListener('click', () => { setView('wizard'); showStep(0); });
+$('abHome').addEventListener('click', () => setView('start'));
+$('abBrand').addEventListener('click', () => setView('start'));
+$('abStart').addEventListener('click', () => { $('abBox').hidden = true; setView('start'); });
+window.matchMedia('(min-width: 1024px)').addEventListener('change', () => { if (!['start', 'rules'].includes(document.body.dataset.view)) setView(isDesk() ? 'wizard' : document.body.dataset.view, wzStep); });
+$('dkCalc').addEventListener('click', () => { goForm(); setView('wizard', 0); });
+$('dkRes').addEventListener('click', () => { goForm(); setView('result'); });
+$('dkRules').addEventListener('click', () => setView('rules'));
 $('dkShare').addEventListener('click', () => $('shareBtn').click());
 $('abShare').addEventListener('click', () => { $('abBox').hidden = true; $('shareBtn').click(); });
-$('abRules').addEventListener('click', () => { $('abBox').hidden = true; if (document.body.dataset.view === 'start') { setView(isDesk() ? 'wizard' : 'result'); } setTimeout(() => document.querySelector('.more').scrollIntoView({ behavior: 'smooth', block: 'start' }), 50); });
+$('abRules').addEventListener('click', () => { $('abBox').hidden = true; setView('rules'); });
+$('abLaw').addEventListener('click', () => setView('rules'));
+$('rulesBtn').addEventListener('click', () => setView('rules'));
 $('abMenu').addEventListener('click', (e) => { e.stopPropagation(); const b = $('abBox'); b.hidden = !b.hidden; $('abMenu').setAttribute('aria-expanded', String(!b.hidden)); });
-document.addEventListener('click', (e) => { if (!e.target.closest('.appbar')) $('abBox').hidden = true; });
-$('abBack').addEventListener('click', () => { const v = document.body.dataset.view; if (v === 'result') { setView('wizard'); showStep(stepIds().length - 1); } else if (v === 'wizard') { if (isDesk() || wzStep === 0) setView('start'); else showStep(wzStep - 1); } });
-function modeDesc() { $('goMode').textContent = getMode() === 'quick' ? 'Qisqa hisob, taxminan 1 daqiqa' : 'Batafsil hisob, taxminan 3 daqiqa'; $('rbnRes').textContent = getMode() === 'quick' ? 'bugungi pensiya' : 'bugun + kelajak'; $('modeDesc').textContent = getMode() === 'quick' ? 'Qisqa hisob: pensiya turi, siz haqingizda, staj va o‘rtacha oylik. Taxminan 1 daqiqa.' : 'Batafsil hisob: qo‘shimcha ravishda tug‘ilgan sana, yillar bo‘yicha oylik va faxriy unvon. Pensiyaga chiqish sanasi va kelajakdagi pensiya ham hisoblanadi.'; }
+document.addEventListener('click', (e) => { if (!e.target.closest('.appbar')) { $('abBox').hidden = true; $('abMenu').setAttribute('aria-expanded', 'false'); } });
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !$('abBox').hidden) { $('abBox').hidden = true; $('abMenu').setAttribute('aria-expanded', 'false'); $('abMenu').focus(); } });
+$('abBack').addEventListener('click', () => { const v = document.body.dataset.view; if (v === 'result') setView('wizard', stepIds().length - 1); else if (v === 'rules') setView(backTo); else stepBack(); });
+window.addEventListener('popstate', (e) => { const st = e.state || { v: 'start', i: 0 }; quiet = true; setView(st.v, st.v === 'wizard' ? st.i : undefined); quiet = false; });
+function modeDesc() { const q = getMode() === 'quick'; $('goMode').textContent = q ? 'Qisqa hisob, taxminan 1 daqiqa' : 'Batafsil hisob, taxminan 3 daqiqa'; $('rbnRes').textContent = q ? 'bugungi pensiya' : 'bugun + kelajak'; $('modeDesc').textContent = q ? 'Qisqa hisob: pensiya turi, siz haqingizda, staj va o‘rtacha oylik. Tez, taxminiy natija.' : 'Batafsil hisob: qo‘shimcha ravishda yillar bo‘yicha oylik, tug‘ilgan sana va faxriy unvon. Pensiyaga chiqish sanasi va kelajakdagi pensiya ham hisoblanadi.'; }
 document.querySelectorAll('input[name=mode]').forEach((el) => el.addEventListener('change', modeDesc)); modeDesc();
-$('dkRes').addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
-$('dkRules').addEventListener('click', () => document.querySelector('.more').scrollIntoView({ behavior: 'smooth', block: 'start' }));
+// Qonun va izohlar: ro'yxatdan bosilgan bo'lim ochilib, ekranga chiqadi
+function openRule(id) {
+  if (document.body.dataset.view !== 'rules') setView('rules');
+  const el = $(id); if (!el) return;
+  if (el.tagName === 'DETAILS') { if (!el.open) el.querySelector('summary').click(); }
+  else { const h = el.querySelector(':scope > h3.tog'); if (h && h.getAttribute('aria-expanded') !== 'true') h.click(); }
+  setTimeout(() => el.scrollIntoView({ behavior: calm() ? 'auto' : 'smooth', block: 'start' }), 60);
+}
+document.querySelectorAll('[data-rule]').forEach((b) => b.addEventListener('click', () => { document.body.classList.add('go'); openRule(b.dataset.rule); }));
+(function () {
+  const bs = [...document.querySelectorAll('.toc [data-rule]')]; let w = 0;
+  const spy = () => {
+    w = 0; if (document.body.dataset.view !== 'rules') return;
+    let c = bs[0]; bs.forEach((b) => { if ($(b.dataset.rule).getBoundingClientRect().top < 150) c = b; });
+    if (window.innerHeight + window.scrollY > document.documentElement.scrollHeight - 4) c = bs[bs.length - 1];
+    if (c.classList.contains('on')) return;
+    bs.forEach((b) => b.classList.toggle('on', b === c));
+    const t = c.parentNode; if (t.scrollWidth > t.clientWidth) t.scrollTo({ left: c.offsetLeft - 20, behavior: calm() ? 'auto' : 'smooth' });
+  };
+  window.addEventListener('scroll', () => { if (!w) w = requestAnimationFrame(spy); }, { passive: true }); bs[0].classList.add('on');
+})();
 document.addEventListener('visibilitychange', () => { if (!document.hidden) $('shareBtn').textContent = 'Hisoblagichni ulashish'; });
-$('toFull').addEventListener('click', () => { document.querySelector('input[name=mode][value=full]').checked = true; applyMode(); setView('wizard'); showStep(1); });
-$('rulesBtn').addEventListener('click', () => { document.querySelector('.more').scrollIntoView({ behavior: 'smooth', block: 'start' }); });
+$('toFull').addEventListener('click', () => { setMode('full'); setView('wizard', 1); });
 $('shareBtn').addEventListener('click', async () => {
   const url = location.origin + location.pathname;
   const data = { title: 'FinTahlil.uz pensiya hisoblagichi', text: 'Pensiyangiz taxminan qancha bo‘lishini hisoblab ko‘ring:', url };
@@ -2312,8 +2244,10 @@ document.querySelectorAll('#todayList .tgroup').forEach((t) => {
 
 applyMode();
 const h0 = location.hash.slice(1);
-if (h0 === 'result') setView('result'); else setView('start');
+quiet = true;
 showStep(0);
+if (h0 === 'result') setView('result', 0); else if (h0 === 'rules') setView('rules'); else if (h0 && document.querySelector('[data-rule="' + h0.replace(/[^\w-]/g, '') + '"]')) openRule(h0); else setView('start');
+quiet = false; mark(true);
 
 // Xorijda ishlangan yillar uchun ijtimoiy soliq (VM 592 Nizomi, 41-band): 2019-yilgacha oyiga 1 BHM, 2019: 4,5 BHM, 2020-yildan yiliga 1 BHM
 (function () {
