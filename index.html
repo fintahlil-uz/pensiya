@@ -329,6 +329,7 @@ dialog small { margin: 6px 0 16px; font-size: 15px; }
 dialog div { display: grid; gap: 9px; }
 
 #cats { margin-top: 14px; }
+@media (min-width: 360px) and (max-width: 389px) { .stp { grid-template-columns: 42px minmax(0,1fr) 42px; padding: 0 5px; } }
 @media (max-width: 359px) {
   .in1, .pm-f, .bd, .hd, .top, .ft { padding-left: 14px; padding-right: 14px; }
   h1 { font-size: 26px; } h2 { font-size: 25px; } .in1 .roll { font-size: 34px; } .fam { font-size: 32px; }
@@ -399,6 +400,7 @@ dialog div { display: grid; gap: 9px; }
   #rules .li.on { color: var(--bronze); } #rules .soc { display: none; }
   dialog { max-width: 440px; margin: auto; border-radius: 30px; }
 }
+@media (min-width: 1024px) and (max-width: 1439px) { .stp { grid-template-columns: 36px minmax(0,1fr) 36px; padding: 0 5px; } .stp input { font-size: 28px; } }
 @media (min-width: 1280px) {
   body[data-view="start"] .calc { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 0 18px; align-content: start; }
   [data-view="start"] .calc :is(#startView, .form, .form .bd, .in1, .pm-f, .pm-q, .step.cur) { display: contents !important; }
