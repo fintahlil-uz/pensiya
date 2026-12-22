@@ -2,7 +2,7 @@
 <html lang="uz" data-theme="light">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-OanHyEzV0gylSyCqgqPFzGr2YP4TCzVZ4TLUT8/9BQc='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'none'; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-cIR9VCeTb+G/Y6x+wvwqsm93zTTTI4MSfSPsQ6nMFP0='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'none'; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>FinTahlil.uz pensiya hisoblagichi</title>
@@ -76,7 +76,7 @@ body:is([data-view="result"], [data-view="xorij"], [data-view="rules"]) main { p
 
 /* Manzara */
 .sc { position: relative; overflow: hidden; background: var(--night); color: #fff; isolation: isolate; }
-.sc-a { position: absolute; inset: 0; z-index: -1; }
+.sc-a { position: absolute; inset: 0; z-index: -2; }
 .sc-a > svg { position: relative; display: block; width: 100%; height: 100%; }
 .sc-sky { position: absolute; inset: 0; opacity: .1; background: linear-gradient(#26345A, #5D6384 34%, #C79F7C 62%, #F4DCAE 82%); }
 .top::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgba(20,28,51,.88) 24%, rgba(20,28,51,0) 74%); }
@@ -103,7 +103,7 @@ body:not([data-view="start"]) .pst { display: none !important; }
 h1 { margin: 8px 0 6px; font-size: 29px; text-wrap: wrap; }
 h1 em { font-style: normal; color: var(--gold); }
 .in1 small { font-size: 14px; color: #DDE0E8; min-height: 1.35em; }
-.in1 .roll { font-size: 38px; color: var(--gold); }
+.in1 .roll { font-size: 38px; margin-top: -7px; color: var(--gold); }
 .in1 .roll .un { font-size: 17px; margin-left: 10px; }
 .pm-f { padding: 16px 18px 0; display: grid; gap: 9px; background: linear-gradient(rgba(20,28,51,0), var(--night) 14px); }
 .pm-f > * { animation: rise .9s .15s both var(--ease); }
@@ -161,9 +161,9 @@ h1 em { font-style: normal; color: var(--gold); }
 .top .bk { background: rgba(62,74,112,.8); color: #fff; }
 
 /* Savollar */
-.top { height: 214px; padding: 16px 18px; }
+.top { height: 214px; padding: 17px 18px 16px; }
 .top small { font-size: 14px; font-weight: 600; color: #DDE0E8; }
-.top .roll { font-size: 33px; color: var(--gold); }
+.top .roll { font-size: 33px; margin-top: -8px; color: var(--gold); }
 .bd { padding: 20px 18px 18px; }
 .form { min-height: 100vh; min-height: 100svh; }
 [data-view="wizard"] .form { display: flex; flex-direction: column; animation: none; }
@@ -261,7 +261,7 @@ select.fl { background-color: var(--cream) !important; }
 #result .top .row { align-items: flex-start; }
 .pill { display: inline-block; padding: 5px 12px; border-radius: 12px; font-size: 13.5px; line-height: 1.35; font-weight: 750; background: var(--gold); color: var(--ink); }
 .pill.no { background: #F3D3C9; color: #6E2616; }
-#result .top .roll { margin-top: 5px; font-size: min(40px, 10.2vw); }
+#result .top .roll { margin-top: -4px; font-size: min(40px, 10.2vw); }
 .cks { list-style: none; display: grid; gap: 11px; padding: 2px 0 14px; }
 .cks li { display: grid; grid-template-columns: 26px minmax(0,1fr); gap: 11px; font-size: 15px; line-height: 1.4; }
 .cks i { width: 26px; height: 26px; border-radius: 9px; display: grid; place-items: center; font-style: normal; font-weight: 800; font-size: 14px; color: #fff; background: var(--road); }
@@ -328,6 +328,7 @@ dialog::backdrop { background: rgba(18,24,48,.4); }
 dialog small { margin: 6px 0 16px; font-size: 15px; }
 dialog div { display: grid; gap: 9px; }
 
+#cats { margin-top: 14px; }
 @media (max-width: 359px) {
   .in1, .pm-f, .bd, .hd, .top, .ft { padding-left: 14px; padding-right: 14px; }
   h1 { font-size: 26px; } h2 { font-size: 25px; } .in1 .roll { font-size: 34px; } .fam { font-size: 32px; }
@@ -363,6 +364,7 @@ dialog div { display: grid; gap: 9px; }
   [data-view="start"] .calc { max-width: 820px; margin: 0 auto; padding: 30px 34px 40px; }
   [data-view="start"] .form { display: block; min-height: 0; }
   #startView { display: block !important; height: auto; min-height: 0; padding: 0; background: none; color: var(--ink); overflow: visible; }
+  #cats { margin-top: 0; }
   #startView > .sc-a, .in1 .brand, .in1 small, .in1 .roll, .pm-sal, .lbs, .dual, #startBtn, .form .top, .form .ft, #wzCount, .step h2 { display: none; }
   .in1, .pm-f { padding: 0; animation: none !important; } .pm-f { display: block; background: none; } .pm-f > * { animation: none; }
   h1 { margin: 0 0 18px; font-size: 36px; } h1 em { color: inherit; }
@@ -1338,7 +1340,7 @@ function makeScene(a, geo) {
       const e = .06 + .94 * q;
       if (way) way.style.strokeDasharray = '0 ' + len * g.p0 + ' ' + Math.max(.1, len * (1 - g.p0 - g.p1) * q) + ' ' + len * 2;
       sun.setAttribute('transform', 'translate(' + W * (g.sx + .14 * q) + ' ' + (g.B - (-.08 * (1 - q) * H + e * g.rise)) + ')');
-      sky.style.opacity = .1 + .9 * Math.min(1, e * 1.15); stars.style.opacity = 1 - Math.min(1, e * 1.6);
+      sky.style.opacity = .1 + .9 * Math.min(1, e * 1.35); stars.style.opacity = 1 - Math.min(1, e * 1.6);
     };
     put(S.cur);
   };
@@ -1357,14 +1359,14 @@ function makeScene(a, geo) {
 // Savollar va natija tepasidagi manzara
 const headGeo = (W, H) => {
   const big = H > 230, k = big ? .33 : .32, Z = big ? 80 : 63, B = H - Z;
-  return { m: true, k, B, Z, sr: big ? 30 : 24, x0: -560, w: big ? 20 : 17, sx: .72, rise: big ? 46 : 32, p0: .09, p1: .02, P: [[-.05, .62], [.16, .6], [.42, .3], [.66, .62], [.88, .32], [1.06, .5]] };
+  return { m: true, k, B, Z, sr: big ? 30 : 24, x0: -560, w: big ? 20 : 17, sx: .72, rise: big ? 0 : 8, p0: .09, p1: .02, P: [[-.05, .62], [.16, .6], [.42, .3], [.66, .62], [.88, .32], [1.06, .5]] };
 };
 const SCENES = { wizard: makeScene($('wzSc'), headGeo), result: makeScene($('rsSc'), headGeo) };
 // Hisob har yangilanganda tepadagi raqam va yo'l ham yuradi
 function live(shown, s) {
   const n = shown > 0 ? shown : null;
   roll($('bigRoll'), n, 'so‘m, har oy'); roll($('wzRoll'), n, 'so‘m');
-  SCENES.result.to(Math.min(1, .3 + .7 * s.stajM / 420));
+  SCENES.result.to(isDesk() ? Math.min(1, .3 + .7 * s.stajM / 420) : 1);
 }
 function showScene() {
   const v = view(), on = isDesk() ? (v === 'start' || v === 'future' ? 'result' : '') : v;
@@ -1381,7 +1383,7 @@ const PM = (() => {
   const S = makeScene($('pmSc'), (W, H) => {
     const cap = document.querySelector('.in1'), sb = cap.offsetTop + cap.offsetHeight, Y = Math.max(sb + 34, document.querySelector('.pm-f').offsetTop - Math.max(18, H * .045)), room = Y - sb;
     const k = clamp(room / 250, .2, W > 600 ? .95 : .62);
-    return { m: W < 900, k, B: Y, Z: 0, sr: clamp(room * .27, 13, W > 600 ? 62 : 42), x0: -560, w: 0, sx: .6, rise: room * .74, p0: 0, p1: 0, P: null };
+    return { m: W < 900, k, B: Y, Z: 0, sr: clamp(room * .27, 13, W > 600 ? 62 : 42), x0: -560, w: 0, sx: .6, rise: room * .84, p0: 0, p1: 0, P: null };
   });
   const age = () => { const s = readState(); return s.birthY ? Math.floor((NOW_YM - s.birthY * 12 - s.birthM + 1) / 12) : 0; };
   function show() {
@@ -1396,7 +1398,7 @@ const PM = (() => {
     $('pmCap').textContent = r.kind === 'allowance' && isAge(s.type) ? stajText(s.stajM).replace(/^0$/, '0 yil') + ' staj pensiyaga yetmaydi, nafaqa oyiga' : caption(s, r, stajText(s.stajM) + ' staj bilan, oyiga');
     A.setAttribute('aria-valuetext', x + ' yosh'); B.setAttribute('aria-valuetext', y + ' yosh. ' + $('pmCap').textContent + (good ? ' ' + som(r.total) : ''));
     roll($('pmRoll'), shownOf(r) > 0 ? shownOf(r) : null, 'so‘m');
-    S.to(1 - (1 - Math.min(1, n / 44)) ** 2.6);
+    S.to(1 - (1 - Math.min(1, n / 44)) ** 3.8);
   }
   function apply() {
     const x = +A.value, y = +B.value;
