@@ -2,7 +2,7 @@
 <html lang="uz" data-theme="light">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-4lvgup7W5aWw9Bgykgt+yBb1A91FvGe7gkHW5gMkYTY='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'none'; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Zq9Y8W+l9JvXu2q7oIsZQsQUAPiWysp+7q+KNpgY6j8='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'none'; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>FinTahlil.uz pensiya hisoblagichi</title>
@@ -185,6 +185,14 @@ h1 em { font-style: normal; color: var(--gold); }
 .stp button:active { transform: scale(.92); }
 .stp input { display: block; width: 100%; border: 0; background: none; padding: 0; text-align: center; font-weight: 800; font-size: 30px; line-height: 1; outline: 0; }
 .stp input:focus-visible { box-shadow: 0 3px 0 var(--gold-2); }
+.stp button[aria-disabled="true"] { opacity: .38; }
+.stp button[aria-disabled="true"]:active { transform: none; }
+.err :is(.stp, .in) { box-shadow: 0 0 0 2px var(--brick); }
+.hint:focus { outline: 0; }
+.err .hint { scroll-margin: 12px 0 100px; }
+.nudge { animation: nudge .38s var(--ease); }
+@keyframes nudge { 25% { transform: translateX(-7px); } 60% { transform: translateX(5px); } }
+#stajXBox { margin-top: 12px; }
 .in { position: relative; display: flex; align-items: center; height: 58px; border-radius: 18px; background: var(--paper); }
 .in :is(input, select) { flex: 1; width: 100%; min-width: 0; height: 100%; border: 0; border-radius: inherit; background: none; padding: 0 16px; font-weight: 750; font-size: 18px; outline: 0; }
 .in:focus-within { box-shadow: 0 0 0 3px var(--gold-2); }
@@ -509,7 +517,9 @@ dialog div { display: grid; gap: 9px; }
         <h2 id="s2t" tabindex="-1">Staj va yoshingiz</h2>
         <div class="cell"><span class="lb" id="stajL">Umumiy staj</span>
           <div class="two"><div class="stp"><button type="button" id="stajMinus" aria-label="Stajni 1 yilga kamaytirish">−</button><div><input type="number" id="staj" inputmode="numeric" min="0" max="60" value="18" aria-label="Staj, yil"><small>yil</small></div><button type="button" id="stajPlus" aria-label="Stajni 1 yilga oshirish">+</button></div><div class="stp"><button type="button" id="moMinus" aria-label="Stajni 1 oyga kamaytirish">−</button><div><input type="number" id="stajM" inputmode="numeric" min="0" max="11" value="0" aria-label="Staj, oy"><small>oy</small></div><button type="button" id="moPlus" aria-label="Stajni 1 oyga oshirish">+</button></div></div>
-          <p class="hint" id="stajHint"></p><p class="hint" id="stajFrom" aria-live="polite"></p></div>
+          <p class="hint" id="stajHint" aria-live="polite"></p>
+          <label class="card chk" id="stajXBox" hidden><input type="checkbox" id="stajX"><span class="g1"><b>Staj bir necha hissa hisoblangan</b><small>Masalan, jangovar xizmat yoki yer osti ishi (Qonun 38-⁠modda)</small></span></label>
+          <p class="hint" id="stajFrom" aria-live="polite"></p></div>
         <div class="cell" id="birthBox"><span class="lb">Tug‘ilgan yil va oy</span>
           <div class="two"><div class="in"><input type="number" id="birthY" inputmode="numeric" min="1930" max="2015" placeholder="1985" aria-label="Tug‘ilgan yil"></div><div class="in"><select id="birthM" aria-label="Tug‘ilgan oy"></select></div></div>
           <p class="hint" id="birthHint"></p></div>
@@ -1090,13 +1100,52 @@ function readState() {
   const type = val('ptype'), y = clamp(int('staj') || 0, 0, 60), mo = clamp(int('stajM') || 0, 0, 11), by = int('birthY'), birth = type !== 'surv' && by >= 1930 && by <= 2015;
   const cause = val('cause'), onset = clamp(int('onset') || 0, 0, 100), bm = int('birthM') || 1;
   // Tug'ilgan yil yozilmasa, hozirgi yosh noma'lum: umumiy kasallikda u nogironlik yoshidan kam emas, boshqa holda tekshiruv o'tkazilmaydi
+  const ageM = birth ? NOW_YM - by * 12 - bm + 1 : null, yt = $('birthY').value;
   const curAge = birth ? clamp(Math.floor((NOW_YM - by * 12 - bm + 1) / 12), 0, 100) : cause === 'general' ? onset : NaN;
   return {
     type, sex: val('sex'), priv: val('priv'), special: clamp(parseFloat(String($('special').value).replace(',', '.')) || 0, 0, 60),
     birthY: birth ? by : null, birthM: bm, group: val('group'), cause, onset, curAge,
     members: clamp(int('members') || 1, 1, 10), orphan: $('orphan').checked, scause: val('scause'), deathAge: clamp(int('deathAge') || 0, 0, 100),
-    staj: y, stajM: y * 12 + mo, salary: digits($('salary').value), titleK: val('title'), underground: $('underground').checked, lone: $('lone').checked, card: $('card').checked
+    staj: y, stajM: y * 12 + mo, ageM, multi: $('stajX').checked, badY: type !== 'surv' && !!yt && !birth && (yt.length > 3 || document.activeElement !== $('birthY')), salary: digits($('salary').value), titleK: val('title'), underground: $('underground').checked, lone: $('lone').checked, card: $('card').checked
   };
+}
+
+// Bir-biriga zid javoblar: staj yoshga sig'masa, maxsus staj umumiydan yoki nogironlik yoshi hozirgi yoshdan katta bo'lsa,
+// summa chiqarilmaydi va keyingi savolga o'tilmaydi. Yosh to'liq yilda yozilgani uchun o'sha yilning 11 oyi ham hisobga olinadi
+const WORK_AGE = 14, STAJ_MAX = 60 * 12 + 11;
+function stajCap(s) {
+  const c = [];
+  if (s.type === 'surv') c.push([s.deathAge * 12 + 11, 'de', s.deathAge]);
+  else {
+    if (s.ageM !== null) c.push([s.ageM, 'age', Math.floor(s.ageM / 12)]);
+    if (s.type === 'dis' && s.cause === 'general') c.push([s.onset * 12 + 11, 'on', s.onset]);
+  }
+  if (!c.length) return null;
+  const [m, k, age] = c.reduce((a, b) => (b[0] < a[0] ? b : a)), one = Math.max(0, m - WORK_AGE * 12);
+  // Qonun 38-⁠modda: ayrim davrlar 1,5, 2 yoki 3 hissa hisoblanadi, shuning uchun eng ko'pi uch baravar
+  return { k, age, one, max: Math.min(STAJ_MAX, s.multi ? one * 3 : one) };
+}
+function capText(s, c) {
+  const my = { on: $('onset').dataset.my, de: $('deathAge').dataset.my }[c.k], end = my ? ', ' : ' deb olindi, ';
+  const head = c.k === 'on' ? 'Nogironlik ' + c.age + ' yoshda belgilangan' + end + 'shu paytgacha staj' : c.k === 'de' ? 'Boquvchi ' + c.age + ' yoshda vafot etgan' + end + 'staji' : c.age + ' yoshda staj';
+  return head + (c.one ? ' ko‘pi bilan ' + stajText(c.max).replace(/ /g, NB) + ' bo‘lishi mumkin (' + (s.multi ? 'uch hissa hisoblanganda ham' : WORK_AGE + NB + 'yoshdan hisoblaganda') + ')' : ' bo‘lishi mumkin emas');
+}
+// [qaysi maydon, qisqa sabab, to'liq gap]
+function conflict(s) {
+  if (s.badY) return ['birth', 'Tug‘ilgan yilni tekshiring', 'Tug‘ilgan yilni tekshiring: 4 ta raqam, masalan, 1985. Bilmasangiz, bo‘sh qoldiring'];
+  if (s.type === 'dis' && s.cause !== 'child' && s.onset > s.curAge) return ['birth', 'Nogironlik yoshini tekshiring', 'Nogironlik belgilangan yosh (' + s.onset + ') hozirgi yoshingizdan (' + s.curAge + ') katta bo‘lishi mumkin emas. Tug‘ilgan yilni yoki ' + (isDesk() ? 'yuqoridagi' : 'oldingi savoldagi') + ' yoshni tekshiring'];
+  const c = stajCap(s);
+  if (c && s.stajM > c.max) return ['staj', c.k === 'de' ? 'Staj boquvchining yoshiga to‘g‘ri kelmaydi' : 'Staj yoshga to‘g‘ri kelmaydi', capText(s, c) + '. Stajni yoki ' + (c.k === 'age' ? 'tug‘ilgan yilni' : (isDesk() ? 'yuqoridagi' : 'oldingi savoldagi') + ' yoshni') + ' tekshiring'];
+  if (s.type === 'priv' && PRIV[s.priv][s.sex].special && s.special * 12 > s.stajM) return ['staj', 'Maxsus staj umumiy stajdan ko‘p', 'Maxsus staj (' + dec(s.special) + ' yil) umumiy stajdan (' + stajText(s.stajM).replace(/^0$/, '0 yil') + ') ko‘p bo‘lishi mumkin emas. Umumiy stajni yoki ' + (isDesk() ? 'yuqoridagi' : 'oldingi savoldagi') + ' maxsus stajni tekshiring'];
+  return null;
+}
+// Hisob va ziddiyat tekshiruvi birga: q — tekshiriladigan javoblar
+function solve(s, q) {
+  const r = calc(s), bad = conflict(q || s), c = stajCap(q || s);
+  if (bad) return Object.assign(r, { kind: 'conflict', pill: 'Ma’lumotni tekshiring', total: 0, parts: [], notes: [], alt: null, bad, checks: [{ st: 'warn', t: bad[2] }] });
+  r.checks = r.checks.filter((x) => !/nisbatan juda katta/.test(x.t));
+  if (c && s.stajM > c.one) r.checks.push({ st: 'warn', t: 'Staj bir necha hissa hisoblangan deb olindi (38-⁠modda). Buni Pensiya jamg‘armasi hujjatlaringiz bo‘yicha tasdiqlaydi' });
+  return r;
 }
 
 // Pensiyaga chiqish qatori: [nomi, izohi, qiymati, qo'shimcha izohlar]
@@ -1135,7 +1184,7 @@ function condLine(s, r) {
   if (r.kind === 'partial' && need > 0) return 'To‘liq pensiyaga ' + stajText(need) + ' staj yetmaydi';
   return r.kind === 'empty' ? 'O‘rtacha oylik yozilmagan' : 'Hammasi bajarilgan';
 }
-const caption = (s, r, t) => r.kind === 'empty' ? 'O‘rtacha oylik ish haqini yozing' : r.kind === 'ineligible' ? 'Imtiyoz shartlari hozircha bajarilmaydi' : r.kind === 'none' ? 'III guruhga pensiya tayinlanmaydi' : r.kind === 'allowance' ? 'Pensiya emas, ijtimoiy nafaqa, oyiga' : t;
+const caption = (s, r, t) => r.kind === 'conflict' ? r.bad[1] : r.kind === 'empty' ? 'O‘rtacha oylik ish haqini yozing' : r.kind === 'ineligible' ? 'Imtiyoz shartlari hozircha bajarilmaydi' : r.kind === 'none' ? 'III guruhga pensiya tayinlanmaydi' : r.kind === 'allowance' ? 'Pensiya emas, ijtimoiy nafaqa, oyiga' : t;
 const shownOf = (r) => (r.kind === 'ineligible' ? 0 : r.total);
 
 function render() {
@@ -1170,20 +1219,22 @@ function render() {
   $('titleNow').textContent = TITLE.find((t) => t[0] === s.titleK)[1];
 
   // Hisob
-  const r = calc(s), spec = T === 'priv' && pr.special && s.special * 12 > s.stajM;
-  if (spec) { const t = 'Maxsus staj (' + dec(s.special) + ' yil) umumiy stajdan (' + stajText(s.stajM) + ') ko‘p bo‘lishi mumkin emas. Ma’lumotlarni tekshiring'; r.checks.push({ st: 'warn', t }); $('stajHint').textContent = nb(t) + '.'; }
-  $('stajHint').classList.toggle('warn', !!spec);
-  const bad = T !== 'surv' && s.birthY && r.checks.find((c) => /tekshiring/.test(c.t) && !/^Maxsus/.test(c.t));
-  if (bad) $('birthHint').textContent = nb(bad.t) + '.';
+  const r = solve(s), bad = r.kind === 'conflict' ? r.bad : null, cap = stajCap(s), full = cap && s.stajM >= cap.max;
+  if (bad && bad[0] === 'staj') $('stajHint').textContent = nb(bad[2]) + '.';
+  else if (full) $('stajHint').textContent = capText(s, cap) + '.';
+  if (bad && bad[0] === 'birth') $('birthHint').textContent = nb(bad[2]) + '.';
   else if (T === 'dis' && s.birthY && s.cause !== 'child' && !$('onset').dataset.my) $('birthHint').textContent = 'Nogironlik yoshi ' + s.onset + ' deb olindi. Boshqacha bo‘lsa, ' + (isDesk() ? 'yuqorida' : 'oldingi savolda') + ' o‘zgartiring.';
-  // Chala yoki noto'g'ri yil indamay tashlab ketilmaydi
-  const by = $('birthY').value, badY = T !== 'surv' && by && !s.birthY && (by.length > 3 || document.activeElement !== $('birthY'));
-  if (badY) $('birthHint').textContent = 'Tug‘ilgan yilni tekshiring: 4 ta raqam, masalan, 1985.';
-  $('birthHint').classList.toggle('warn', !!(bad || badY));
+  ['staj', 'birth'].forEach((k) => {
+    const on = !!bad && bad[0] === k, h = $(k + 'Hint');
+    h.classList.toggle('warn', on); h.closest('.cell').classList.toggle('err', on);
+    h.closest('.cell').querySelectorAll('input[type=number]').forEach((e) => { if (on) e.setAttribute('aria-invalid', 'true'); else e.removeAttribute('aria-invalid'); });
+  });
+  ['stajPlus', 'moPlus'].forEach((id) => $(id).setAttribute('aria-disabled', !!full || s.stajM >= STAJ_MAX));
+  $('stajXBox').hidden = !(cap && cap.one && (s.multi || s.stajM >= cap.one));
   const shown = shownOf(r), money = r.kind === 'pension' || r.kind === 'partial';
   $('wzCap').textContent = caption(s, r, 'Hozirgi javoblar bo‘yicha, oyiga');
   $('pill').textContent = r.kind === 'empty' ? 'Ma’lumot kerak' : r.pill;
-  $('pill').className = 'pill' + (r.kind === 'ineligible' || r.kind === 'none' ? ' no' : '');
+  $('pill').className = 'pill' + (r.kind === 'ineligible' || r.kind === 'none' || bad ? ' no' : '');
   $('big').textContent = shown > 0 ? 'Taxminan ' + som(shown) + ', har oy' : 'Miqdor hisoblanmadi';
   live(shown, s);
   PM.show();
@@ -1207,12 +1258,13 @@ function render() {
   if (yearsNote && r.kind !== 'allowance') notes.push('O‘rtacha oylik ' + yearsNote + ' oy bo‘yicha, eski oyliklar bugungi qiymatga keltirilib hisoblandi.');
   // Summa chiqmasa, sababi va umumiy tartibdagi miqdor darhol ko'rinadi
   let msg = '';
-  if (r.kind === 'empty') msg = '<p class="tx">Hisoblash uchun o‘rtacha oylik ish haqini yozing.</p>';
+  if (bad) msg = '<p class="tx">' + nb(bad[2]) + '.</p>';
+  else if (r.kind === 'empty') msg = '<p class="tx">Hisoblash uchun o‘rtacha oylik ish haqini yozing.</p>';
   else if (r.kind === 'none') msg = '<p class="tx">' + nb(r.checks[0].t) + '.</p>';
   else if (r.kind === 'ineligible') msg = notes.map((t) => '<p class="tx">' + nb(t) + '</p>').join('') + (r.alt && r.alt.total ? '<div class="kv" style="margin-top:6px;padding-bottom:0"><span>' + (r.alt.kind === 'allowance' ? 'Ijtimoiy nafaqa' : 'Umumiy tartibda') + '</span><b>' + som(r.alt.total) + '</b></div>' : r.notes.length ? '' : '<p class="tx">Bu imtiyoz faqat ayollar uchun.</p>');
   $('msg').hidden = !msg; $('msg').innerHTML = msg;
 
-  const rr = retireRow(s, r);
+  const rr = bad ? null : retireRow(s, r);
   $('retire').hidden = !rr;
   if (rr) { $('retire').innerHTML = '<span class="g1">' + rr[0] + '<small>' + rr[1] + '</small></span><b>' + rr[2] + '</b>'; $('retire').disabled = !rr[4]; }
   const payer = r.kind === 'allowance' || (r.kind === 'ineligible' && r.alt && r.alt.kind === 'allowance')
@@ -1221,6 +1273,7 @@ function render() {
   const how = shown > 0 ? r.parts.filter((p) => p.note).map((p) => p.label + ': ' + p.note) : [];
   if (how.length && r.eff > 0 && T !== 'surv' && money) how.push('Jami hisobga olingan oylikning ' + pct((r.total / r.eff) * 100) + 'i');
   $('condS').textContent = condLine(s, r);
+  $('condBtn').parentNode.hidden = !!bad;
   $('condB').innerHTML = '<ul class="cks">' + r.checks.map((c) => '<li class="' + c.st + '"><i aria-hidden="true">' + (c.st === 'ok' ? '✓' : c.st === 'warn' ? '!' : '×') + '</i><span>' + nb(c.t) + '</span></li>').join('') + '</ul>' +
     (how.length ? '<p class="tx"><b>Qanday hisoblandi.</b> ' + nb(how.join('. ')) + '.</p>' : '') +
     [].concat(tips, r.kind === 'ineligible' ? [] : notes, rr ? rr[3] : [], payer || []).map((t) => '<p class="tx">' + nb(t) + '</p>').join('');
@@ -1241,15 +1294,17 @@ const fitSal = () => { $('pmSalM').textContent = $('pmSal').value || '0'; };
 function setSalary(v, from) { [$('salary'), $('pmSal')].forEach((e) => { if (e !== from) e.value = v; }); yearsNote = 0; fitSal(); render(); }
 ['salary', 'pmSal'].forEach((id) => $(id).addEventListener('input', () => { money2($(id)); setSalary($(id).value, $(id)); }));
 
-function setStaj(v) { $('staj').value = clamp(v, 0, 60); render(); }
-function setMonths(v) {
-  let y = int('staj') || 0;
-  if (v > 11) { if (y < 60) { y += 1; v = 0; } else v = 11; } else if (v < 0) { if (y > 0) { y -= 1; v = 11; } else v = 0; }
-  $('stajM').value = v; setStaj(y);
+// Tugma stajni yoshga sig'adigan eng ko'p muddatdan oshirmaydi
+function bump(d) {
+  PM.own();
+  const s = readState(), c = stajCap(s), y = Math.floor(s.stajM / 12);
+  let n = s.stajM + d;
+  if (n < 0) n = s.stajM;
+  if (d > 0) n = Math.min(n, d === 12 && y >= 60 ? s.stajM : STAJ_MAX, c ? Math.max(s.stajM, c.max) : STAJ_MAX);
+  $('staj').value = Math.floor(n / 12); $('stajM').value = n % 12; render();
 }
 const step = (id, f) => $(id).addEventListener('click', f);
-step('stajMinus', () => { PM.own(); setStaj((int('staj') || 0) - 1); }); step('stajPlus', () => { PM.own(); setStaj((int('staj') || 0) + 1); });
-step('moMinus', () => { PM.own(); setMonths((int('stajM') || 0) - 1); }); step('moPlus', () => { PM.own(); setMonths((int('stajM') || 0) + 1); });
+[['stajMinus', -12], ['stajPlus', 12], ['moMinus', -1], ['moPlus', 1]].forEach(([id, d]) => step(id, () => bump(d)));
 // Yozish paytida chegaradan oshirmaydi, maydondan chiqqanda bo'sh qolgani to'ldiriladi
 [['staj', 0, 60, 0], ['stajM', 0, 11, 0], ['members', 1, 10, 1], ['onset', 0, 100, 40], ['deathAge', 16, 100, 45], ['special', 0, 50, 0]].forEach(([id, a, b, d]) => {
   const e = $(id);
@@ -1259,7 +1314,7 @@ step('moMinus', () => { PM.own(); setMonths((int('stajM') || 0) - 1); }); step('
 step('memMinus', () => { $('members').value = clamp((int('members') || 1) - 1, 1, 10); render(); });
 step('memPlus', () => { $('members').value = clamp((int('members') || 1) + 1, 1, 10); render(); });
 all('input[type=radio]').forEach((el) => el.addEventListener('change', render));
-['card', 'orphan', 'underground', 'lone', 'fWork'].forEach((id) => $(id).addEventListener('change', render));
+['card', 'orphan', 'underground', 'lone', 'fWork', 'stajX'].forEach((id) => $(id).addEventListener('change', render));
 $('birthY').addEventListener('input', () => { if ($('birthY').value.length > 4) $('birthY').value = $('birthY').value.slice(0, 4); if ($('birthY').value.length === 4 || !$('birthY').value) PM.born(); render(); });
 $('birthY').addEventListener('blur', () => PM.born());
 $('birthM').addEventListener('change', render);
@@ -1433,7 +1488,7 @@ const PM = (() => {
     if (view() !== 'start' || isDesk()) return;
     const x = +A.value, y = +B.value, n = y - x, base = readState(), surv = base.type === 'surv', dis = base.type === 'dis';
     // Birinchi ekran butun ish yo'lini ko'rsatadi, tug'ilgan yil esa stajni bugungacha hisoblaydi (keyingi savolda)
-    const s = Object.assign({}, base, { birthY: null }, plan ? { stajM: n * 12 } : {}), r = calc(s), good = r.kind === 'pension' || r.kind === 'partial';
+    const s = Object.assign({}, base, { birthY: null }, plan ? { stajM: n * 12, ageM: null, badY: false } : {}), r = solve(s, plan ? s : base), good = r.kind === 'pension' || r.kind === 'partial';
     const a = Math.floor(ageM() / 12), [v, k] = limit(true), end = k && (plan ? y === v : own && own.y === v) ? k : '', none = end && !s.stajM, odd = own && own.odd;
     dual.style.setProperty('--a', pos(x)); dual.style.setProperty('--b', pos(y));
     $('pmAv').textContent = none ? 'yo‘q' : odd ? stajText(s.stajM) : (own ? own.x : x) + ' yosh'; $('pmBv').textContent = end ? v + ' yosh' : y + ' yoshgacha';
@@ -1575,7 +1630,18 @@ function showStep(i) {
   SCENES.wizard.to(.2 + .7 * wzStep / (ids.length - 1));
 }
 step('startBtn', () => { PM.stop(); PM.born(); setView('wizard', 0); });
-step('nextBtn', () => { if (wzStep < stepIds().length - 1) setView('wizard', wzStep + 1); else setView('result'); });
+step('nextBtn', () => {
+  // Zid javob tuzatilmaguncha oldinga o'tilmaydi: sababi yozilgan joy ko'rsatiladi
+  const at = stepIds().indexOf('s2'), bad = wzStep >= at && conflict(readState());
+  if (bad) {
+    if (wzStep !== at) setView('wizard', at, 1);
+    const h = $(bad[0] + 'Hint'), c = h.closest('.cell');
+    c.classList.remove('nudge'); void c.offsetWidth; c.classList.add('nudge');
+    h.tabIndex = -1; h.focus({ preventScroll: true }); h.scrollIntoView({ behavior: calm() ? 'auto' : 'smooth', block: 'nearest' });
+    return;
+  }
+  if (wzStep < stepIds().length - 1) setView('wizard', wzStep + 1); else setView('result');
+});
 step('wzBack', () => { if (wzStep) setView('wizard', wzStep - 1, 1); else setView('start', undefined, 1); });
 step('rsBack', () => setView('wizard', 9, 1));
 step('editBtn', () => setView('wizard', stepIds().indexOf('s2')));
@@ -1682,7 +1748,7 @@ function renderFuture(s, r0) {
   // Imtiyoz shartlari bajarilmasa, kelajak umumiy tartib bo'yicha
   const viaAlt = r0.kind === 'ineligible' && !!r0.alt;
   if (viaAlt) { s = Object.assign({}, s, { type: 'age' }); r0 = r0.alt; }
-  if (!r0.retAge || r0.kind === 'empty' || r0.kind === 'ineligible') return;
+  if (!r0.retAge || r0.kind === 'conflict' || r0.kind === 'empty' || r0.kind === 'ineligible') return;
   const birth = s.birthY * 12 + s.birthM - 1, at54 = birth + 54 * 12, woman = s.type === 'age' && s.sex === 'f' && r0.retAge === 55;
   const withStaj = (ym, work) => calc(Object.assign({}, s, { stajM: s.stajM + (work ? Math.max(0, ym - NOW_YM) : 0) }));
   // Ayollar: 20+ yil staj bo'lsa (yoki 54 yoshgacha to'lsa) 54 yoshda chiqish mumkin. Ishlamasa, kutish pensiyani oshirmaydi: eng erta yosh olinadi
