@@ -2,7 +2,7 @@
 <html lang="uz" data-theme="light">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-XY60Bpx/3HrXF/A4yTpR2MpKdiePLhbfhMVWTlgUlpg='; style-src 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'none'; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-eOfOJpkoYkMk1Nvu9AuUc8Vy/0TbeBzL4FqwlhlrcMc='; style-src 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'none'; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>FinTahlil.uz pensiya hisoblagichi</title>
@@ -17,7 +17,9 @@
 <meta property="og:image:height" content="630">
 <meta property="og:locale" content="uz_UZ">
 <meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://fintahlil-uz.github.io/pensiya/">
 <meta name="theme-color" content="#141C33">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231F2A44'/%3E%3Ctext x='32' y='44' font-family='Georgia,serif' font-weight='700' font-size='34' text-anchor='middle' fill='%23F4EFE6'%3EF%3C/text%3E%3Ccircle cx='47' cy='42' r='4' fill='%23B08D57'/%3E%3C/svg%3E">
 <link rel="preload" href="fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
 <style>
@@ -131,9 +133,9 @@ h1 em { font-style: normal; color: var(--gold); }
 .seg small { color: inherit; font-size: 13px; }
 #startView .seg { background: rgba(52,66,106,.88); }
 #startView .seg input:checked + span { background: var(--gold); color: var(--ink); }
-.pm-sal { position: relative; display: block; height: 50px; border-radius: 17px; background: var(--paper); color: var(--ink); cursor: text; }
-.pm-sal > span { position: absolute; left: 13px; top: 5px; font-size: 12px; font-weight: 700; color: var(--mut); pointer-events: none; }
-.pm-sal div { position: absolute; inset: 0; display: flex; align-items: flex-end; padding: 0 13px 4px; font-weight: 750; font-size: 17px; white-space: pre; overflow: hidden; }
+.pm-sal { display: flex; flex-direction: column; justify-content: space-between; min-height: 50px; padding: 5px 13px 4px; border-radius: 17px; background: var(--paper); color: var(--ink); cursor: text; }
+.pm-sal > span { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; font-size: 12px; font-weight: 700; color: var(--mut); pointer-events: none; }
+.pm-sal div { display: flex; align-items: flex-end; font-weight: 750; font-size: 17px; white-space: pre; overflow: hidden; }
 .pm-sal i { position: relative; flex: none; max-width: calc(100% - 46px); min-width: 34px; overflow: hidden; font-style: normal; line-height: 1.35; color: transparent; }
 .pm-sal input { position: absolute; inset: 0; width: 100%; border: 0; background: none; padding: 0; font-weight: 750; color: var(--ink); outline: 0; line-height: 1.35; }
 .pm-sal:focus-within { box-shadow: 0 0 0 3px var(--gold); }
@@ -353,6 +355,8 @@ dialog div { display: grid; gap: 9px; }
   .pst { min-height: 540px; padding-bottom: 88px; } .in1 { padding-top: 10px; } h1 { margin: 2px 0; font-size: 25px; } .in1 .roll { font-size: 32px; }
   .pm-f { gap: 6px; padding-top: 10px; } .lbs { margin-top: 0; font-size: 13px; line-height: 1.3; } .nav { bottom: 8px; }
 }
+/* Shrift kattalashtirilganda (tor ekran) oylik maydoni to'liq sig'adi */
+@media (max-width: 319px) { .pm-q { grid-template-columns: minmax(0,1fr); } }
 @media (min-width: 600px) and (max-width: 1023px) {
   .form .bd, .ft, .side .bd { padding-inline: calc(50% - 302px); }
   .in1, .pm-f { padding-inline: calc(50% - 302px); } .top { padding-inline: calc(50% - 302px); height: 250px; }
@@ -429,6 +433,14 @@ dialog div { display: grid; gap: 9px; }
   #howto .li { border: 0; } #howto .li[aria-controls="y5"] { order: -1; } #howto .li[aria-controls="m12"] { order: -2; } #howto .acb { grid-column: 1/-1; }
 }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+
+/* Yuqori kontrast rejimi (Windows): tanlangan holat, chegara va diagramma ko'rinib turadi */
+@media (forced-colors: active) {
+  main button, .card, .nav, .ty span, .seg, .pm-sal, main input, main select { border: 1px solid ButtonText; }
+  .pm-sal input { border: 0; }
+  .ty input:checked + span, .seg input:checked + span, .opt input:checked ~ .ob, .nav .on, .dt .on { outline: 3px solid Highlight; outline-offset: -3px; }
+  .fb i, .chk input, .sc-a, .opt .ob::before { forced-color-adjust: none; }
+}
 /* Chop etish: oq qog'oz, natija va hamma izohlar ochiq */
 @media print {
   @page { margin: 12mm 10mm; }
@@ -450,6 +462,7 @@ dialog div { display: grid; gap: 9px; }
 </style>
 </head>
 <body data-view="start">
+<noscript><p style="position:relative;z-index:9;background:#fff;color:#1F2A44;padding:14px 18px;font:16px/1.5 system-ui,sans-serif">Hisoblagich ishlashi uchun brauzerda JavaScript yoqilgan bo‘lishi kerak.</p></noscript>
 <nav class="nav" aria-label="Bo‘limlar">
   <b class="brand">FinTahlil<span>.uz</span></b>
   <button type="button" id="nvCalc"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18H6zM9 7h6M9 12h.01M12 12h.01M15 12h.01M9 16h.01M12 16h.01M15 16h.01"/></svg>Hisob</button>
@@ -582,14 +595,14 @@ dialog div { display: grid; gap: 9px; }
         <button type="button" class="li" id="futBtn"><span class="g1">Ishlashda davom etsangiz<small id="futS"></small></span><b id="futV"></b><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
       </div>
       <div class="two end"><button type="button" class="sb" id="editBtn">O‘zgartirish</button><button type="button" class="sb nv" id="shareBtn">Ulashish</button></div>
-      <p class="hint" style="margin-top:14px">Rasmiy miqdorni Pensiya jamg‘armasi belgilaydi.</p>
+      <p class="hint" id="rsNote" style="margin-top:14px">Rasmiy miqdorni Pensiya jamg‘armasi belgilaydi.</p>
     </div>
   </section>
 
   <section class="pg" id="future" aria-labelledby="fuT">
     <div class="hd row"><button type="button" class="bk" id="fuBack" aria-label="Orqaga"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><h2 class="g1" id="fuT" aria-level="1" tabindex="-1">Kelajakda</h2></div>
     <div class="bd">
-      <div class="card dk fut"><small id="fCap"></small><div class="fam" id="fReal"></div><div aria-hidden="true"><div class="fb" id="fBars"></div><div class="ends"><small id="fY0"></small><small id="fY1"></small></div></div></div>
+      <div class="card dk fut"><small id="fCap"></small><div class="fam" id="fReal"></div><div aria-hidden="true"><div class="fb" id="fBars"></div><div class="ends"><small id="fY0"></small><small>o‘sha yilgi so‘mda</small><small id="fY1"></small></div></div></div>
       <span class="lb">Narxlar qanday o‘sadi?</span><div class="seg" role="radiogroup" aria-label="Narxlar o‘sishi"><label><input type="radio" name="fscen" value="mb" checked><span>Markaziy bank</span></label><label><input type="radio" name="fscen" value="hist"><span>Tarixiy</span></label></div>
       <div class="card kvs"><div class="kv"><span id="fNomL"></span><b id="fNom"></b></div><div class="kv"><span>O‘shandagi staj</span><b id="fStB"></b></div></div>
       <fieldset id="fAgeBox"><legend class="lb">Qaysi yoshda chiqasiz?</legend><div class="seg" role="radiogroup" aria-label="Pensiyaga chiqish yoshi"><label><input type="radio" name="fage" value="54"><span><span id="fA54"></span></span></label><label><input type="radio" name="fage" value="55" checked><span><span id="fA55"></span></span></label></div>
@@ -652,6 +665,7 @@ dialog div { display: grid; gap: 9px; }
             <li><b>Pensiya</b> ish staji va ish haqiga qarab hisoblanadi. Uni <b>Pensiya jamg‘armasi</b> tayinlaydi va to‘laydi. Pensiyaning uch turi bor: yoshga doir, nogironlik va boquvchisini yo‘qotganlik.</li>
             <li><b>Ijtimoiy nafaqa</b> pensiya emas. U pensiya uchun zarur staji bo‘lmagan yoki mehnatga layoqatsiz shaxslarga qat’iy miqdorda beriladi. Uni <b>Ijtimoiy himoya milliy agentligi</b> tumandagi «Inson» ijtimoiy xizmatlar markazlari orqali tayinlaydi va to‘laydi (VM 119-⁠son qarori).</li>
             <li>Nafaqa turlari: yoshga doir, nogironlik (shu jumladan bolalikdan), boquvchisini yo‘qotganlik, parvarishlash va 18 yoshgacha nogironligi bor bolalarga. Bir nechtasiga huquqi bo‘lsa ham, faqat bittasi to‘lanadi.</li>
+            <li>2027-⁠yil 1-⁠yanvardan ijtimoiy nafaqalar faqat ijtimoiy kartaga («Baraka») o‘tkaziladi. Qaror matnida pensiyalar bu qoidadan mustasno qilingan (VM 897-⁠son qarori, 4-⁠band).</li>
           </ul></div></div></div><div class="card lst"><button type="button" class="li" aria-expanded="false" aria-controls="a-imt"><span class="g1">Imtiyozli (erta) pensiya</span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
 <div class="acb" id="a-imt"><div><ul>
             <li><b>1-⁠son ro‘yxat</b> (kon sanoatining yetakchi kasblari): shu ishda 20 yil, yoshidan qat’i nazar (10-⁠modda).</li>
@@ -709,12 +723,13 @@ dialog div { display: grid; gap: 9px; }
               <li>yoshga doir nafaqa yoshini erkaklar uchun 68, ayollar uchun 63 yoshga ko‘tarish.</li>
             </ul>
             <p>Hisoblagich amaldagi qoidalar bo‘yicha ishlaydi. Tug‘ilgan yilingizni yozsangiz, loyiha bo‘yicha pensiya yoshi natijadagi «Pensiyaga chiqish» qatorida alohida aytiladi.</p>
+            <p><b>Kartaga olganda 1% (tavsiya).</b> Hisob palatasi 2027-⁠yil davlat budjeti loyihasi bo‘yicha xulosasida kartaga oluvchilarga har oy qo‘shiladigan 1% to‘lov tartibini qayta ko‘rib chiqishni tavsiya qildi. 2026-⁠yil 23-⁠dekabr holatiga ko‘ra uni bekor qilish haqida qaror topilmadi, shuning uchun hisobda 1% saqlangan.</p>
             <p><b>2026-⁠yilda qabul qilingan va hisobga olingan hujjatlar:</b></p>
             <ul style="margin:8px 0 14px">
               <li>PF-⁠115 farmoni (23.06.2026): 1-⁠iyuldan pensiya va nafaqalar 7 foizga oshirildi. Hisoblagichdagi barcha miqdorlar shu farmondan olingan.</li>
               <li>Qonunga o‘zgartirishlar (Senat 7-⁠avgustda ma’qulladi, 23-⁠dekabr holatiga Qonun matniga hali kiritilmagan): nogironlik pensiyasi arizasiz tayinlanadi va avtomatik qayta hisoblanadi; ushlab qolishlardan keyin pensionerga kamida 715 000 so‘m qoladi.</li>
               <li>PQ-⁠355 qarori (28.09.2026): 1-⁠noyabrdan ishdan bo‘shatilganlarga 2 yil oldin pensiya proaktiv tayinlanadi; 1-⁠oktabrdan fuqarolik-huquqiy shartnoma asosida ishlagan shaxs o‘zini o‘zi band qilganlar uchun belgilangan ijtimoiy soliqni to‘lasa, 1 yillik staj avtomatik hisoblanadi; 1-⁠dekabrdan pensiyaning boshqa turiga onlayn o‘tish mumkin, yangi pensiya kichik bo‘lsa, avvalgisi saqlanadi.</li>
-              <li>PQ-⁠355 qarori bo‘yicha 2027-⁠yil 1-⁠yanvardan: boquvchisini yo‘qotganlik pensiyasi arizasiz tayinlanadi; rasmiy daromadi bor shaxs ishlamaydigan oila a’zolarining staji uchun har oy eng kam ish haqining 12 foizi (hozir 163 200 so‘m) miqdorida ixtiyoriy ijtimoiy soliq to‘lashi mumkin; Pensiya jamg‘armasi fuqarolardan qog‘oz hujjat qabul qilmaydi.</li>
+              <li>PQ-⁠355 qarori bo‘yicha 2027-⁠yil 1-⁠yanvardan: boquvchisini yo‘qotganlik pensiyasi arizasiz tayinlanadi; rasmiy daromadi bor shaxs ishlamaydigan oila a’zolarining staji uchun har oy eng kam ish haqining 12 foizi (hozir 163 200 so‘m) miqdorida ixtiyoriy ijtimoiy soliq to‘lashi mumkin; pensiyani naqd pulda olishga o‘tish uchun ariza davlat xizmatlari markazi yoki yagona portal (my.gov.uz) orqali beriladi; Pensiya jamg‘armasi fuqarolardan qog‘oz hujjat qabul qilmaydi.</li>
               <li>Vazirlar Mahkamasining 576-⁠son qarori (19.10.2026): oktabr–dekabrda Andijon, Samarqand, Xorazm va Sirdaryo viloyatlarida pensiya xizmatlarini arizasiz ko‘rsatish sinovdan o‘tkaziladi (nogironlik guruhi o‘zgarganda qayta hisoblash va boshqalar).</li>
             </ul>
             <p><b>Xizmat ko‘rsatishdagi o‘zgarishlar:</b></p>
@@ -738,6 +753,7 @@ dialog div { display: grid; gap: 9px; }
               <li><a href="https://president.uz/oz/lists/view/5113" target="_blank" rel="noopener">Prezident qarori (2022): kartaga oluvchilarga 1% qo‘shimcha</a></li>
               <li><a href="https://lex.uz/docs/-6236060" target="_blank" rel="noopener">VM 592-⁠son qarori, 13.10.2022: Davlat pensiyalarini tayinlash va to‘lash tartibi to‘g‘risidagi nizom (41-⁠band: xorijda ishlaganlar; 1¹-⁠ilova: koeffitsient va bazaviy miqdorlar)</a></li>
               <li><a href="https://gov.uz/oz/advice/64/document/1884" target="_blank" rel="noopener">Davlat xizmatlari: ish staji bo‘lmaganlar va mehnatga layoqatsizlarga nafaqalar (VM 119-⁠son qarori asosida)</a></li>
+              <li><a href="https://lex.uz/acts/-7283178" target="_blank" rel="noopener">VM 897-⁠son qarori, 27.12.2024: ijtimoiy karta tizimi (4-⁠band)</a></li>
               <li><a href="https://lex.uz/uz/docs/8515087" target="_blank" rel="noopener">Prezident qarori PQ-⁠355, 28.09.2026: pensiya xizmatlarini raqamlashtirish, staj va ixtiyoriy ijtimoiy soliq</a></li>
             </ul>
             <p style="margin-top:10px"><b>Islohot va 2026-⁠yil o‘zgarishlari</b></p>
@@ -749,6 +765,7 @@ dialog div { display: grid; gap: 9px; }
               <li><a href="https://www.uza.uz/oz/posts/ayrim-viloyatlarda-pensiya-tayinlash-boyicha-ixcham-xizmat-korsatish-tizimi-sinovdan-otkaziladi_925214" target="_blank" rel="noopener">UzA: VM 576-⁠son qarori, to‘rt viloyatda sinov</a></li>
               <li><a href="https://lex.uz/docs/-7604998" target="_blank" rel="noopener">Prezident Farmoni PF-⁠105, 26.06.2025: Pensiya jamg‘armasi bo‘limlari va ixcham ofislar (2-⁠band)</a></li>
               <li><a href="https://www.spot.uz/oz/2026/12/17/my-pension" target="_blank" rel="noopener">Spot.uz: «Mening pensiyam» mobil ilovasi (17.12.2026)</a></li>
+              <li><a href="https://www.gazeta.uz/oz/2026/12/15/pensions-fees/" target="_blank" rel="noopener">Gazeta.uz: kartaga olganda 1% to‘lov bo‘yicha Hisob palatasi tavsiyasi (15.12.2026)</a></li>
               <li><a href="https://spot.uz/oz/2026/11/19/mygovpension" target="_blank" rel="noopener">Spot.uz: muddatidan oldin pensiya taqdimnomasi onlayn (19.11.2026)</a></li>
             </ul>
             <p style="margin-top:10px"><b>Tushuntirishlar va yangiliklar</b></p>
@@ -1741,6 +1758,9 @@ step('mUse', () => {
   setTimeout(() => $('yw' + i).scrollIntoView({ behavior: calm() ? 'auto' : 'smooth', block: 'center' }), 320);
 });
 drawYears(); drawMonths();
+
+// Miqdorlar 2026-⁠yil dekabr holatida. Yangi yildan boshlab foydalanuvchi buni natijaning o'zida ko'radi
+if (NOW_YM >= 2027 * 12) $('rsNote').textContent += ' Hisob 2026-⁠yil dekabrdagi miqdorlar asosida, keyingi oshirishlar kirmagan bo‘lishi mumkin.';
 
 // ===== Kelajakdagi pensiya =====
 // Markaziy bank asosiy ssenariysi: 2026 yakuni ~7%, 2027-⁠yil 2-⁠yarmida 5% targetga, 2028–2029 da 5% (CBU, 2026-11-04).
