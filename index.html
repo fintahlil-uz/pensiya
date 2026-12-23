@@ -2,7 +2,7 @@
 <html lang="uz" data-theme="light">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Zq9Y8W+l9JvXu2q7oIsZQsQUAPiWysp+7q+KNpgY6j8='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'none'; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-XY60Bpx/3HrXF/A4yTpR2MpKdiePLhbfhMVWTlgUlpg='; style-src 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'none'; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>FinTahlil.uz pensiya hisoblagichi</title>
@@ -19,10 +19,9 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#141C33">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231F2A44'/%3E%3Ctext x='32' y='44' font-family='Georgia,serif' font-weight='700' font-size='34' text-anchor='middle' fill='%23F4EFE6'%3EF%3C/text%3E%3Ccircle cx='47' cy='42' r='4' fill='%23B08D57'/%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400..800&display=swap" rel="stylesheet">
+<link rel="preload" href="fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
 <style>
+@font-face{font-family:'Manrope';font-style:normal;font-weight:400 800;font-display:swap;src:url(fonts/manrope-latin.woff2) format('woff2')}
 /* FinTahlil.uz pensiya hisoblagichi. Bo'limlar uchta: Hisob, Xorij staji, Qonun.
    Har ekranda bitta ish va bitta asosiy tugma. Tepadagi manzara (tong, mahalla, yo'l) javoblarga qarab o'zgaradi. */
 :root {
@@ -30,11 +29,12 @@
   --cream: #F6F2EA; --paper: #FFFFFF; --sand: #EBE2D1; --mut: #5E594F; --line: rgba(31,42,68,.14); --ring: #A9A08F;
   --road: #4F8067; --brick: #A4442F;
   --ease: cubic-bezier(.2,.8,.2,1); --side: clamp(360px, 34vw, 460px);
-  color-scheme: light;
+  color-scheme: only light;
 }
 *, *::before, *::after { box-sizing: border-box; }
 [hidden] { display: none !important; }
 html { -webkit-text-size-adjust: 100%; }
+@media (max-width: 1023px) { html { scroll-padding-bottom: 108px; } }
 body { margin: 0; background: var(--cream); color: var(--ink); font: 500 16px/1.4 "Manrope", "Segoe UI", system-ui, -apple-system, sans-serif; font-variant-numeric: lining-nums; overflow-x: hidden; }
 h1, h2, h3, p, ul, ol, fieldset { margin: 0; padding: 0; }
 fieldset { border: 0; min-width: 0; }
@@ -361,6 +361,13 @@ dialog div { display: grid; gap: 9px; }
   dialog { max-width: 460px; margin: auto; border-radius: 30px; }
 }
 /* Kompyuter: chapda bo'limlar, o'rtada savollar, o'ngda natija doim ko'rinadi */
+/* Telefon yon tomonga aylantirilganda: manzara va panel ixcham, savol tugma ostida qolib ketmaydi */
+@media (max-width: 1023px) and (max-height: 480px) and (orientation: landscape) {
+  .top { height: 92px; padding-top: 12px; } #result .top { height: 116px; } #wzSc, #rsSc { inset: auto 0 -72px; height: 214px; opacity: .5; } #pmSc { opacity: .55; }
+  .nav { bottom: 6px; padding: 4px; border-radius: 19px; } .nav button { display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 4px 6px; border-radius: 15px; }
+  .ft { padding-top: 6px; padding-bottom: calc(8px + env(safe-area-inset-bottom, 0px)); } .ft .pb { min-height: 46px; }
+  .pst { padding-bottom: 68px; } body:is([data-view="result"], [data-view="xorij"], [data-view="rules"]) main { padding-bottom: 72px; }
+}
 @media (min-width: 1024px) {
   body { padding-left: 200px; }
   .nav { inset: 0 auto 0 0; width: 200px; max-width: none; margin: 0; display: flex !important; flex-direction: column; gap: 5px; padding: 22px 14px; border-radius: 0; box-shadow: none; }
@@ -504,7 +511,7 @@ dialog div { display: grid; gap: 9px; }
         </div>
         <div id="survBox">
           <span class="lb">Pensiya oladigan oila a’zolari</span><div class="stp"><button type="button" id="memMinus" aria-label="Bittaga kamaytirish">−</button><div><input type="number" id="members" inputmode="numeric" min="1" max="10" value="2" aria-label="Oila a’zolari soni"><small>kishi</small></div><button type="button" id="memPlus" aria-label="Bittaga oshirish">+</button></div>
-          <p class="hint">Mehnatga layoqatsiz a’zolar: farzandlar, 23 yoshgacha o‘quvchi va talabalar, pensiya yoshidagi yoki nogironligi bor ota-ona, er yoki xotin.</p>
+          <p class="hint">Mehnatga layoqatsiz a’zolar: 18 yoshgacha farzandlar, 23 yoshgacha o‘quvchi va talabalar, pensiya yoshidagi yoki nogironligi bor ota-ona, er yoki xotin.</p>
           <label class="card chk"><input type="checkbox" id="orphan"><span class="g1"><b>Bolalar chin yetim</b><small>Ota-onasining ikkalasidan judo bo‘lgan yoki yolg‘iz onasi vafot etgan. Har bir bolaga eng kam miqdor yuqoriroq.</small></span></label>
           <label class="lb" for="deathAge">Boquvchining vafot etgan paytdagi yoshi</label>
           <div class="in"><input type="number" id="deathAge" inputmode="numeric" min="16" max="100" value="40"><small>yosh</small></div>
@@ -580,7 +587,7 @@ dialog div { display: grid; gap: 9px; }
   </section>
 
   <section class="pg" id="future" aria-labelledby="fuT">
-    <div class="hd row"><button type="button" class="bk" id="fuBack" aria-label="Orqaga"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><h2 class="g1" id="fuT" tabindex="-1">Kelajakda</h2></div>
+    <div class="hd row"><button type="button" class="bk" id="fuBack" aria-label="Orqaga"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><h2 class="g1" id="fuT" aria-level="1" tabindex="-1">Kelajakda</h2></div>
     <div class="bd">
       <div class="card dk fut"><small id="fCap"></small><div class="fam" id="fReal"></div><div aria-hidden="true"><div class="fb" id="fBars"></div><div class="ends"><small id="fY0"></small><small id="fY1"></small></div></div></div>
       <span class="lb">Narxlar qanday o‘sadi?</span><div class="seg" role="radiogroup" aria-label="Narxlar o‘sishi"><label><input type="radio" name="fscen" value="mb" checked><span>Markaziy bank</span></label><label><input type="radio" name="fscen" value="hist"><span>Tarixiy</span></label></div>
@@ -596,7 +603,7 @@ dialog div { display: grid; gap: 9px; }
   </section>
 
   <section class="pg" id="xorij" aria-labelledby="xsT">
-    <div class="hd"><h2 id="xsT" tabindex="-1">Xorijda ishlagan yillar</h2><small>Ularni stajga qo‘shish uchun qancha ijtimoiy soliq to‘lanadi?</small></div>
+    <div class="hd"><h2 id="xsT" aria-level="1" tabindex="-1">Xorijda ishlagan yillar</h2><small>Ularni stajga qo‘shish uchun qancha ijtimoiy soliq to‘lanadi?</small></div>
     <div class="bd">
       <div><div class="card dk xc">
         <div class="two"><label>Ketgan yil<span class="in"><input id="xsFrom" type="number" inputmode="numeric" min="1992" max="2100" step="1" value="2015" autocomplete="off"></span></label><label>Qaytgan yil<span class="in"><input id="xsTo" type="number" inputmode="numeric" min="1992" max="2100" step="1" value="2025" autocomplete="off"></span></label></div>
@@ -624,23 +631,23 @@ dialog div { display: grid; gap: 9px; }
   </section>
 
   <section class="pg" id="rules" aria-labelledby="qnT">
-    <div class="hd"><h2 id="qnT" tabindex="-1">Qonun va izohlar</h2></div>
+    <div class="hd"><h2 id="qnT" aria-level="1" tabindex="-1">Qonun va izohlar</h2></div>
     <div class="bd"><div class="card lst" style="margin:0"><button type="button" class="li" data-rule="r-turlar"><span class="g1">Pensiya turlari va shartlari<small>6 ta mavzu</small></span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button><button type="button" class="li" data-rule="g-staj"><span class="g1">Stajga nimalar kiradi<small>37-⁠modda</small></span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button><button type="button" class="li" data-rule="r-miqdor"><span class="g1">Bugungi miqdorlar<small>2026-⁠yil dekabr</small></span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button><button type="button" class="li" data-rule="d-hisob"><span class="g1">Hisob qanday ishlaydi<small>Formula qadamma-qadam</small></span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button><button type="button" class="li" data-rule="d-islohot"><span class="g1">Pensiya islohoti<small>Loyiha va qabul qilingan hujjatlar</small></span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button><button type="button" class="li" data-rule="r-ogoh"><span class="g1">Muhim ogohlantirish<small>Natija nima uchun taxminiy</small></span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button><button type="button" class="li" data-rule="d-manba"><span class="g1">Manbalar<small>Qonun, farmon va qarorlar</small></span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>
-      <p class="hint">Rasmiy hujjatlar asosida. Ma’lumotlar holati: 2026-⁠yil 22-⁠dekabr.</p>
+      <p class="hint">Rasmiy hujjatlar asosida. Ma’lumotlar holati: 2026-⁠yil 23-⁠dekabr.</p>
       <p class="about">Bu hisoblagichni FinTahlil.uz moliya va tahlil blogi tayyorladi. Moliya va tahlil bo‘yicha boshqa materiallarni blogimizda kuzatib boring.</p>
       <div class="soc"><a href="https://instagram.com/fintahlil.uz" target="_blank" rel="noopener"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3.500h8A4.500 4.500 0 0 1 20.500 8v8a4.500 4.500 0 0 1-4.500 4.500H8A4.500 4.500 0 0 1 3.500 16V8A4.500 4.500 0 0 1 8 3.500zM12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM17.200 6.800h.01"/></svg>Instagram</a><a href="https://t.me/fintahlil_uz" target="_blank" rel="noopener"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 4L3 11l6 2.500L11 20l3.500-4 4 3zM9 13.500L18 7"/></svg>Telegram</a></div>
       <p class="hint">© 2026 FinTahlil.uz. Hisob taxminiy, rasmiy hujjat emas.</p></div>
   </section>
 
   <section class="pg" id="topic" aria-labelledby="tpT">
-    <div class="hd row"><button type="button" class="bk" id="tpBack" aria-label="Orqaga"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><h2 class="g1" id="tpT" tabindex="-1" style="font-size:22px"></h2></div>
+    <div class="hd row"><button type="button" class="bk" id="tpBack" aria-label="Orqaga"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><h2 class="g1" id="tpT" aria-level="1" tabindex="-1" style="font-size:22px"></h2></div>
     <div class="bd">
     <article class="tp law" data-t="r-turlar" data-h="Pensiya turlari" hidden>
       <div class="card"><h3>Yoshga doir pensiya</h3>
         <div class="kv"><span>Erkaklar</span><b>60 yosh, 25 yil staj</b></div><div class="kv"><span>Ayollar</span><b>55 yosh, 20 yil staj</b></div><div class="kv"><span>Eng kam staj</span><b>7 yil</b></div>
         <small style="margin-top:10px">Staj yetmasa, pensiya stajga mutanosib tayinlanadi. Qonunning 7, 8 va 29-⁠moddalari.</small></div>
       <div class="card lst"><button type="button" class="li" aria-expanded="false" aria-controls="a-yosh"><span class="g1">Yoshga doir pensiya: boshqa qoidalar</span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
-<div class="acb" id="a-yosh"><div><ul><li>Kamida 20 yil stajli ayollar 54 yoshdan chiqishi mumkin (12¹-⁠modda).</li><li>Staj 7 yildan kam: pensiya tayinlanmaydi. O‘rniga Ijtimoiy himoya milliy agentligi yoshga doir ijtimoiy nafaqa beradi (erkaklar 65, ayollar 60 yoshda; bolalikdan nogiron farzand onalari 55 yoshda).</li><li>Miqdori: o‘rtacha oylikning 55%, talab qilingan stajdan ortiq har bir to‘liq yil uchun +1% (26, 27-⁠moddalar).</li><li>Pensiyadan ushlab qolishlar (alimentlar, qarzlar) 50 foizdan oshmaydi, pensionerga kamida 715 000 so‘m qolishi kerak (2026-⁠yil avgust o‘zgarishlari).</li></ul></div></div></div><div class="card lst"><button type="button" class="li" aria-expanded="false" aria-controls="a-farq"><span class="g1">Pensiya va nafaqa farqi</span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+<div class="acb" id="a-yosh"><div><ul><li>Kamida 20 yil stajli ayollar 54 yoshdan chiqishi mumkin (12¹-⁠modda). Bu 20 yilga faqat ish va xizmat davri kiradi, o‘qish va bola parvarishi ta’tili qo‘shilmaydi.</li><li>Staj 7 yildan kam: pensiya tayinlanmaydi. O‘rniga Ijtimoiy himoya milliy agentligi yoshga doir ijtimoiy nafaqa beradi (erkaklar 65, ayollar 60 yoshda; bolalikdan nogiron farzand onalari 55 yoshda).</li><li>Miqdori: o‘rtacha oylikning 55%, talab qilingan stajdan ortiq har bir to‘liq yil uchun +1% (26, 27-⁠moddalar).</li><li>Pensiyadan ushlab qolishlar (alimentlar, qarzlar) 50 foizdan oshmaydi (65-⁠modda). Pensionerga kamida 715 000 so‘m qoldirish qoidasini Senat 2026-⁠yil 7-⁠avgustda ma’qullagan, lekin 23-⁠dekabr holatiga u Qonun matniga hali kiritilmagan.</li></ul></div></div></div><div class="card lst"><button type="button" class="li" aria-expanded="false" aria-controls="a-farq"><span class="g1">Pensiya va nafaqa farqi</span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
 <div class="acb" id="a-farq"><div><ul>
             <li><b>Pensiya</b> ish staji va ish haqiga qarab hisoblanadi. Uni <b>Pensiya jamg‘armasi</b> tayinlaydi va to‘laydi. Pensiyaning uch turi bor: yoshga doir, nogironlik va boquvchisini yo‘qotganlik.</li>
             <li><b>Ijtimoiy nafaqa</b> pensiya emas. U pensiya uchun zarur staji bo‘lmagan yoki mehnatga layoqatsiz shaxslarga qat’iy miqdorda beriladi. Uni <b>Ijtimoiy himoya milliy agentligi</b> tumandagi «Inson» ijtimoiy xizmatlar markazlari orqali tayinlaydi va to‘laydi (VM 119-⁠son qarori).</li>
@@ -659,39 +666,40 @@ dialog div { display: grid; gap: 9px; }
             <li>Talab qilinadigan staj nogironlik boshlangan yoshga bog‘liq: 23 yoshgacha 2 yil, 56 yoshdan keyin 20 yil (17-⁠modda).</li>
             <li>Staj talab qilinmaydi: ishdagi jarohat, kasb kasalligi yoki 20 yoshgacha nogiron bo‘lgan holatda (17-⁠modda).</li>
             <li>Staj kam bo‘lsa, pensiya mutanosib, lekin eng kam miqdordan kam emas (18, 29-⁠moddalar). Staj umuman bo‘lmasa, pensiya emas, ijtimoiy nafaqa beriladi. 20 yoshgacha (shu jumladan bolalikdan) nogiron bo‘lgan va keyin ishlaganlarga pensiya stajdan qat’i nazar tayinlanadi (17-⁠modda), staj 2 yildan kam bo‘lsa miqdori mutanosib.</li>
+            <li>Pensiya tayinlangandan keyin kamida 1 yil ishlagan bo‘lsangiz, u har ikki yilda bir marta qayta hisoblanadi. Bunda talab qilinadigan staj qayta hisoblash kunidagi yoshga qarab olinadi (49-⁠modda).</li>
             <li>I guruhga va yolg‘iz II guruh nogironlariga ustama: pensiya hisoblash bazaviy miqdorining 75% (28-⁠modda).</li>
           </ul></div></div></div><div class="card lst"><button type="button" class="li" aria-expanded="false" aria-controls="a-boq"><span class="g1">Boquvchisini yo‘qotganlik</span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
 <div class="acb" id="a-boq"><div><ul>
             <li>Boquvchining qaramog‘idagi mehnatga layoqatsiz oila a’zolariga beriladi: 18 yoshgacha bolalar (o‘quvchi va talabalar 23 yoshgacha), pensiya yoshidagi yoki nogironligi bor ota-ona, er (xotin) va boshqalar (19, 20-⁠moddalar).</li>
-            <li>Har bir a’zoga boquvchi o‘rtacha oyligining 30%, kamida eng kam pensiyaning 50%. Chin yetimlarga kamida 100% (26-⁠modda).</li>
+            <li>Har bir a’zoga boquvchi o‘rtacha oyligining 30%, kamida eng kam pensiyaning 50%. Chin yetimlarga va vafot etgan yolg‘iz onaning bolalariga kamida 100% (26-⁠modda). Chin yetimlarga ota va onaning staji ham, ish haqi ham qo‘shib hisoblanadi (VM 592-⁠son nizomi, 99-⁠band).</li>
             <li>Boquvchining talabdan ortiq har bir yil stajiga har bir a’zoga +0,5% (27-⁠modda).</li>
             <li>Ishdagi jarohatdan vafot etgan yoki pensioner bo‘lgan boquvchi uchun staj talab qilinmaydi. Staj kam bo‘lsa, pensiya mutanosib (21, 22-⁠moddalar).</li>
           </ul></div></div></div>
     </article>
     <article class="tp law" data-t="g-staj" data-h="Stajga nimalar kiradi" hidden><div class="card"><ul>
-            <li>Mehnat shartnomasi bo‘yicha ish, harbiy xizmat, ichki ishlar va Milliy gvardiyadagi xizmat; ijtimoiy soliq to‘langan yakka tartibdagi tadbirkorlik va o‘zini o‘zi band qilish. 2026-⁠yil 1-⁠oktabrdan o‘zini o‘zi band qilganlar uchun belgilangan ijtimoiy soliqni to‘lagan shaxsga yiliga 1 yil staj avtomatik hisoblanadi (PQ-⁠355).</li>
-            <li>Bolani 3 yoshgacha parvarishlash ta’tili (jami ko‘pi bilan 6 yil), kunduzgi ta’limda o‘qish, I guruh nogironi, nogiron bola yoki 80 yoshdan oshgan keksani parvarishlash. Bu davrlar umumiy ish staji kamida 7 yil bo‘lsagina hisobga olinadi.</li>
-            <li>Yoshga doir pensiya tayinlangandan keyin ishlangan vaqt shu pensiya uchun stajga qo‘shilmaydi.</li>
+            <li>Mehnat shartnomasi bo‘yicha ish, harbiy xizmat, ichki ishlar va Milliy gvardiyadagi xizmat; ijtimoiy soliq to‘langan yakka tartibdagi tadbirkorlik va o‘zini o‘zi band qilish. 2026-⁠yil 1-⁠oktabrdan fuqarolik-huquqiy shartnoma (masalan, pudrat) asosida ishlagan shaxs o‘zini o‘zi band qilganlar uchun belgilangan miqdorda ijtimoiy soliq to‘lasa, unga 1 yil staj avtomatik hisoblanadi (PQ-⁠355, 5-⁠band).</li>
+            <li>Bolani 3 yoshgacha parvarishlash ta’tili (jami ko‘pi bilan 6 yil), oliy ta’limda kunduzgi o‘qish, I guruh nogironi, nogiron bola yoki 80 yoshdan oshgan keksani parvarishlash. Yoshga doir pensiyada bu davrlar ish staji kamida 7 yil bo‘lsagina hisobga olinadi. Nogironlik va boquvchisini yo‘qotganlik pensiyasida 7 yil sharti yo‘q.</li>
+            <li>Yoshga doir pensiya tayinlangandan keyin ishlangan vaqt shu pensiya uchun stajga qo‘shilmaydi. Arizasiz tayinlangan pensiyani 10 kun ichida rad etib, ishlashni davom ettirganlarda qo‘shiladi (37 va 43¹-⁠moddalar).</li>
           </ul></div><p class="tx end">Asos: Qonunning 37-⁠moddasi.</p>
     </article>
     <article class="tp law" data-t="r-miqdor" data-h="Bugungi miqdorlar" hidden><p class="tx">Hisoblagich shu miqdorlar bilan ishlaydi. Holat: 2026-⁠yil dekabr.</p><div id="todayList"></div><div class="card lst"><button type="button" class="li" aria-expanded="false" aria-controls="d-jadval"><span class="g1">Bazaviy miqdorlar jadvali</span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
-<div class="acb" id="d-jadval"><div><p>Eski oyliklarni bugungi qiymatga keltirishda qo‘llanadigan pensiyani hisoblashning bazaviy miqdorlari. 2021-⁠yil avgustgacha: Pensiya jamg‘armasining rasmiy jadvali (ish haqining yakka tartibdagi koeffitsienti nizomi, 1-⁠ilova). 2021-⁠yil sentabrdan: Prezident farmonlari (PF-⁠6279, PF-⁠128, PF-⁠45, PF-⁠196, PF-⁠108, PF-⁠91, PF-⁠115). Bu qiymatlar haqiqiy pensiya xabarnomasi bilan tekshirilgan.</p>
+<div class="acb" id="d-jadval"><div><p>Eski oyliklarni bugungi qiymatga keltirishda qo‘llanadigan pensiyani hisoblashning bazaviy miqdorlari. 2023-⁠yil noyabrgacha: ish haqining yakka tartibdagi koeffitsientlari nizomi, 1-⁠ilova (VM 592-⁠son qarori). 2023-⁠yil dekabrdan: Prezident farmonlari (PF-⁠196, PF-⁠108, PF-⁠91, PF-⁠115). Oxirgi yillardagi qiymatlar haqiqiy pensiya xabarnomasi bilan ham tekshirilgan. Jamg‘arma saytidagi jadvalda 2020-⁠yildan keyingi qatorlarda boshqa ko‘rsatkich (BHM) turibdi, shuning uchun qonun hujjatlari matni olindi.</p>
             <table class="param" id="baseTable"></table></div></div></div>
     </article>
     <article class="tp law" data-t="d-hisob" data-h="Hisob qanday ishlaydi" hidden><div class="card"><p><b>1. O‘rtacha oylik.</b> Har bir oylik o‘sha oydagi bazaviy miqdorga bo‘linadi (yakka tartibdagi koeffitsient). Koeffitsient oxirgi 12 oyning o‘rtacha bazaviy miqdoriga ko‘paytiriladi. Shu tariqa eski oyliklar bugungi qiymatga keltiriladi.</p>
-            <p><b>2. Chegara.</b> O‘rtacha oylik 12 × pensiya hisoblash bazaviy miqdoridan (6 048 000 so‘m) oshsa, chegaragacha qismi olinadi.</p>
+            <p><b>2. Chegara.</b> O‘rtacha oylik 12 × pensiya hisoblash bazaviy miqdoridan (6 048 000 so‘m) oshsa, chegaragacha qismi olinadi. Bazaviy miqdordan (504 000 so‘m) kam bo‘lsa yoki ish haqi hujjatlari to‘liq topilmasa, 504 000 so‘m olinadi (31-⁠modda).</p>
             <p><b>3. Yoshga doir va nogironlik pensiyasi.</b> 55% × o‘rtacha oylik + talab qilingan stajdan ortiq har bir to‘liq yil uchun 1%. Staj yetmasa: 55% × oylik × (staj ÷ talab qilingan staj).</p>
             <p><b>4. Boquvchisini yo‘qotganlik pensiyasi.</b> Har bir oila a’zosiga 30% × boquvchining o‘rtacha oyligi.</p>
             <p><b>5. Eng kam miqdor.</b> Natija eng kam pensiyadan past bo‘lsa, eng kam miqdorgacha to‘ldiriladi.</p>
             <p><b>6. Ustama va karta.</b> Faxriy unvon ustamasi qo‘shiladi, pensiyani kartaga olganda jami summaga 1% qo‘shiladi.</p>
             <p><b>7. Ijtimoiy nafaqa.</b> Pensiya tayinlanmaydigan holatlarda qat’iy miqdordagi nafaqa ko‘rsatiladi. U pensiya emas, uni Ijtimoiy himoya milliy agentligi to‘laydi. Hisoblagich nafaqaga karta qo‘shimchasi va unvon ustamasini qo‘shmaydi.</p>
             <p>Nogironlik pensiyasi va boquvchisini yo‘qotganlik pensiyasi uchun talab qilingan staj (yoshga qarab): 23 yoshgacha 2 yil, 23–26: 3, 26–31: 5, 31–36: 7, 36–41: 9, 41–46: 11, 46–51: 14, 51–56: 17, 56 va undan katta: 20 yil.</p></div><div class="card lst"><button type="button" class="li" aria-expanded="false" aria-controls="d-taxmin"><span class="g1">Hisobga olinmagan va taxminiy joylar</span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
-<div class="acb" id="d-taxmin"><div><p>Harbiy xizmatchilar pensiyasi (alohida qonun), urush qatnashchilari va boshqa toifalar ustamalari (28-⁠modda), yoshga doir pensiya oluvchi I guruh va yolg‘iz II guruh nogironlariga 28-⁠moddadagi ustama, uchuvchi, artist, sportchi, pedagog va tibbiyot xodimlarining maxsus toifalari, mintaqaviy koeffitsientlar (33-⁠modda).</p>
+<div class="acb" id="d-taxmin"><div><p>Harbiy xizmatchilar pensiyasi (alohida qonun), urush qatnashchilari va boshqa toifalar ustamalari (28-⁠modda), 100 yoshga to‘lganlarga qo‘shimcha to‘lov, yoshga doir pensiya oluvchi I guruh va yolg‘iz II guruh nogironlariga 28-⁠moddadagi ustama, uchuvchi, artist, sportchi, pedagog va tibbiyot xodimlarining maxsus toifalari, mintaqaviy koeffitsientlar (33-⁠modda).</p>
             <p>«Eng yaxshi 5 yil» hisobida yil ichidagi oylar uchun o‘sha yilning o‘rtacha bazaviy miqdori olinadi. Jamg‘arma esa har bir oyni alohida hisoblaydi.</p>
             <p>Taxminiy olingan joylar: boquvchi pensioner yoki ishdagi jarohatdan vafot etganda ortiqcha staj 17-⁠moddadagi yosh jadvali bo‘yicha hisoblandi; ishdagi jarohatda ham ortiqcha staj shu jadvaldan hisoblandi.</p>
             <p>Ilgari ba’zi manbalarda 5 va undan ko‘p bola tuqqan onalar uchun erta pensiya ko‘rsatilgan. Amaldagi Qonun matnida bu band yo‘q, shuning uchun hisoblagichga kiritilmadi.</p></div></div></div>
     </article>
-    <article class="tp law" data-t="d-islohot" data-h="Pensiya islohoti" hidden><div class="card"><p><b>Hali qabul qilinmagan (loyiha).</b> “Aholi farovonligini ta’minlash va pensiya ta’minoti tizimini isloh qilish chora-tadbirlari to‘g‘risida”gi Prezident farmoni loyihasi (ID-⁠10855) 2026-⁠yil 15–30-⁠sentabrda jamoatchilik muhokamasida bo‘ldi. 2026-⁠yil 22-⁠dekabr holatiga ko‘ra imzolangani haqida ma’lumot topilmadi. Loyihadagi takliflar:</p>
+    <article class="tp law" data-t="d-islohot" data-h="Pensiya islohoti" hidden><div class="card"><p><b>Hali qabul qilinmagan (loyiha).</b> “Aholi farovonligini ta’minlash va pensiya ta’minoti tizimini isloh qilish chora-tadbirlari to‘g‘risida”gi Prezident farmoni loyihasi (ID-⁠10855) 2026-⁠yil 15–30-⁠sentabrda jamoatchilik muhokamasida bo‘ldi. 2026-⁠yil 23-⁠dekabr holatiga ko‘ra imzolangani haqida ma’lumot topilmadi. Loyihadagi takliflar:</p>
             <ul style="margin:8px 0 14px">
               <li>2028-⁠yildan pensiya yoshini har yili 3 oyga oshirib, 2039-⁠yilda erkaklar uchun 63, ayollar uchun 58 yoshga yetkazish;</li>
               <li>2027-⁠yildan 20 yil stajli ayollarning 54 yoshdan chiqish huquqini bekor qilish;</li>
@@ -704,8 +712,9 @@ dialog div { display: grid; gap: 9px; }
             <p><b>2026-⁠yilda qabul qilingan va hisobga olingan hujjatlar:</b></p>
             <ul style="margin:8px 0 14px">
               <li>PF-⁠115 farmoni (23.06.2026): 1-⁠iyuldan pensiya va nafaqalar 7 foizga oshirildi. Hisoblagichdagi barcha miqdorlar shu farmondan olingan.</li>
-              <li>Qonunga o‘zgartirishlar (Senat 7-⁠avgustda ma’qulladi): nogironlik pensiyasi proaktiv tayinlanadi va avtomatik qayta hisoblanadi; ushlab qolishlar pensiyaning 50 foizidan oshmaydi, pensionerga kamida 715 000 so‘m qoladi.</li>
-              <li>PQ-⁠355 qarori (28.09.2026): 1-⁠noyabrdan ishdan bo‘shatilganlarga 2 yil oldin pensiya proaktiv tayinlanadi; 1-⁠oktabrdan o‘zini o‘zi band qilganlar uchun belgilangan ijtimoiy soliqni to‘lagan shaxsga 1 yillik staj avtomatik hisoblanadi; 1-⁠dekabrdan pensiyaning boshqa turiga onlayn o‘tish mumkin, yangi pensiya kichik bo‘lsa, avvalgisi saqlanadi.</li>
+              <li>Qonunga o‘zgartirishlar (Senat 7-⁠avgustda ma’qulladi, 23-⁠dekabr holatiga Qonun matniga hali kiritilmagan): nogironlik pensiyasi arizasiz tayinlanadi va avtomatik qayta hisoblanadi; ushlab qolishlardan keyin pensionerga kamida 715 000 so‘m qoladi.</li>
+              <li>PQ-⁠355 qarori (28.09.2026): 1-⁠noyabrdan ishdan bo‘shatilganlarga 2 yil oldin pensiya proaktiv tayinlanadi; 1-⁠oktabrdan fuqarolik-huquqiy shartnoma asosida ishlagan shaxs o‘zini o‘zi band qilganlar uchun belgilangan ijtimoiy soliqni to‘lasa, 1 yillik staj avtomatik hisoblanadi; 1-⁠dekabrdan pensiyaning boshqa turiga onlayn o‘tish mumkin, yangi pensiya kichik bo‘lsa, avvalgisi saqlanadi.</li>
+              <li>PQ-⁠355 qarori bo‘yicha 2027-⁠yil 1-⁠yanvardan: boquvchisini yo‘qotganlik pensiyasi arizasiz tayinlanadi; rasmiy daromadi bor shaxs ishlamaydigan oila a’zolarining staji uchun har oy eng kam ish haqining 12 foizi (hozir 163 200 so‘m) miqdorida ixtiyoriy ijtimoiy soliq to‘lashi mumkin; Pensiya jamg‘armasi fuqarolardan qog‘oz hujjat qabul qilmaydi.</li>
               <li>Vazirlar Mahkamasining 576-⁠son qarori (19.10.2026): oktabr–dekabrda Andijon, Samarqand, Xorazm va Sirdaryo viloyatlarida pensiya xizmatlarini arizasiz ko‘rsatish sinovdan o‘tkaziladi (nogironlik guruhi o‘zgarganda qayta hisoblash va boshqalar).</li>
             </ul>
             <p><b>Xizmat ko‘rsatishdagi o‘zgarishlar:</b></p>
@@ -727,9 +736,9 @@ dialog div { display: grid; gap: 9px; }
               <li><a href="https://lex.uz/docs/-1976988" target="_blank" rel="noopener">2337-⁠son yo‘riqnoma: imtiyozli pensiya ro‘yxatlarini qo‘llash tartibi</a></li>
               <li><a href="https://lex.uz/ru/docs/-1297848" target="_blank" rel="noopener">Vazirlar Mahkamasining 2-⁠son qarori, 03.01.2008: faxriy unvon egalariga to‘lovlar</a></li>
               <li><a href="https://president.uz/oz/lists/view/5113" target="_blank" rel="noopener">Prezident qarori (2022): kartaga oluvchilarga 1% qo‘shimcha</a></li>
-              <li><a href="https://lex.uz/docs/-6236060" target="_blank" rel="noopener">VM 592-⁠son qarori, 13.10.2022: Davlat pensiyalarini tayinlash va to‘lash tartibi to‘g‘risidagi nizom (41-⁠band: xorijda ishlaganlar)</a></li>
+              <li><a href="https://lex.uz/docs/-6236060" target="_blank" rel="noopener">VM 592-⁠son qarori, 13.10.2022: Davlat pensiyalarini tayinlash va to‘lash tartibi to‘g‘risidagi nizom (41-⁠band: xorijda ishlaganlar; 1¹-⁠ilova: koeffitsient va bazaviy miqdorlar)</a></li>
               <li><a href="https://gov.uz/oz/advice/64/document/1884" target="_blank" rel="noopener">Davlat xizmatlari: ish staji bo‘lmaganlar va mehnatga layoqatsizlarga nafaqalar (VM 119-⁠son qarori asosida)</a></li>
-              <li><a href="https://gov.uz/oz/pj/news/view/226187" target="_blank" rel="noopener">PQ-⁠355, 28.09.2026: pensiya xizmatlarini raqamlashtirish (Pensiya jamg‘armasi xabari)</a></li>
+              <li><a href="https://lex.uz/uz/docs/8515087" target="_blank" rel="noopener">Prezident qarori PQ-⁠355, 28.09.2026: pensiya xizmatlarini raqamlashtirish, staj va ixtiyoriy ijtimoiy soliq</a></li>
             </ul>
             <p style="margin-top:10px"><b>Islohot va 2026-⁠yil o‘zgarishlari</b></p>
             <ul class="srclist">
@@ -748,7 +757,7 @@ dialog div { display: grid; gap: 9px; }
               <li><a href="https://www.gazeta.uz/oz/2026/11/02/length-of-service/" target="_blank" rel="noopener">Gazeta.uz: xorijdagi ish stajini tan olish, Rossiya bilan muzokaralar (02.11.2026)</a></li>
               <li><a href="https://www.spot.uz/oz/2026/09/26/labor-migrants" target="_blank" rel="noopener">Spot.uz: migrantlar uchun ixtiyoriy ijtimoiy soliq, 3 yillik muddat (26.09.2026)</a></li>
               <li><a href="https://gov.uz/oz/pj/news/view/183000" target="_blank" rel="noopener">Pensiya jamg‘armasi: PF-⁠115 farmoni, 2026-⁠yil 1-⁠iyuldan miqdorlar</a></li>
-              <li><a href="https://gov.uz/oz/pj/sections/view/2061" target="_blank" rel="noopener">Pensiya jamg‘armasi: yakka tartibdagi koeffitsient va bazaviy miqdorlar</a></li>
+              <li><a href="https://gov.uz/oz/pj/sections/view/2061" target="_blank" rel="noopener">Pensiya jamg‘armasi: yakka tartibdagi koeffitsient haqida</a></li>
               <li><a href="https://gov.uz/oz/advice/64/document/248" target="_blank" rel="noopener">Davlat xizmatlari: boquvchisini yo‘qotganlik pensiyasi</a></li>
               <li><a href="https://gov.uz/oz/advice/NaN/document/205" target="_blank" rel="noopener">Davlat xizmatlari: yoshga doir pensiya tayinlash</a></li>
               <li><a href="https://www.spot.uz/oz/2026/06/24/pensions" target="_blank" rel="noopener">Spot.uz: 1-⁠iyuldan nafaqa va pensiyalar miqdori</a></li>
@@ -806,11 +815,10 @@ const PRIV = {
 };
 
 // Pensiyani hisoblashning bazaviy miqdori tarixi [yil, oy, miqdor].
-// 2000-08 … 2021-08: Pensiya jamg'armasi, IKZ nizomi 1-ilovasi (gov.uz/oz/pj/sections/view/2061).
-// 2021-09 dan: Prezident farmonlari (PF-6279 289 000, PF-128 324 000, PF-45 347 000, PF-196 372 000,
-// PF-108 428 000, PF-91 471 000, PF-115 504 000). Jamg'arma sahifasidagi 2021-09 dan keyingi qatorlar BHM ni
-// ko'rsatadi va haqiqiy xabarnoma bilan mos kelmaydi (−106 006 so'm); farmondagi PHBM bilan 2026-03 xabarnomasi
-// tiyinigacha (−0,07) takrorlandi.
+// 2000-08 … 2023-04: VM 592-son qarori, ish haqining yakka tartibdagi koeffitsientlari nizomi 1-ilovasi (lex.uz/docs/-6236060).
+// 2023-12 dan: Prezident farmonlari (PF-196 372 000, PF-108 428 000, PF-91 471 000, PF-115 504 000).
+// Jamg'arma sahifasidagi (gov.uz/oz/pj/sections/view/2061) 2020-02 dan keyingi qatorlar BHM ni ko'rsatadi, shuning uchun olinmadi.
+// Tekshiruv: 2026-03 dagi haqiqiy xabarnoma shu qiymatlar bilan tiyinigacha (−0,07) takrorlandi.
 const BASES = [
   [2000,8,2450],[2001,8,3430],[2002,4,3945],[2002,8,4535],[2003,5,5440],[2004,8,6530],
   [2005,5,7835],[2005,10,9400],[2006,7,10800],[2006,11,12420],[2007,8,15525],[2007,11,17077.5],[2007,12,18630],
@@ -818,7 +826,7 @@ const BASES = [
   [2010,8,45215],[2010,12,49735],[2011,8,57200],[2011,12,62920],[2012,8,72355],[2012,12,79590],
   [2013,8,85560],[2013,9,91530],[2013,12,93817.5],[2014,1,96105],[2014,9,107635],[2014,12,113017.5],
   [2015,1,118400],[2015,9,130240],[2016,10,149775],[2017,12,172240],[2018,7,178270],[2018,8,184300],
-  [2018,11,202730],[2019,8,223000],[2021,9,289000],[2022,5,324000],[2023,4,347000],
+  [2018,11,202730],[2019,8,223000],[2020,2,238610],[2020,9,262470],[2021,9,289000],[2022,5,324000],[2023,4,347000],
   [2023,12,372000],[2024,9,428000],[2025,7,471000],[2026,7,504000]
 ];
 function baseAt(y, m) { const k = y * 12 + (m - 1); let v = BASES[0][2]; for (const [by, bm, bv] of BASES) { if (by * 12 + (bm - 1) <= k) v = bv; else break; } return v; }
@@ -888,7 +896,7 @@ function ageTopup(core, full) {
 
 function calc(s) {
   const months = Math.max(0, Math.floor(s.stajM));
-  const eff = Math.min(Math.max(0, s.salary), CAP);
+  const eff = s.salary > 0 ? Math.min(Math.max(PHBM, s.salary), CAP) : 0; // 31-modda: PHBM dan kam emas, 12 × PHBM dan ko'p emas
   const r = { kind: 'pension', pill: '', total: 0, parts: [], checks: [], notes: [], eff, capped: s.salary > CAP, months };
   const P = (label, value, cls, note) => { if (value > 0.5) r.parts.push({ label, value, cls, note }); };
   const sum = () => r.parts.reduce((a, p) => a + p.value, 0);
@@ -1024,6 +1032,7 @@ function calc(s) {
   if (titleK) P('Faxriy unvon ustamasi', titleK * BHM, 's4', dec(titleK) + ' × BHM (' + fmt(BHM) + ')');
   if (s.card) P('Kartaga olganda +1%', sum() * CARD_PCT, 's5');
   r.total = sum();
+  if (s.salary < PHBM) r.notes.push('O‘rtacha oylik pensiyani hisoblashning bazaviy miqdoridan kam bo‘lgani uchun hisobda ' + som(PHBM) + ' olindi (31-modda).');
   if (r.capped) r.notes.push('O‘rtacha oylik chegaradan oshgani uchun hisobda ' + som(CAP) + ' olindi (31-modda).');
   return r;
 }
@@ -1122,20 +1131,22 @@ function stajCap(s) {
   }
   if (!c.length) return null;
   const [m, k, age] = c.reduce((a, b) => (b[0] < a[0] ? b : a)), one = Math.max(0, m - WORK_AGE * 12);
-  // Qonun 38-⁠modda: ayrim davrlar 1,5, 2 yoki 3 hissa hisoblanadi, shuning uchun eng ko'pi uch baravar
-  return { k, age, one, max: Math.min(STAJ_MAX, s.multi ? one * 3 : one) };
+  // Qonun 38-⁠modda: ayrim davrlar 1,5, 2 yoki 3 hissa hisoblanadi, shuning uchun eng ko'pi uch baravar.
+  // 37-⁠modda: chin yetimga ota va onaning staji qo'shiladi, shuning uchun ikki baravar
+  const two = s.type === 'surv' && s.orphan ? 2 : 1;
+  return { k, age, one: one * two, two, max: Math.min(STAJ_MAX, one * two * (s.multi ? 3 : 1)) };
 }
 function capText(s, c) {
   const my = { on: $('onset').dataset.my, de: $('deathAge').dataset.my }[c.k], end = my ? ', ' : ' deb olindi, ';
   const head = c.k === 'on' ? 'Nogironlik ' + c.age + ' yoshda belgilangan' + end + 'shu paytgacha staj' : c.k === 'de' ? 'Boquvchi ' + c.age + ' yoshda vafot etgan' + end + 'staji' : c.age + ' yoshda staj';
-  return head + (c.one ? ' ko‘pi bilan ' + stajText(c.max).replace(/ /g, NB) + ' bo‘lishi mumkin (' + (s.multi ? 'uch hissa hisoblanganda ham' : WORK_AGE + NB + 'yoshdan hisoblaganda') + ')' : ' bo‘lishi mumkin emas');
+  return head + (c.one ? ' ko‘pi bilan ' + stajText(c.max).replace(/ /g, NB) + ' bo‘lishi mumkin (' + (s.multi ? 'uch hissa hisoblanganda ham' : (c.two > 1 ? 'ikkala ota-onaniki qo‘shilganda, ' : '') + WORK_AGE + NB + 'yoshdan hisoblaganda') + ')' : ' bo‘lishi mumkin emas');
 }
 // [qaysi maydon, qisqa sabab, to'liq gap]
 function conflict(s) {
   if (s.badY) return ['birth', 'Tug‘ilgan yilni tekshiring', 'Tug‘ilgan yilni tekshiring: 4 ta raqam, masalan, 1985. Bilmasangiz, bo‘sh qoldiring'];
   if (s.type === 'dis' && s.cause !== 'child' && s.onset > s.curAge) return ['birth', 'Nogironlik yoshini tekshiring', 'Nogironlik belgilangan yosh (' + s.onset + ') hozirgi yoshingizdan (' + s.curAge + ') katta bo‘lishi mumkin emas. Tug‘ilgan yilni yoki ' + (isDesk() ? 'yuqoridagi' : 'oldingi savoldagi') + ' yoshni tekshiring'];
   const c = stajCap(s);
-  if (c && s.stajM > c.max) return ['staj', c.k === 'de' ? 'Staj boquvchining yoshiga to‘g‘ri kelmaydi' : 'Staj yoshga to‘g‘ri kelmaydi', capText(s, c) + '. Stajni yoki ' + (c.k === 'age' ? 'tug‘ilgan yilni' : (isDesk() ? 'yuqoridagi' : 'oldingi savoldagi') + ' yoshni') + ' tekshiring'];
+  if (c && s.stajM > c.max) return ['staj', c.k === 'de' ? 'Staj boquvchining yoshiga to‘g‘ri kelmaydi' : 'Staj yoshga to‘g‘ri kelmaydi', capText(s, c) + '. Stajni yoki ' + (c.k === 'age' ? 'tug‘ilgan yilni' : (isDesk() ? 'yuqoridagi' : 'oldingi savoldagi') + ' yoshni') + ' tekshiring' + (c.k === 'on' ? '. Pensiya tayinlangandan keyin ham ishlagan bo‘lsangiz, o‘sha yosh o‘rniga hozirgi yoshingizni yozing: qayta hisoblashda talab shu yoshga qarab olinadi (49-⁠modda)' : '')];
   if (s.type === 'priv' && PRIV[s.priv][s.sex].special && s.special * 12 > s.stajM) return ['staj', 'Maxsus staj umumiy stajdan ko‘p', 'Maxsus staj (' + dec(s.special) + ' yil) umumiy stajdan (' + stajText(s.stajM).replace(/^0$/, '0 yil') + ') ko‘p bo‘lishi mumkin emas. Umumiy stajni yoki ' + (isDesk() ? 'yuqoridagi' : 'oldingi savoldagi') + ' maxsus stajni tekshiring'];
   return null;
 }
@@ -1144,6 +1155,7 @@ function solve(s, q) {
   const r = calc(s), bad = conflict(q || s), c = stajCap(q || s);
   if (bad) return Object.assign(r, { kind: 'conflict', pill: 'Ma’lumotni tekshiring', total: 0, parts: [], notes: [], alt: null, bad, checks: [{ st: 'warn', t: bad[2] }] });
   r.checks = r.checks.filter((x) => !/nisbatan juda katta/.test(x.t));
+  if (c && c.two > 1 && s.stajM > c.one / 2 && s.stajM <= c.one) r.checks.push({ st: 'warn', t: 'Ota va onaning staji qo‘shilgan deb olindi (37-⁠modda, chin yetimlar uchun)' });
   if (c && s.stajM > c.one) r.checks.push({ st: 'warn', t: 'Staj bir necha hissa hisoblangan deb olindi (38-⁠modda). Buni Pensiya jamg‘armasi hujjatlaringiz bo‘yicha tasdiqlaydi' });
   return r;
 }
@@ -1211,10 +1223,10 @@ function render() {
   $('disTabBox').hidden = s.cause === 'injury';
   if (T === 'dis') drawDisTab(s);
   $('deathHint').textContent = (s.scause === 'general' ? 'Shu yoshda ' + disRequired(s.deathAge) + ' yil staj talab qilinadi.' : 'Staj talab qilinmaydi.') + ' Undan ortiq har bir yil har bir a’zoning pensiyasiga 0,5% qo‘shadi.';
-  $('stajHint').textContent = T === 'priv' ? 'Bu toifa uchun umumiy staj kamida ' + pr.total + ' yil bo‘lishi kerak.' : T === 'dis' ? (s.cause === 'injury' ? 'Ishdagi jarohatda staj talab qilinmaydi, lekin ish haqi hisobga olinadi.' : 'Nogironlik belgilangan paytgacha bo‘lgan staj.') : T === 'surv' ? (s.scause === 'general' ? 'Vafot etgan kunigacha bo‘lgan staji.' : 'Bu holda staj talab qilinmaydi, lekin pensiya boquvchining ish haqidan hisoblanadi.') : '';
+  $('stajHint').textContent = T === 'priv' ? 'Bu toifa uchun umumiy staj kamida ' + pr.total + ' yil bo‘lishi kerak.' : T === 'dis' ? (s.cause === 'injury' ? 'Ishdagi jarohatda staj talab qilinmaydi, lekin ish haqi hisobga olinadi.' : 'Nogironlik belgilangan paytgacha bo‘lgan staj.') : T === 'surv' ? (s.scause === 'general' ? (s.orphan ? 'Ota-onaning ikkalasi vafot etgan bo‘lsa, ikkalasining stajini qo‘shib yozing.' : 'Vafot etgan kunigacha bo‘lgan staji.') : 'Bu holda staj talab qilinmaydi, lekin pensiya boquvchining ish haqidan hisoblanadi.') : '';
   $('birthHint').textContent = T === 'dis' ? 'Staj va nogironlik yoshini tekshirish uchun kerak. Xohlamasangiz, bo‘sh qoldiring.' : 'Pensiyaga qachon chiqishingizni shu orqali hisoblaymiz. Bilmasangiz, bo‘sh qoldiring.';
   const over = s.salary > CAP;
-  $('salaryHint').textContent = over ? 'Hisobga olinadigan eng yuqori chegara ' + som(CAP) + '. Undan oshgan qismi hisoblanmaydi.' : 'Soliq ushlanmasdan oldingi summa. So‘nggi 10 yildagi eng yaxshi ketma-ket 5 yil olinadi.';
+  $('salaryHint').textContent = over ? 'Hisobga olinadigan eng yuqori chegara ' + som(CAP) + '. Undan oshgan qismi hisoblanmaydi.' : T === 'surv' && s.orphan ? 'Soliq ushlanmasdan oldingi summa. Ota-onaning ikkalasi vafot etgan bo‘lsa, o‘rtacha oyliklarini qo‘shib yozing.' : 'Soliq ushlanmasdan oldingi summa. So‘nggi 10 yildagi eng yaxshi ketma-ket 5 yil olinadi.';
   $('salaryHint').classList.toggle('warn', over);
   $('titleNow').textContent = TITLE.find((t) => t[0] === s.titleK)[1];
 
@@ -1259,7 +1271,7 @@ function render() {
   // Summa chiqmasa, sababi va umumiy tartibdagi miqdor darhol ko'rinadi
   let msg = '';
   if (bad) msg = '<p class="tx">' + nb(bad[2]) + '.</p>';
-  else if (r.kind === 'empty') msg = '<p class="tx">Hisoblash uchun o‘rtacha oylik ish haqini yozing.</p>';
+  else if (r.kind === 'empty') msg = '<p class="tx">Hisoblash uchun o‘rtacha oylik ish haqini yozing. Ish haqi hujjatlari topilmasa, ' + som(PHBM) + ' yozing: bunday holda qonun shu bazaviy miqdordan hisoblaydi (' + nb('31-⁠modda') + ').</p>';
   else if (r.kind === 'none') msg = '<p class="tx">' + nb(r.checks[0].t) + '.</p>';
   else if (r.kind === 'ineligible') msg = notes.map((t) => '<p class="tx">' + nb(t) + '</p>').join('') + (r.alt && r.alt.total ? '<div class="kv" style="margin-top:6px;padding-bottom:0"><span>' + (r.alt.kind === 'allowance' ? 'Ijtimoiy nafaqa' : 'Umumiy tartibda') + '</span><b>' + som(r.alt.total) + '</b></div>' : r.notes.length ? '' : '<p class="tx">Bu imtiyoz faqat ayollar uchun.</p>');
   $('msg').hidden = !msg; $('msg').innerHTML = msg;

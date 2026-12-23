@@ -11,3 +11,5 @@ Instagram: [@fintahlil.uz](https://instagram.com/fintahlil.uz) · Telegram: [@fi
 ## Texnik eslatma
 
 Sahifada Content-Security-Policy bor: faqat sahifadagi o‘z skriptining SHA-256 xeshiga ruxsat berilgan. `<script>` ichidagi kod o‘zgartirilsa, `<meta http-equiv="Content-Security-Policy">` dagi `sha256-...` qiymatini yangilash shart, aks holda hisoblagich ishlamay qoladi.
+
+Manrope shrifti saytning o‘zida, `fonts/` papkasida (SIL Open Font License, `fonts/OFL.txt`). Sahifa tashqi serverga so‘rov yubormaydi.
