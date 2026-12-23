@@ -2,7 +2,7 @@
 <html lang="uz" data-theme="light">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-nwz4Md6RiffX7ZnOKFUvxVR7yU11wsML3OZIy/96RBc='; style-src 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'none'; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-55d0gx6/DHtohqdfw/cXk/2s85ZaKQqr2xkungEsJTg='; style-src 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'none'; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>FinTahlil.uz pensiya hisoblagichi</title>
@@ -1532,7 +1532,9 @@ const headGeo = (W, H) => {
   const big = H > 230, k = big ? .33 : .32, Z = big ? 80 : 63, B = H - Z;
   return { m: true, k, B, Z, sr: big ? 30 : 24, x0: -560, w: big ? 20 : 17, sx: .72, rise: big ? 0 : 8, p0: .09, p1: .02, P: [[-.05, .62], [.16, .6], [.42, .3], [.66, .62], [.88, .32], [1.06, .5]] };
 };
-const SCENES = { wizard: makeScene($('wzSc'), headGeo), result: makeScene($('rsSc'), headGeo) };
+// Natijada pensiya turi ham yozilgani uchun summa pastroqda turadi: tog'lar unga tegmasligi uchun kichikroq
+const resGeo = (W, H) => { const g = headGeo(W, H); return isDesk() ? g : Object.assign(g, { k: g.k * .9 }); };
+const SCENES = { wizard: makeScene($('wzSc'), headGeo), result: makeScene($('rsSc'), resGeo) };
 // Hisob har yangilanganda tepadagi raqam va yo'l ham yuradi
 function live(shown, s) {
   const n = shown > 0 ? shown : null;
