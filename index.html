@@ -2,7 +2,7 @@
 <html lang="uz" data-theme="light">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-0212F+ROHQbMUEuXhLFzHDvhsgAMeMkeQ3U4/uVlTSo='; style-src 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'none'; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-nwz4Md6RiffX7ZnOKFUvxVR7yU11wsML3OZIy/96RBc='; style-src 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'none'; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>FinTahlil.uz pensiya hisoblagichi</title>
@@ -1551,7 +1551,7 @@ const PM = (() => {
   let auto = 0, seen = false, mine = false, plan = { x: FROM, y: TO, n: TO - FROM };
   const S = makeScene($('pmSc'), (W, H) => {
     const cap = document.querySelector('.in1'), sb = cap.offsetTop + cap.offsetHeight, Y = Math.max(sb + 34, document.querySelector('.pm-f').offsetTop - Math.max(18, H * .045)), room = Y - sb;
-    const k = clamp(room / 265, .2, W > 600 ? .95 : .62);
+    const k = clamp(room / 265, .125, W > 600 ? .95 : .62);
     return { m: W < 900, k, B: Y, Z: 0, sr: clamp(room * .27, 13, W > 600 ? 62 : 42), x0: -560, w: 0, sx: .6, rise: room * .84, p0: 0, p1: 0, P: null };
   });
   const ageM = () => { const s = readState(); return s.birthY ? NOW_YM - s.birthY * 12 - s.birthM + 1 : 0; };
@@ -1613,7 +1613,9 @@ const PM = (() => {
   const fit = () => { if (view() === 'start') { S.build(true); show(); } };
   window.addEventListener('resize', fit);
   // Tepadagi yozuv balandligi keyin o'zgarsa (shrift, uzun izoh, brauzerdagi harf kattaligi), manzara ustiga chiqib qolmaydi
-  if (window.ResizeObserver) { let h = 0; new ResizeObserver(() => { const n = document.querySelector('.in1').offsetHeight; if (h && n && n !== h && !isDesk() && seen) S.build(true); if (n) h = n; }).observe(document.querySelector('.in1')); }
+  let t0 = -1e4;
+  const refit = () => { if (seen && view() === 'start' && !isDesk()) S.build(calm() || performance.now() - t0 > 900); };
+  if (window.ResizeObserver) { const o = new ResizeObserver(refit); ['.in1', '.pm-f'].forEach((q) => o.observe(document.querySelector(q))); }
   function stop() { if (auto) { auto = 0; B.value = TO; apply(); } S.stop(); }
   function start() {
     if (isDesk()) { stop(); return; }
@@ -1622,8 +1624,8 @@ const PM = (() => {
     if (calm() || !plan) { pull(); S.build(true); show(); return; }
     B.value = FROM; apply(); S.cur = 0; auto = performance.now() + 900; S.build(false); S.run();
     // Shrift yuklangach balandliklar o'zgarsa, chizma joyiga moslanadi
-    const t0 = performance.now();
-    if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { if (view() === 'start') S.build(performance.now() - t0 > 900); });
+    t0 = performance.now();
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(refit);
   }
   // Savollardan qaytganda birinchi ekran o'sha stajni va haqiqiy yoshni ko'rsatadi
   function pull() {
