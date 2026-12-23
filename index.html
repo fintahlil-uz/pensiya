@@ -2,7 +2,7 @@
 <html lang="uz" data-theme="light">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-/NBgn0TFekPG1tQF/0LWMhBGVRh3B8WPftm2M4A1QxE='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'none'; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-4lvgup7W5aWw9Bgykgt+yBb1A91FvGe7gkHW5gMkYTY='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'none'; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>FinTahlil.uz pensiya hisoblagichi</title>
@@ -1170,7 +1170,17 @@ function render() {
   $('titleNow').textContent = TITLE.find((t) => t[0] === s.titleK)[1];
 
   // Hisob
-  const r = calc(s), shown = shownOf(r), money = r.kind === 'pension' || r.kind === 'partial';
+  const r = calc(s), spec = T === 'priv' && pr.special && s.special * 12 > s.stajM;
+  if (spec) { const t = 'Maxsus staj (' + dec(s.special) + ' yil) umumiy stajdan (' + stajText(s.stajM) + ') ko‘p bo‘lishi mumkin emas. Ma’lumotlarni tekshiring'; r.checks.push({ st: 'warn', t }); $('stajHint').textContent = nb(t) + '.'; }
+  $('stajHint').classList.toggle('warn', !!spec);
+  const bad = T !== 'surv' && s.birthY && r.checks.find((c) => /tekshiring/.test(c.t) && !/^Maxsus/.test(c.t));
+  if (bad) $('birthHint').textContent = nb(bad.t) + '.';
+  else if (T === 'dis' && s.birthY && s.cause !== 'child' && !$('onset').dataset.my) $('birthHint').textContent = 'Nogironlik yoshi ' + s.onset + ' deb olindi. Boshqacha bo‘lsa, ' + (isDesk() ? 'yuqorida' : 'oldingi savolda') + ' o‘zgartiring.';
+  // Chala yoki noto'g'ri yil indamay tashlab ketilmaydi
+  const by = $('birthY').value, badY = T !== 'surv' && by && !s.birthY && (by.length > 3 || document.activeElement !== $('birthY'));
+  if (badY) $('birthHint').textContent = 'Tug‘ilgan yilni tekshiring: 4 ta raqam, masalan, 1985.';
+  $('birthHint').classList.toggle('warn', !!(bad || badY));
+  const shown = shownOf(r), money = r.kind === 'pension' || r.kind === 'partial';
   $('wzCap').textContent = caption(s, r, 'Hozirgi javoblar bo‘yicha, oyiga');
   $('pill').textContent = r.kind === 'empty' ? 'Ma’lumot kerak' : r.pill;
   $('pill').className = 'pill' + (r.kind === 'ineligible' || r.kind === 'none' ? ' no' : '');
@@ -1243,14 +1253,15 @@ step('moMinus', () => { PM.own(); setMonths((int('stajM') || 0) - 1); }); step('
 // Yozish paytida chegaradan oshirmaydi, maydondan chiqqanda bo'sh qolgani to'ldiriladi
 [['staj', 0, 60, 0], ['stajM', 0, 11, 0], ['members', 1, 10, 1], ['onset', 0, 100, 40], ['deathAge', 16, 100, 45], ['special', 0, 50, 0]].forEach(([id, a, b, d]) => {
   const e = $(id);
-  e.addEventListener('input', () => { if (parseFloat(e.value) > b) e.value = b; if (id === 'staj' || id === 'stajM') PM.own(); e.dataset.my = 1; render(); });
-  e.addEventListener('blur', () => { const v = parseFloat(String(e.value).replace(',', '.')); e.value = isNaN(v) ? d : clamp(v, a, b); render(); });
+  e.addEventListener('input', () => { if (parseFloat(e.value) > b) e.value = b; if (id === 'staj' || id === 'stajM') PM.own(); e.dataset.my = 1; (id === 'onset' || id === 'deathAge' ? PM.born : render)(); });
+  e.addEventListener('blur', () => { const v = parseFloat(String(e.value).replace(',', '.')); e.value = isNaN(v) ? d : clamp(v, a, b); (id === 'onset' || id === 'deathAge' ? PM.born : render)(); });
 });
 step('memMinus', () => { $('members').value = clamp((int('members') || 1) - 1, 1, 10); render(); });
 step('memPlus', () => { $('members').value = clamp((int('members') || 1) + 1, 1, 10); render(); });
 all('input[type=radio]').forEach((el) => el.addEventListener('change', render));
 ['card', 'orphan', 'underground', 'lone', 'fWork'].forEach((id) => $(id).addEventListener('change', render));
-$('birthY').addEventListener('input', () => { if ($('birthY').value.length > 4) $('birthY').value = $('birthY').value.slice(0, 4); if ($('birthY').value.length === 4) PM.born(); render(); });
+$('birthY').addEventListener('input', () => { if ($('birthY').value.length > 4) $('birthY').value = $('birthY').value.slice(0, 4); if ($('birthY').value.length === 4 || !$('birthY').value) PM.born(); render(); });
+$('birthY').addEventListener('blur', () => PM.born());
 $('birthM').addEventListener('change', render);
 
 // Klaviaturadagi "keyingi" tugmasi shu ekrandagi keyingi maydonga o'tkazadi, oxirgisida klaviatura yopiladi
@@ -1400,35 +1411,51 @@ const PM = (() => {
   const A = $('pmA'), B = $('pmB'), dual = $('pmDual'), MIN = 16, MAX = 60, FROM = 22, TO = 40;
   const pos = (y) => (y - MIN) / (MAX - MIN);
   // plan: suriladigan tugmalardan olingan staj; foydalanuvchi stajni savolda o'zi yozsa, null bo'ladi
-  let auto = 0, seen = false, plan = { x: FROM, y: TO, n: TO - FROM };
+  let auto = 0, seen = false, mine = false, plan = { x: FROM, y: TO, n: TO - FROM };
   const S = makeScene($('pmSc'), (W, H) => {
     const cap = document.querySelector('.in1'), sb = cap.offsetTop + cap.offsetHeight, Y = Math.max(sb + 34, document.querySelector('.pm-f').offsetTop - Math.max(18, H * .045)), room = Y - sb;
     const k = clamp(room / 250, .2, W > 600 ? .95 : .62);
     return { m: W < 900, k, B: Y, Z: 0, sr: clamp(room * .27, 13, W > 600 ? 62 : 42), x0: -560, w: 0, sx: .6, rise: room * .84, p0: 0, p1: 0, P: null };
   });
-  const age = () => { const s = readState(); return s.birthY ? Math.floor((NOW_YM - s.birthY * 12 - s.birthM + 1) / 12) : 0; };
+  const ageM = () => { const s = readState(); return s.birthY ? NOW_YM - s.birthY * 12 - s.birthM + 1 : 0; };
+  // Staj qaysi yoshda tugashi shart: hozirgi yosh, nogironlik yoki vafot etgan yosh. Yoshga doir va imtiyozlida surgich kelajakni ham ko'rsatadi
+  function limit(today) {
+    const s = readState(), a = Math.floor(ageM() / 12); let v = Infinity, k = '';
+    if (a > 0 && (today || !isAge(s.type))) { v = a; k = 'age'; }
+    if (s.type === 'dis' && s.cause === 'general' && $('onset').dataset.my && s.onset < v) { v = s.onset; k = 'on'; }
+    if (s.type === 'surv' && $('deathAge').dataset.my) { v = s.deathAge; k = 'de'; }
+    return [v, k];
+  }
+  let privMy = false; // imtiyoz toifasi tanlanganmi
+  all('input[name=priv]').forEach((e) => e.addEventListener('change', () => { privMy = true; }));
+  let own = null; // staj savolda yozilgan bo'lsa: birinchi ekranda ko'rsatiladigan yoshlar
   function show() {
     if (view() !== 'start' || isDesk()) return;
     const x = +A.value, y = +B.value, n = y - x, base = readState(), surv = base.type === 'surv', dis = base.type === 'dis';
     // Birinchi ekran butun ish yo'lini ko'rsatadi, tug'ilgan yil esa stajni bugungacha hisoblaydi (keyingi savolda)
     const s = Object.assign({}, base, { birthY: null }, plan ? { stajM: n * 12 } : {}), r = calc(s), good = r.kind === 'pension' || r.kind === 'partial';
+    const a = Math.floor(ageM() / 12), [v, k] = limit(true), end = k && (plan ? y === v : own && own.y === v) ? k : '', none = end && !s.stajM, odd = own && own.odd;
     dual.style.setProperty('--a', pos(x)); dual.style.setProperty('--b', pos(y));
-    $('pmAv').textContent = x + ' yosh'; $('pmBv').textContent = y + ' yoshgacha';
-    $('pmAl').textContent = surv ? 'Boquvchi ish boshlagan' : 'Ish boshlaganman'; $('pmBl').textContent = surv ? 'Ishlagan' : dis ? 'Ishlaganman' : 'Ishlayman';
+    $('pmAv').textContent = none ? 'yo‘q' : odd ? stajText(s.stajM) : (own ? own.x : x) + ' yosh'; $('pmBv').textContent = end ? v + ' yosh' : y + ' yoshgacha';
+    $('pmAl').textContent = none || odd ? 'Ish staji' : surv ? 'Boquvchi ish boshlagan' : a && x > a ? 'Ish boshlayman' : 'Ish boshlaganman';
+    $('pmBl').textContent = end ? { age: 'Hozirgi yoshingiz', on: 'Nogironlik yoshi', de: 'Vafot etgan yoshi' }[end] : surv ? 'Ishlagan' : dis || (a && y <= a) ? 'Ishlaganman' : 'Ishlayman';
     $('pmSalL').textContent = surv ? 'Boquvchining o‘rtacha oyligi' : 'O‘rtacha oyligingiz';
-    $('pmCap').textContent = r.kind === 'allowance' && isAge(s.type) ? stajText(s.stajM).replace(/^0$/, '0 yil') + ' staj pensiyaga yetmaydi, nafaqa oyiga' : caption(s, r, stajText(s.stajM) + ' staj bilan, oyiga');
+    $('pmCap').textContent = r.kind === 'allowance' && isAge(s.type) ? stajText(s.stajM).replace(/^0$/, '0 yil') + ' staj pensiyaga yetmaydi, nafaqa oyiga' : s.type === 'priv' && !privMy && r.kind === 'ineligible' ? 'Toifangizni keyingi savolda tanlaysiz' : caption(s, r, stajText(s.stajM) + ' staj bilan, oyiga');
     A.setAttribute('aria-valuetext', x + ' yosh'); B.setAttribute('aria-valuetext', y + ' yosh. ' + $('pmCap').textContent + (good ? ' ' + som(r.total) : ''));
     roll($('pmRoll'), shownOf(r) > 0 ? shownOf(r) : null, 'so‘m');
     S.to(1 - (1 - Math.min(1, n / 44)) ** 3.8);
   }
   function apply() {
+    const L = clamp(limit()[0], MIN, MAX);
+    if (+B.value > L) B.value = L;
+    if (+A.value > +B.value) A.value = B.value;
     const x = +A.value, y = +B.value;
-    plan = { x, y, n: y - x };
+    plan = { x, y, n: y - x }; own = null;
     // Nogironlik va vafot etgan yosh savolda yozilmaguncha ish tugagan yoshga teng olinadi
     ['onset', 'deathAge'].forEach((id) => { if (!$(id).dataset.my) $(id).value = y; });
     note(y); $('stajM').value = 0; $('staj').value = plan.n; render();
   }
-  const touch = () => { auto = 0; apply(); };
+  const touch = () => { auto = 0; mine = true; apply(); };
   A.addEventListener('input', () => { if (+A.value > +B.value) A.value = B.value; touch(); });
   B.addEventListener('input', () => { if (+B.value < +A.value) B.value = A.value; touch(); });
   // Barmoq yo'lakning istalgan joyiga tegsa, eng yaqin tugma suriladi
@@ -1452,33 +1479,51 @@ const PM = (() => {
     if (isDesk()) { stop(); return; }
     if (seen) { pull(); S.build(true); show(); S.run(); return; }
     seen = true;
-    if (calm() || !plan) { S.build(true); show(); return; }
+    if (calm() || !plan) { pull(); S.build(true); show(); return; }
     B.value = FROM; apply(); S.cur = 0; auto = performance.now() + 900; S.build(false); S.run();
     // Shrift yuklangach balandliklar o'zgarsa, chizma joyiga moslanadi
     const t0 = performance.now();
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { if (view() === 'start') S.build(performance.now() - t0 > 900); });
   }
-  // Savollardan qaytganda birinchi ekran o'sha stajni ko'rsatadi
+  // Savollardan qaytganda birinchi ekran o'sha stajni va haqiqiy yoshni ko'rsatadi
   function pull() {
-    if (plan) return;
-    const n = Math.min(MAX - MIN, int('staj') || 0);
-    B.value = Math.max(+B.value, MIN + n); A.value = +B.value - n;
+    const [v, k] = limit(!plan), L = clamp(v, MIN, MAX);
+    own = null;
+    if (plan) { B.value = Math.min(plan.y, L); A.value = Math.min(plan.x, L); return; }
+    const n = (int('staj') || 0) * 12 + (int('stajM') || 0);
+    if (!k) { const m = Math.min(MAX - MIN, Math.floor(n / 12)); B.value = Math.max(+B.value, MIN + m); A.value = +B.value - m; return; }
+    // Staj yoshga sig'masa (14 yoshdan oldin boshlangan chiqsa), yosh o'rniga yozilgan stajning o'zi ko'rsatiladi
+    const x = Math.floor(((k === 'age' ? ageM() : v * 12) - n) / 12);
+    own = { x, y: v, odd: x < 14 && n > 0 };
+    B.value = L; A.value = clamp(x, MIN, L);
   }
   // Staj qayerdan olingani har doim yozib turiladi; kompyuterda birinchi ekran yo'q, shuning uchun gap ham boshqacha
-  function note(y) { $('stajFrom').textContent = !y ? '' : (seen ? 'Birinchi ekrandagi javobingiz bo‘yicha: ' : 'Taxminan olindi: ') + plan.x + ' yoshdan ' + y + ' yoshgacha. Boshqacha bo‘lsa, o‘zgartiring.'; }
-  // Tug'ilgan yil yozilsa, staj bugungacha hisoblanadi: qolgan yillarni kelajak hisobi o'zi qo'shadi
+  function note(y, k) {
+    $('stajFrom').textContent = !y ? '' : k && plan.x >= y ? { age: 'Hozir ' + y + ' yoshdasiz. Stajingiz bo‘lsa, yozing.', on: 'Nogironlik ' + y + ' yoshda belgilangan. Shu paytgacha ishlagan bo‘lsangiz, stajni yozing.', de: 'Boquvchi ' + y + ' yoshda vafot etgan. Staji bo‘lsa, yozing.' }[k]
+      : (mine ? 'Birinchi ekrandagi javobingiz bo‘yicha: ' : 'Taxminan olindi: ') + plan.x + ' yoshdan ' + y + ' yoshgacha. Boshqacha bo‘lsa, o‘zgartiring.';
+  }
+  // Yosh, nogironlik yoki vafot etgan yosh yozilsa, staj o'sha paytgacha hisoblanadi: qolgan yillarni kelajak hisobi o'zi qo'shadi
   function born() {
-    const a = age(); if (!plan) return;
-    const y = a < 14 || !isAge(val('ptype')) ? plan.y : Math.min(plan.y, a), n = Math.max(0, y - plan.x);
-    if (seen || n !== (int('staj') || 0)) note(Math.max(y, plan.x));
-    if (n === (int('staj') || 0) && !int('stajM')) return;
-    $('staj').value = n; $('stajM').value = 0;
+    const a = Math.floor(ageM() / 12);
+    if (!$('onset').dataset.my) $('onset').value = Math.min(plan ? plan.y : TO, a > 0 ? a : MAX);
+    if (plan) {
+      const [v, k] = limit(true), y = Math.min(plan.y, v), n = Math.max(0, y - plan.x);
+      if (seen || n !== (int('staj') || 0)) note(Math.max(y, 1), y === v ? k : '');
+      $('staj').value = n; $('stajM').value = 0;
+    }
     render();
   }
+  let was = 'age';
+  const sync = () => {
+    const t = val('ptype'), n = int('staj') || int('stajM');
+    if (!plan) $('stajFrom').textContent = n && (t === 'surv') !== (was === 'surv') ? 'Oldingi javobingiz qoldi. ' + (t === 'surv' ? 'Boquvchining staji' : 'O‘z stajingiz') + ' boshqacha bo‘lsa, o‘zgartiring.' : '';
+    was = t; born(); if (seen && !auto && view() === 'start' && !isDesk()) { pull(); show(); }
+  };
   ['birthY', 'birthM'].forEach((id) => $(id).addEventListener('change', born));
   // Ayollar uchun odatiy yakun 55, erkaklar uchun 60 yosh
   all('input[name=sex]').forEach((e) => e.addEventListener('change', () => { if (!plan) return; if (e.value === 'f' && +B.value === 60) B.value = Math.max(55, +A.value); else if (e.value === 'm' && +B.value === 55) B.value = 60; else return; touch(); }));
-  return { show, start, stop, born, own: () => { plan = null; note(); } };
+  all('input[name=cause]').forEach((e) => e.addEventListener('change', born));
+  return { show, start, stop, born, sync, own: () => { plan = null; note(); } };
 })();
 
 // ===== Ekranlar, qadamlar va "orqaga" =====
@@ -1500,7 +1545,7 @@ function setView(v, step, back) {
   layout();
   if (step !== undefined) showStep(step);
   if (v === 'topic' || (v === 'rules' && isDesk())) drawTopic();
-  if (v === 'start') PM.start(); else PM.stop();
+  if (v === 'start') PM.start(); else { PM.stop(); if (was === 'start') PM.born(); }
   render(); showScene();
   const sec = v === 'xorij' ? 'nvXor' : v === 'rules' || v === 'topic' ? 'nvLaw' : 'nvCalc';
   ['nvCalc', 'nvXor', 'nvLaw'].forEach((id) => { $(id).classList.toggle('on', id === sec); if (id === sec) $(id).setAttribute('aria-current', 'page'); else $(id).removeAttribute('aria-current'); });
@@ -1542,7 +1587,7 @@ step('nvCalc', () => setView(view() === calcView ? 'start' : calcView));
 step('nvXor', () => setView('xorij'));
 step('nvLaw', () => setView('rules'));
 step('titleBtn', () => { const e = $('titleBtn'), on = e.getAttribute('aria-expanded') !== 'true'; e.setAttribute('aria-expanded', on); $('titleSet').hidden = !on; });
-all('input[name=ptype]').forEach((e) => e.addEventListener('change', () => { wzStep = 0; layout(); PM.born(); }));
+all('input[name=ptype]').forEach((e) => e.addEventListener('change', () => { wzStep = 0; layout(); PM.sync(); }));
 all('[data-rule]').forEach((b) => b.addEventListener('click', () => openRule(b.dataset.rule)));
 window.addEventListener('popstate', (e) => { const st = e.state; quiet = true; if (st) { topicId = st.t || topicId; setView(st.v, st.v === 'wizard' ? st.i : undefined, 1); } else fromHash(); quiet = false; });
 DESK.addEventListener('change', () => { const v = view(); quiet = true; setView(isDesk() || !['start', 'wizard', 'result'].includes(v) ? v : 'start', isDesk() ? undefined : wzStep); quiet = false; mark(true); });
@@ -1712,15 +1757,17 @@ function renderFuture(s, r0) {
 })();
 
 // ===== Boshlash: havoladagi bo'lim ochiladi (eski havolalar ham ishlaydi) =====
-function fromHash() {
+function fromHash(boot) {
   const h = location.hash.slice(1).replace(/[^\w-]/g, '');
-  if (['result', 'wizard', 'future', 'xorij', 'rules'].includes(h)) setView(h, h === 'wizard' ? 0 : undefined);
+  // Sahifa qayta yuklansa, javoblar saqlanmaydi: namunaviy raqamlar natija bo'lib ko'rinmasligi uchun boshidan ochiladi
+  if (boot && ['result', 'wizard', 'future'].includes(h)) setView('start');
+  else if (['result', 'wizard', 'future', 'xorij', 'rules'].includes(h)) setView(h, h === 'wizard' ? 0 : undefined);
   else if (h && (INSIDE[h] || document.querySelector('.tp[data-t="' + h + '"]'))) openRule(h);
   else setView('start');
 }
 // Shrift kech yuklansa, raqamlar kengligi yangi shrift bo'yicha qayta o'lchanadi
 if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => render());
-fitSal(); quiet = true; fromHash(); quiet = false; mark(true);
+fitSal(); quiet = true; fromHash(true); quiet = false; mark(true);
 </script>
 </body>
 </html>
