@@ -2,7 +2,7 @@
 <html lang="uz" data-theme="light">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-jIkuco5BoM1p3rwAwduWpDfrsnyeEQuLFFJt+wvLdQM='; style-src 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'none'; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-BEsYWVHZ1YXwfFk7JJOj8H0ZsAFP2WWXe5ZansN1ceQ='; style-src 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'none'; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-content">
 <title>FinTahlil.uz pensiya hisoblagichi</title>
@@ -1268,7 +1268,7 @@ function advance() {
 const OWN = ['staj', 'stajO', 'oylik', 'hissa'];
 function pick(v) {
   const k = open;
-  if (k === 'tur' && A.tur && (v === 'surv') !== surv()) { const old = {}; OWN.forEach((n) => { old[n] = A[n]; A[n] = (A.other || {})[n]; }); A.other = old; yearsNote = 0; }
+  if (k === 'tur' && A.tur && (v === 'surv') !== surv()) { const old = {}; OWN.forEach((n) => { old[n] = A[n]; A[n] = (A.other || {})[n]; }); A.other = old; yearsNote = 0; putChecks(); }
   A[k] = v;
   if (k === 'jins' && A.toifa && !PRIV[A.toifa][v]) delete A.toifa;
   if (k === 'tur' && v !== 'dis' && A.yil === null) delete A.yil;
@@ -1606,6 +1606,7 @@ step('futBtn', () => setView('future'));
 all('[data-rule]').forEach((b) => b.addEventListener('click', () => openRule(b.dataset.rule)));
 window.addEventListener('popstate', (e) => {
   const st = e.state; quiet = true;
+  if ($('sheet').open) $('sheet').close();
   if (st && st.v) {
     if (runs[st.n]) { run = st.n; A = runs[run]; putChecks(); }
     mode = st.m; topicId = st.t || topicId; editing = false; wide = false; more = false;
