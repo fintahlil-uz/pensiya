@@ -2,7 +2,7 @@
 <html lang="uz" data-theme="light">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-FAWftqEYlwiPYtcGHci72yVKCjeinDmF1AoU7kYaqmo='; style-src 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'none'; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-jIkuco5BoM1p3rwAwduWpDfrsnyeEQuLFFJt+wvLdQM='; style-src 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'none'; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-content">
 <title>FinTahlil.uz pensiya hisoblagichi</title>
@@ -1165,7 +1165,8 @@ const show = (id, on) => { $(id).hidden = !on; };
 const NOTE = $('rsNote').textContent + (NOW_YM >= 2027 * 12 ? ' Hisob 2026-⁠yil dekabrdagi miqdorlar asosida, keyingi oshirishlar kirmagan bo‘lishi mumkin.' : '');
 function render() {
   const l = list();
-  if (open && !l.includes(open)) open = nextKey(l[0]);
+  // Sahifa yangilangach "orqaga" bosilsa, eski savolning javoblari yo'q: birinchi javobsiz savol chiziladi
+  if (open && !l.includes(open)) { open = nextKey(l[0]); drawQ(); }
   const done = !open, xor = mode === 'xorij', start = !xor && !A.tur, tall = view() === 'start' && open === l[0] && !l.some((k) => k !== open && has(k)) && !(done || editing);
   const rows = l.filter((k) => k !== open && has(k)), short = done && !wide && !isDesk();
   document.body.classList.toggle('tall', tall); document.body.classList.toggle('done', done);
@@ -1634,7 +1635,8 @@ all('.li[aria-controls]').forEach((b) => { const box = $(b.getAttribute('aria-co
 // Ulashish: faqat hisoblagich havolasi
 const LINK = 'https://fintahlil-uz.github.io/pensiya/';
 $('shTg').href = 'https://t.me/share/url?url=' + encodeURIComponent(LINK) + '&text=' + encodeURIComponent('Pensiyangiz taxminan qancha bo‘lishini hisoblab ko‘ring');
-step('shareBtn', () => $('sheet').showModal());
+let shT = 0;
+step('shareBtn', () => { clearTimeout(shT); $('shCopy').textContent = 'Havolani nusxalash'; $('sheet').showModal(); });
 $('sheet').addEventListener('click', (e) => { if (e.target === $('sheet') || e.target === $('shTg')) $('sheet').close(); });
 step('shCopy', async () => {
   let ok = true;
@@ -1642,7 +1644,8 @@ step('shCopy', async () => {
     const t = document.createElement('textarea'); t.value = LINK; $('sheet').appendChild(t); t.select(); ok = document.execCommand('copy'); t.remove();
   }
   $('shCopy').textContent = ok ? 'Nusxalandi' : LINK;
-  if (ok) setTimeout(() => { $('shCopy').textContent = 'Havolani nusxalash'; $('sheet').close(); }, 1100);
+  clearTimeout(shT);
+  if (ok) shT = setTimeout(() => { $('shCopy').textContent = 'Havolani nusxalash'; $('sheet').close(); }, 1100);
 });
 
 // ===== O'rtacha oylikni topish: 12 oylik yoki eng yaxshi 5 yil =====
