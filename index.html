@@ -2,7 +2,7 @@
 <html lang="uz" data-theme="light">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-BEsYWVHZ1YXwfFk7JJOj8H0ZsAFP2WWXe5ZansN1ceQ='; style-src 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'none'; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-tBNyjbYerzkH8BcfwaWorLNPyuwQ7hwNf9Gi5fjC0Do='; style-src 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'none'; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-content">
 <title>FinTahlil.uz pensiya hisoblagichi</title>
@@ -1067,6 +1067,8 @@ function clash() {
     if (f) return bad([f], A[f] < 1992 ? '1992-⁠yil 13-⁠martgacha bo‘lgan davr SSSR staji sifatida alohida hisoblanadi. 1992-⁠yildan keyingi yilni yozing' : 'Yil ' + NOW_Y + '-yildan keyin bo‘lishi mumkin emas');
     return has('ketgan') && has('qaytgan') && A.qaytgan < A.ketgan ? bad(['ketgan', 'qaytgan'], 'Qaytgan yil ketgan yildan oldin bo‘lishi mumkin emas') : null;
   }
+  // III guruhda boshqa savollar so'ralmaydi: ularning eski javoblari zid bo'lsa ham xalaqit bermaydi
+  if (A.tur === 'dis' && A.guruh === '3') return null;
   const l = Q.yil && A.tur && A.tur !== 'surv', s = readState();
   if (l && typeof A.yil === 'number' && four('yil')) return bad(['yil'], 'Tug‘ilgan yilni tekshiring: 4 ta raqam, masalan, 1985');
   if (A.tur === 'dis' && A.sabab !== 'child' && has('nogyosh') && s.onset > s.curAge) return bad(['yil', 'nogyosh'], 'Nogironlik belgilangan yosh (' + s.onset + ') hozirgi yoshingizdan (' + s.curAge + ') katta bo‘lishi mumkin emas. Shu yoshni yoki tug‘ilgan yilni tekshiring');
@@ -1610,7 +1612,7 @@ window.addEventListener('popstate', (e) => {
   if (st && st.v) {
     if (runs[st.n]) { run = st.n; A = runs[run]; putChecks(); }
     mode = st.m; topicId = st.t || topicId; editing = false; wide = false; more = false;
-    open = st.q; if (open === null) open = nextKey(); drawQ(); setView(st.v);
+    open = st.q; if (open === null || !list().includes(open)) open = nextKey(); drawQ(); setView(st.v);
   } else fromHash();
   quiet = false;
 });
